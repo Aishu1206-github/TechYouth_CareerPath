@@ -1,0 +1,520 @@
+<html>
+<head>
+ <title>Software Developer</title>
+ <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"> 
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  	<script src="https://code.jquery.com/jquery-3.6.4.min.js" integrity="sha256-oP6HI9z1XaZNBrJURtCoUT5SUnxFr8s3BzRl+cbzUq8=" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+
+<style>
+
+body {
+  font-family: Arial, Helvetica, sans-serif; 
+ background-color: #CCCCFF ;
+}
+
+*{
+   margin: 0;
+   padding:0;
+  box-sizing: border-box;
+}
+html {
+	scroll-behavior: smooth;
+}
+body {
+   font-family:Arial,Helvetica,sans-serif;
+  }
+.hero {
+}
+ nav {
+	position: fixed;
+	width: 100%;
+	background-color: #fff;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	padding: 10px 5%;
+	box-shadow: 3px 2px 10px rgba(0, 0, 0, 0.15);
+    z-index: 999;	
+}
+nav img {
+	height: 95px;
+	width: 400px;
+	cursor: pointer; 
+}
+
+<!--nav .navigation {
+	display: flex;
+}-->
+#menu-btn {
+	width: 30px;
+	height: 30px;
+	display: none;
+}
+#menu-close {
+	width: 10px;
+	height: 10px;
+	display: none;
+}
+nav .navigation ul {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+}
+nav .navigation ul li {
+	list-style: none;
+	margin-left: 20px;
+}	
+nav .navigation ul li a {
+	 display: block;
+	text-decoration: none;
+	color: rgb(21, 21, 100);
+	font-size: 20px;
+	font-weight: 500;
+	transition: 0.3s ease;
+}	
+nav .navigation ul li a:hover {
+	background-color: #0f1b3e;
+    color: yellow;
+} 
+.dropdown {
+	float: left;
+	overflow: hidden;
+}
+.dropdown .dropbtn {
+	font-size: 20px;
+	border: none;
+	outline: none;
+	color: black;
+	padding: 14px 16px;
+	background-color: inherit;
+	font-family: inherit;
+	margin: 0;
+}
+.dropdown .dropdown-content {
+	display: none;
+	position: absolute;
+	background-color: rgb(21,21,100);
+	min-width: 100px;
+	z-index: 1;
+}
+.dropdown .dropdown-content a {
+	float: none;
+	color: #fff;
+	padding: 10px 10px;
+	text-decoration: none;
+	display: block;
+	text-align: left;
+}
+.dropdown:hover .dropbtn {
+	background-color: #f2f2f2;
+	color: black;
+}
+.dropdown .dropdown-content a:hover {
+	background-color: #ddd;
+	color: black;
+}
+.dropdown:hover .dropdown-content {
+	display: block;
+}
+@media screen and (max-width: 600px) {
+	.navigation .responsive {position: relative; }
+	.navigation .responsive .icon {
+		position: absolute;
+		right: 0;
+		top: 0;
+	}
+	.navigation .responsive a {
+		float: none;
+		display: block;
+		text-align: left;
+	}
+	.navigation .responsive .dropdown{float: none;}
+	.navigation .responsive .dropdown-content {position: relative;}
+	.navigation .responsive .dropdown .dropbtn {
+		 display: block;
+		 width: 100%;
+		 text-align: left;
+	}
+}
+.sub-menu-wrap {
+	position: absolute;
+	top: 100%;
+	right: 1%;
+	width: 180px;
+	max-height: 0px;
+	overflow: hidden;
+	transition: max-height 0.5s;
+}
+.sub-menu-wrap.open-menu {
+	max-height: 350px;
+	
+}
+.sub-menu {
+	background: #fff;
+	padding: 15px;
+	margin: 10px;
+}
+
+
+
+@media(max-width: 769px) {
+	nav {
+       padding: 15px 20px;
+    }
+	#menu-btn {
+	display: initial;
+    }
+    #menu-close {
+	display: initial;
+	font-size: 1.5rem;
+	color: #fff;
+	padding: 30px 0 20px 20px;
+    }
+	nav .navigation ul {
+    position: absolute;
+	top: 0;
+	right: -220px;
+	width: 220px;
+	height: 100vh;
+	background: rgba(17, 20, 104, 0.45);
+	backdrop-filter: blur(4.5px);
+	border: 1px solid rgba(255,255,255,0.18);
+    display: flex;
+	flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+	transition: 0.3s ease;
+    }
+	nav .navigation ul.active{
+		right: 0;
+	}
+	
+     nav .navigation ul li {
+		 padding: 20px 0 20px 40px;
+		 margin-left: 0;
+	 }
+	 nav .navigation ul li a {
+		 color: #fff;
+	 }
+}
+
+
+
+
+#home11 {
+	background-image: url("https://blogger.googleusercontent.com/img/a/AVvXsEge9AUGDsUxxXOoTYlpAdAezBMz_Wv2jl-5kjPyKJuYncbdrZ058Zz4myC8gybPfiMLYCXq4o5n9Tsfsk2JEgDNfGojy89o__3N8k6HKgs4JIObTqEL-z6o4ADzSF5g5ViDJLC_F8eRhFcBzfI7GjfOD60aFrQ9ArfA8mQDcxnDhoWuiytpBf38l63U");
+	width: 100%;
+	height: 35vh;
+	background-size: cover;
+	background-position: center;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	color: white;
+	font-size: 30px;
+	font-family: cursive;
+	text-align: center;
+	padding-top: 70px;
+}
+.course-box10{
+	width: 90%;
+	background-color: #ffffff ;
+	border: 3px solid none;
+	border-radius: 15px;
+	margin-left: 10px;
+	display: table-cell;
+    padding: 30px 30px;
+	filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5));
+}
+#course-container10 {
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+	padding: 6vw;
+}
+#course-container10 .courses{
+	width: 80%;
+}
+#course-container10 .courses img{
+	width: 60%;
+	height: 30%;
+	border-radius: 19px;
+}
+#course-container10 .courses .info10 {
+	padding-bottom: 60px;
+	padding-right: 25px;
+}
+#course-container10 .courses .info10 h1{
+    font-size: 45px;
+}
+#course-container10 .courses .info10 h2{
+     font-family: cursive;
+	 font-size: 30px;
+}
+#course-container10 .courses .info10 h3{
+	color: #29303B;
+	padding: 15px 0 10px 0;
+}
+#course-container10 .courses .info10 p{
+	color: black;
+	padding-bottom: 30px;
+	font-family: Georgia, serif;
+	font-size: 20px;
+}
+#course-container10 .courses .info10 a{
+	text-decoration: none;
+	font-size: 0.9rem;
+	padding: 13px 35px;
+	background-color: rgb(21, 21, 100);
+	color: #fff;
+	border-radius:5px;
+	font-weight: 600;
+}
+
+#course-container10 .coursrinfo10{
+	width: 100%;
+	margin-top: 20px;
+}
+#course-container10 .coursrinfo10 img{
+	width: 40%;
+	height: 45vh;
+	border: 4.5px solid #024043   ;
+
+	padding: 9px;
+	margin-right: 10px;
+	filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5));
+}
+course-container10 .coursrinfo10 p{
+	text-align: justify;
+}
+#course-container10 .course-box10 .tab_foot button{
+    width: 200px;
+	height: 40px;
+    padding: 0px 0px;
+    border: 1px solid;
+    border-radius: 25px;
+   cursor: pointer; 
+   transition: all 0.5s ease;
+   color: #fff;
+   background: rgb(21,21,100);
+   justify-content: center;
+   font-size: 20px;
+   margin-left: 30px;
+  
+ 
+   
+}
+#course-container10 .course-box10 .tab_foot button: hover{
+    color: rgb(21,21,100);
+    background: #fff;
+}
+
+
+@media screen and (max-width: 600px) {
+.course-box10{
+	width: 110%;
+	}
+#course-container10 .courses .info10 h1{
+    font-size: 25px;
+}
+#course-container10 .coursrinfo10 img{
+	width: 97%;
+	height: 40vh;
+	}
+}
+
+
+
+</style>
+</head>
+<body>
+
+<div class="hero">
+<nav>                                          <!--navigation-->
+                                                          
+	<img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgxG_3rFCwf-Sb0nPEtog3YbTzdBRWDYE7D359SasU73HpUayt2aYgG7EqOmogXvzXb33sb4MEvfTRxFHpEwoBRqJeP63QD9vcWPyIrLC2lLRfk3TpGYSFT2Jkc4KpSwxGKoBtAUx_ug3ZnthOEo0izFuElECZDcVvmrvicxVq3JbEN2YOrlyw7GVdW/s320/Techyouth%20logo1.png" alt="">
+      
+   <div class="navigation">
+   <ul>
+          <i id="menu-close" class="fa fa-close"> </i>
+          <li><a href="index.html" class="active">Home</a></li>
+		  <li><a href="aboutus.html"> About Us </a></li>
+		  <li><a href="itcourses.html"> IT Courses</li>
+		  <li><a href="certifiedcourses.html"> Others </a></li>
+		  <li><a href="blog.html"> Blog </a></li>
+		  <li><a href="faq.html"> FAQ </a></li>
+		  <div class="dropdown">
+             <li class="dropbtn"><a href="#"> More
+		     <i class="fa fa-caret-down"> </i>
+		  </li>
+		  <div class="dropdown-content">
+		     <a href="feedback.html">Feedback </a>
+			 <a href="tc.html">Terms &<br>Condition</a>
+		  </div>
+		  </div>
+		 
+   </ul>
+   </div>
+   <div class="sub-menu-wrap" id="subMenu">
+      <div class="sub-menu">
+
+	  </div>
+   </div>
+   <img id="menu-btn" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj378EwcchYeTv5mz32-Mp5P1IHGbYhpYczO_oxeAipLCLqLmG1M5frofK0vbeiwnaq80NcLaHIOIrk2kOSihVtiaSGgn_G_Pvgho0V0pfxnppRHq-i1iN7YE_4B4z-n5BfcgOXfe5Cu6CpeA_emGvXiRVNBkXKhURWF2maxfx8DTpjJf-7y9Al8NvM/w225-h176/baricon.png" alt="">   
+   
+</nav>
+</div>
+
+<script>
+	let subMenu = document.getElementById("subMenu");
+	function toggleMenu(){
+	    subMenu.classList.toggle("open-menu");
+	}
+	
+	
+	
+	$('#menu-btn').click(function(){
+	       $('nav .navigation ul').addClass('active')
+	});
+	
+	$('#menu-close').click(function(){
+	       $('nav .navigation ul').removeClass('active')
+	});
+	
+	
+	
+	
+
+</script>	
+
+
+<br>
+<br>
+<br>
+<br>
+<br> 
+
+<div>
+   <section id="home11">
+    <div class="txtnm">
+    <h1><b> CERTIFIED COURSES </b></h1>
+	</div>
+</div>
+<br>
+
+<section id="course-container10">
+<div class="course-box10">
+ <div class="courses coursrinfo10">
+  <div class="info10"><hr><hr>
+   <div  style="background:linear-gradient(to bottom, #000066 0%, #0099ff 100%);color:white";><br><br>
+   <h1> <center>Software Developer</center></h1><br><br>
+   </div><hr><br><br>
+   
+   <div>
+   <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjsn4dhmNZCJdeshnLFMaBoGXnvYNJNef-dHbJfdTY8hKYvURObSAVqkqN3pa95FAHhgpM1NmAz_JuFnPNOLkolB1kQqLe5OFFbXWOn0cPFFzBPup-RjBiDW7EEPswbQsPlYTdm5rWL_tkDfFNZJJQQy2opk24X1eJTTAZAP02zGDhEf5-fScGV2YBp/s320/software2.gif" align="left" style="border-radius:0% 0%";><br>
+  <h2>What is Software Developer ?</h2><br>
+  <p>A software developer is a professional who designs, develops, tests, and maintains software applications. They are responsible for writing code using programming languages and tools to create applications that meet specific business requirements. Software developers work closely with other professionals, such as project managers, business analysts, quality assurance engineers, and software architects, to ensure that software projects are delivered on time, within budget, and to a high standard of quality.<br><br>
+ Software developers typically have a strong background in computer science or software engineering, and are proficient in one or more programming languages such as Java, Python, C++, or JavaScript. They may specialize in developing applications for a specific platform or operating system, such as mobile app development for iOS or Android, or web application development using PHP or Ruby on Rails.<br><br>
+ The demand for software developers is high and is expected to continue to grow as more companies digitize their operations and more software applications are developed for a variety of platforms and devices. Software developers can work in a variety of industries, including technology, finance, healthcare, and government, and can expect to earn competitive salaries and enjoy opportunities for career growth and advancement.</p>
+ </div><hr><hr><br>
+ 
+  
+  <div>
+  <h2>Types of a Software Developer</h2><br>
+  <p>There are several types of software developers, each with a unique set of skills and job responsibilities. Some of the common types of software developers are:<br><br>
+<b>1. Front-end developer: </b>A front-end developer is responsible for creating the user interface of a website or web application. They use languages such as HTML, CSS, and JavaScript to develop web pages and ensure that they are visually appealing, easy to navigate, and responsive.<br>
+<b>2. Back-end developer: </b>A back-end developer is responsible for creating and maintaining the server-side of a web application. They use languages such as Java, Python, PHP, and Ruby to develop complex applications that handle user data, security, and other critical functions.<br>
+<b>3. Full-stack developer: </b>A full-stack developer is proficient in both front-end and back-end development. They can develop complete web applications from scratch, including the user interface, server-side functionality, and database integration.<br>
+<b>4. Mobile application developer: </b>A mobile application developer is responsible for creating and maintaining mobile applications for Android or iOS devices. They use languages such as Java, Swift, or Kotlin to create mobile applications that are intuitive, efficient, and user-friendly.<br>
+<b>5. Game developer: </b>A game developer is responsible for creating video games for various platforms such as consoles, mobile devices, and PCs. They use game engines such as Unity or Unreal to develop games that are engaging, visually stunning, and entertaining.<br>
+<b>6. DevOps engineer: </b>A DevOps engineer is responsible for managing the software development process and ensuring that it is efficient and error-free. They use tools such as Git, Jenkins, and Docker to automate the deployment, testing, and monitoring of software applications.<br>
+<b>7. Embedded systems developer: </b>An embedded systems developer is responsible for designing and developing software for embedded systems such as microcontrollers, sensors, and other IoT devices. They use languages such as C and Assembly to develop software that is efficient, reliable, and low-level.</p>
+  </div><hr><hr><br>
+ 
+  <div>
+  <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgs5mQdbGgJow4mxS0BO_PwOdnzNoJX1u5UKRO_DJLTQb07DSiRcL-FLshAcERxst1920twLcuP0Wtitzzcz2RsMY9dWxpojmcX4npJ1OkuiBKyI-0RgCZgML35yyg2By43ymsAFk9yuV6pYPGN8_HrNp8dkkwPdw4TlnunfkuzOJWuYeI_-ezHFFnT/s320/softde.gif"align="right" style="border-radius:0% 0%";><br>
+  <h2>What are some common software developer job duties?</h2><br>
+  <p>The specific job duties of a software developer can vary depending on their employer, industry, and area of expertise. However, some common job duties of software developers include:<br><br>
+
+1) Developing, testing, and debugging software applications<br>
+2) Writing code using various programming languages and tools<br>
+3) Collaborating with cross-functional teams to identify and prioritize software requirements<br>
+4) Designing and implementing software solutions that meet business needs<br>
+5) Troubleshooting and resolving software defects and other technical issues<br>
+6) Conducting software performance testing and optimization<br>
+7) Maintaining and updating existing software applications<br>
+8) Staying up-to-date with emerging software development technologies and trends<br>
+9) Documenting software designs, code, and user manuals for future reference<br>
+10) Providing technical guidance and support to team members and other stakeholders.</p>
+  </div><hr><hr><br>
+ 
+ 
+  
+  <div>
+  <h2>What are important software developer skills?</h2><br>
+  <p>Important software developer skills include:<br><br>
+<b>I]  Programming languages: </b>Software developers must have proficiency in at least one programming language, such as Java, Python, C++, or JavaScript.<br>
+<b>II]  Problem-solving: </b>They should be able to solve complex problems and come up with innovative solutions.<br>
+<b>III]  Analytical thinking: </b>They need to analyze data and evaluate the best course of action.<br>
+<b>IV]  Attention to detail: </b>They must have a keen eye for detail, especially when it comes to code.<br>
+<b>V]  Communication: </b>Strong communication skills are essential to explain technical concepts to non-technical stakeholders.<br>
+<b>VI]  Time management: </b>They should be able to manage their time effectively to meet project deadlines.<br>
+<b>VII]  Collaboration: </b>They must work well in a team environment and be able to collaborate with other developers, designers, and stakeholders.<br>
+<b>VIII]  Continuous learning: </b>They should have a passion for continuous learning and staying up-to-date with the latest technology trends and advancements.</p>
+  </div><hr><hr><br>
+  
+  
+  <div>
+  <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgGpNUH3CecarljJx8BsAOiDf3tp7AnavTmcHl3eTXickQEkbcwsWyx0SFnIzyTPv5lInzXWCwNbu2RALXwfCEuXxPhV24naGW6_VyAyqIL28BRcYCPP-aiWWZqxeGM7TRutbo_J1xCfP6-KNILs2gyzIb-85YVkvrQx7XceFw5s3OIcnAW7pWPCdh5/s320/sd.webp"align="left" style="border-radius:0% 0%";><br>
+  <h2>What Software Developers do?</h2><br>
+  <p>Software developers are professionals who are responsible for designing, building, testing, and maintaining computer programs and applications. They work with a team of other professionals such as engineers, designers, and project managers to create software that can perform a variety of tasks, from managing business operations to gaming applications.<br><br>
+Software developers must have a deep understanding of programming languages and algorithms, and be able to translate the technical requirements of their clients or employers into working applications. They are responsible for testing their software to ensure it is bug-free and working properly, and for making any necessary updates or fixes. Additionally, they may be involved in writing documentation, troubleshooting, and providing technical support.<br><br>
+Software developers may specialize in different areas, such as front-end development, back-end development, mobile development, or full-stack development. They may work in a variety of industries, such as finance, healthcare, education, or entertainment, and may work for large corporations, startups, or as independent contractors.</p>
+  </div><hr><hr><br>
+  
+  
+  <div>
+  <h2>Career Path progression for Software Developer</h2><br>
+  <p>The career path progression for software developers can vary depending on their specialization, experience, and goals. Generally, there are several levels of progression that software developers can achieve, including:<br><br>
+<b>1] Junior Developer: </b>This is typically the entry-level position for software developers who are just starting out in their careers. Junior developers work under the supervision of more experienced developers and assist with basic tasks such as coding, testing, and debugging.<br>
+<b>2] Mid-Level Developer: </b>Mid-level developers have gained some experience and have a solid understanding of programming concepts and technologies. They are able to work on more complex projects and may be responsible for leading small teams of developers.<br>
+<b>3] Senior Developer: </b>Senior developers have a wealth of experience and expertise in their field. They are typically responsible for designing and developing large-scale projects, managing teams of developers, and mentoring junior developers.<br>
+<b>4] Technical Lead: </b>Technical leads are responsible for overseeing the technical aspects of a project. They work closely with project managers and other stakeholders to ensure that the project is completed on time and within budget.<br>
+<b>5] Architect: </b>Architects are responsible for designing the overall architecture of a software system. They work closely with stakeholders to understand their needs and requirements, and then design a system that meets those needs.<br>
+<b>6] CTO or VP of Engineering: </b>At the highest levels of the software development career path, individuals may become chief technology officers or vice presidents of engineering. These individuals are responsible for the overall technical strategy of a company and oversee the work of all software developers within the organization.<br>
+It's important to note that career progression is not always linear, and there may be opportunities to move between different roles depending on the needs of the organization and the individual's goals.</p>
+  </div><hr><hr><br>
+   
+   <div class="tab_foot flex_align_justify">
+ <button onclick ="window.location.href='management.html';" class="agree">
+              Visit Next Course
+            </button>
+   
+   
+  </div> 
+   
+   
+  </div> 
+ </div>
+</div>
+</section>
+
+ 
+                                <!--footer-->
+<iframe src=
+"footerdemo.html"
+height="400px"
+width="100%"
+align="center">
+
+</iframe>
+
+</body>
+</html>

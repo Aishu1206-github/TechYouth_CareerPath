@@ -1,0 +1,469 @@
+<html>
+<head>
+ <title>Strong online presence to land a tech job</title>
+ <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"> 
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
+  <script src="https://code.jquery.com/jquery-3.6.4.min.js" integrity="sha256-oP6HI9z1XaZNBrJURtCoUT5SUnxFr8s3BzRl+cbzUq8=" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+
+
+<style>
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+ 
+}
+body {
+  font-family: Arial, Helvetica, sans-serif; 
+  background:linear-gradient(to bottom, #ff99cc 0%, #660066 100%);
+}
+html {
+	scroll-behavior: smooth;
+}
+.hero {
+}
+ nav {
+	position: fixed;
+	width: 100%;
+	background-color: #fff;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	padding: 10px 5%;
+	box-shadow: 3px 2px 10px rgba(0, 0, 0, 0.15); 
+	z-index: 999;
+}
+nav img {
+	height: 95px;
+	width: 400px;
+	cursor: pointer; 
+}
+
+nav .navigation {
+	display: flex;
+}
+#menu-btn {
+	width: 30px;
+	height: 30px;
+	display: none;
+}
+#menu-close {
+	width: 10px;
+	height: 10px;
+	display: none;
+}
+nav .navigation ul {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+}
+nav .navigation ul li {
+	list-style: none;
+	margin-left: 20px;
+}	
+nav .navigation ul li a {
+	 display: block;
+	text-decoration: none;
+	color: rgb(21, 21, 100);
+	font-size: 20px;
+	font-weight: 500;
+	transition: 0.3s ease;
+}	
+nav .navigation ul li a:hover {
+	background-color: #0f1b3e;
+    color: yellow;
+} 
+.dropdown {
+	float: left;
+	overflow: hidden;
+}
+.dropdown .dropbtn {
+	font-size: 20px;
+	border: none;
+	outline: none;
+	color: black;
+	padding: 14px 16px;
+	background-color: inherit;
+	font-family: inherit;
+	margin: 0;
+}
+.dropdown .dropdown-content {
+	display: none;
+	position: absolute;
+	background-color: rgb(21,21,100);
+	min-width: 100px;
+	z-index: 1;
+}
+.dropdown .dropdown-content a {
+	float: none;
+	color: #fff;
+	padding: 10px 10px;
+	text-decoration: none;
+	display: block;
+	text-align: left;
+}
+.dropdown:hover .dropbtn {
+	background-color: #f2f2f2;
+	color: black;
+}
+.dropdown .dropdown-content a:hover {
+	background-color: #ddd;
+	color: black;
+}
+.dropdown:hover .dropdown-content {
+	display: block;
+}
+@media screen and (max-width: 600px) {
+	.navigation .responsive {position: relative; }
+	.navigation .responsive .icon {
+		position: absolute;
+		right: 0;
+		top: 0;
+	}
+	.navigation .responsive a {
+		float: none;
+		display: block;
+		text-align: left;
+	}
+	.navigation .responsive .dropdown{float: none;}
+	.navigation .responsive .dropdown-content {position: relative;}
+	.navigation .responsive .dropdown .dropbtn {
+		 display: block;
+		 width: 100%;
+		 text-align: left;
+	}
+}
+.sub-menu-wrap {
+	position: absolute;
+	top: 100%;
+	right: 1%;
+	width: 180px;
+	max-height: 0px;
+	overflow: hidden;
+	transition: max-height 0.5s;
+}
+.sub-menu-wrap.open-menu {
+	max-height: 350px;
+	
+}
+.sub-menu {
+	background: #fff;
+	padding: 15px;
+	margin: 10px;
+}
+
+
+
+@media(max-width: 769px) {
+	nav {
+       padding: 15px 20px;
+    }
+	#menu-btn {
+	display: initial;
+    }
+    #menu-close {
+	display: initial;
+	font-size: 1.5rem;
+	color: #fff;
+	padding: 30px 0 20px 20px;
+    }
+	nav .navigation ul {
+    position: absolute;
+	top: 0;
+	right: -220px;
+	width: 220px;
+	height: 100vh;
+	background: rgba(17, 20, 104, 0.45);
+	backdrop-filter: blur(4.5px);
+	border: 1px solid rgba(255,255,255,0.18);
+    display: flex;
+	flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+	transition: 0.3s ease;
+    }
+	nav .navigation ul.active{
+		right: 0;
+	}
+	
+     nav .navigation ul li {
+		 padding: 20px 0 20px 40px;
+		 margin-left: 0;
+	 }
+	 nav .navigation ul li a {
+		 color: #fff;
+	 }
+}
+
+
+
+
+#home {
+	background-image: url("https://blogger.googleusercontent.com/img/a/AVvXsEge9AUGDsUxxXOoTYlpAdAezBMz_Wv2jl-5kjPyKJuYncbdrZ058Zz4myC8gybPfiMLYCXq4o5n9Tsfsk2JEgDNfGojy89o__3N8k6HKgs4JIObTqEL-z6o4ADzSF5g5ViDJLC_F8eRhFcBzfI7GjfOD60aFrQ9ArfA8mQDcxnDhoWuiytpBf38l63U");
+	width: 100%;
+	height: 35vh;
+	background-size: cover;
+	background-position: center;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	color: white;
+	font-size: 30px;
+	font-family: cursive;
+	text-align: center;
+	padding-top: 20px;
+}
+.course-box5{
+	width: 85%;
+	background-color: #ffffff  ; 
+	border: 3px solid none;
+	border-radius: 0% 0%;
+	margin-left: 10px;
+	display: table-cell;
+	justify-content: center;
+    padding: 15px 15px;
+	filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5));
+}
+#course-container5{
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+	padding: 6vw;
+}
+#course-container5 .courses{
+	width: 80%;
+}
+
+#course-container5 .courses img{
+	width: 40%;
+	height: 30%;
+	border-radius: 19px;
+}
+#course-container5 .courses .info5 {
+	padding-bottom: 60px;
+	padding-right: 25px;
+}
+#course-container5 .courses .info5 h1{
+    font-size: 42px;
+	color:  #660066 ;
+	font-family: cursive;
+	text-shadow: 7px 7px 4px  #9999ff;
+}
+#course-container5 .courses .info5 h2{
+     font-family: cursive;
+	 font-size: 30px;
+	 color: #FF0099;
+}
+#course-container5 .courses .info5 h3{
+	color: #29303B;
+	padding: 15px 0 10px 0;
+}
+#course-container5 .courses .info5 p{
+	color: black;
+	padding-bottom: 30px;
+	font-family: cursive;
+	justify-content: center;
+	font-size: 19px;
+}
+#course-container5 .courses .info5 a{
+	text-decoration: none;
+	font-size: 0.9rem;
+	padding: 13px 35px;
+	background-color: rgb(21, 21, 100);
+	color: #fff;
+	border-radius:5px;
+	font-weight: 600;
+}
+
+#course-container5 .coursrinfo5{
+	width: 100%;
+	margin-top: 20px;
+}
+
+#course-container5 .coursrinfo5 img{
+	width: 56%;
+	height: 53vh;
+	border: 3px solid #00416A;
+	
+	padding: 9px;
+	margin-right: 10px;
+	filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5));
+}
+#course-container5 .coursrinfo5 p{
+	text-align: justify;
+}
+
+                                                        <!--next btn-->
+#course-container1 .course-box1 .tab_foot button{
+    width: 150px;
+	height: 40px;
+    padding: 0px 0px;
+    border: 1px solid;
+    border-radius: 25px;
+   cursor: pointer; 
+   transition: all 0.5s ease;
+   color: #fff;
+   background: rgb(21,21,100);
+   justify-content: center;
+   font-size: 20px;
+   margin-left: 800px;
+   
+}
+#course-container1 .course-box1 .tab_foot button: hover{
+    color: rgb(21,21,100);
+    background: #fff;
+}
+
+@media(max-width: 769px) {
+.course-box5{
+	width: 100%;
+	}
+#course-container5 .courses .info5 h1{
+    font-size: 35px;
+	}
+#course-container5 .coursrinfo5{
+  width: 100%;
+}
+#course-container5 .coursrinfo5 img{
+	width: 100%;
+	height: 45vh;
+}
+
+
+</style>
+</head>
+<body>
+
+<!--navigation-->
+<div class="hero">
+<nav>                                          <!--navigation-->
+                                                          
+	<img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgxG_3rFCwf-Sb0nPEtog3YbTzdBRWDYE7D359SasU73HpUayt2aYgG7EqOmogXvzXb33sb4MEvfTRxFHpEwoBRqJeP63QD9vcWPyIrLC2lLRfk3TpGYSFT2Jkc4KpSwxGKoBtAUx_ug3ZnthOEo0izFuElECZDcVvmrvicxVq3JbEN2YOrlyw7GVdW/s320/Techyouth%20logo1.png" alt="">
+      
+   <div class="navigation">
+   <ul>
+          <i id="menu-close" class="fa fa-close"> </i>
+          <li><a href="index.html">Home</a></li>
+		  <li><a href="aboutus.html"> About Us </a></li>
+		  <li><a class="active" href="itcourses.html"> IT Courses</li>
+		  <li><a href="certifiedcourses.html"> Others </a></li>
+		  <li><a href="blog.html"> Blog </a></li>
+		  <li><a href="faq.html"> FAQ </a></li>
+		  <div class="dropdown">
+             <li class="dropbtn"><a href="#"> More
+		     <i class="fa fa-caret-down"> </i>
+		  </li>
+		  <div class="dropdown-content">
+		     <a href="feedback.html">Feedback </a>
+			 <a href="tc.html">Terms &<br>Condition</a>
+		  </div>
+		  </div>
+		 
+   </ul>
+   </div>
+   <div class="sub-menu-wrap" id="subMenu">
+      <div class="sub-menu">
+
+	  </div>
+   </div>
+   <img id="menu-btn" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj378EwcchYeTv5mz32-Mp5P1IHGbYhpYczO_oxeAipLCLqLmG1M5frofK0vbeiwnaq80NcLaHIOIrk2kOSihVtiaSGgn_G_Pvgho0V0pfxnppRHq-i1iN7YE_4B4z-n5BfcgOXfe5Cu6CpeA_emGvXiRVNBkXKhURWF2maxfx8DTpjJf-7y9Al8NvM/w225-h176/baricon.png" alt="">   
+   
+</nav>
+</div>
+
+<script>
+	let subMenu = document.getElementById("subMenu");
+	function toggleMenu(){
+	    subMenu.classList.toggle("open-menu");
+	}
+	
+	
+	
+	$('#menu-btn').click(function(){
+	       $('nav .navigation ul').addClass('active')
+	});
+	
+	$('#menu-close').click(function(){
+	       $('nav .navigation ul').removeClass('active')
+	});
+	
+</script>	
+
+<br><br> <br>
+
+<div>
+   <section id="home">
+    <div class="txtnm">
+    <h1><b> Blogs </b></h1>
+	</div>
+</div>
+<br>
+   
+<section id="course-container5">
+<div class="course-box5">
+ <div class="courses coursrinfo5">
+  <div class="info5">
+    
+   <div align="center">
+   <h1 align="center">How to build a strong online presence to land a tech job</h1><br><br>
+     <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjeZ2W1nhMJb6i8F7FTvoL3EetTt0bhWgZzelhrv8pm8i5sW6BjjqC1MP1inkMs_IEV7N8qVGaXt3zc7gZ8CxbaPyu6IDa8l9oh5bjGBg9YluUfNQyA9HnTg4yiP32Lo1g5ErY9PYSHhXCekTCfdI_fzTzL8hLGNhQS4r_7tnhoAXUuNLkJL7FSa9YN/s320/impnetworking.gif" style="border-radius:3% 3%";><br><br><br><hr><hr><br><br>
+   <p>In today's digital age, having a strong online presence is crucial for landing a job in the tech industry. Many recruiters and hiring managers now use online platforms to find and evaluate potential candidates, so it's important to make sure that your online presence represents you in the best possible light. Here are some tips on how to build a strong online presence to help you land a tech job:<br><br>
+
+ <mark><b>1. Optimize your LinkedIn profile:</b></mark><br>
+ LinkedIn is a popular platform used by many recruiters to find potential candidates. Make sure your profile is complete and up-to-date, with a professional profile photo, headline, and summary that highlights your skills and experience. Use keywords relevant to your desired role so that your profile appears in search results.<br><br>
+
+ <mark><b>2. Create a personal website or portfolio:</b></mark><br>
+ A personal website or portfolio can showcase your skills and experience in a visually appealing way. Use it to highlight your projects, skills, and achievements. Make sure it's easy to navigate and mobile-friendly.<br><br>
+
+ <mark><b>3. Maintain a professional social media presence:</b></mark> <br>
+While it's important to show your personality on social media, it's also important to maintain a professional image. Avoid posting anything that could be seen as offensive or controversial. Use social media to share your thoughts on industry trends or to showcase your work.<br><br>
+
+ <mark><b>4. Participate in online communities:</b></mark><br>
+Participating in online communities related to your field can help you build connections and establish yourself as an expert. Join groups on LinkedIn or other platforms, and contribute to discussions or answer questions.<br><br>
+
+ <mark><b>5. Start a blog: </b></mark><br>
+Starting a blog can help you establish yourself as a thought leader in your field. Write about topics related to your industry or share your thoughts on emerging trends. Make sure your blog is well-written, informative, and engaging.<br><br>
+
+ <mark><b>6. Keep your skills up-to-date: </b></mark><br>
+The tech industry is constantly evolving, so it's important to keep your skills up-to-date. Take courses or attend workshops to learn new technologies or skills. Share your certifications or completed courses on your online profiles.<br><br>
+
+In conclusion, building a strong online presence can be a valuable tool in landing a tech job. By optimizing your LinkedIn profile, creating a personal website or portfolio, maintaining a professional social media presence, participating in online communities, starting a blog, and keeping your skills up-to-date, you can establish yourself as a qualified and knowledgeable candidate.</p>
+   
+   </div><hr><hr><br><br> 
+   
+<div align="center"> 
+<h2><center>_______ YouTube Videos on building your online presence _______</center></h2> <br><br>
+ <embed style="width:280; height:280;"  src="https://www.youtube.com/embed/bAgp3mGk_0w"></embed><br><br>
+ <embed style="width:280; height:280;" src="https://www.youtube.com/embed/6JE0V0dOKx8">
+</embed></div><br><br><hr><hr>
+
+  </div>
+                                                          <!--nextbtn-->
+<!-- <div class="tab_foot flex_align_justify">
+ <button onclick ="window.location.href='post6.html';" class="agree">
+             Next Blog
+            </button>
+ </div>-->
+ </div>
+</div>
+</section> 
+
+ 
+                                <!--footer-->
+<iframe src=
+"footerdemo.html"
+height="400px"
+width="100%"
+align="center">
+
+</iframe>
+
+</body>
+</html>

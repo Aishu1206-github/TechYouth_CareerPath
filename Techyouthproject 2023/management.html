@@ -1,0 +1,524 @@
+<html>
+<head>
+ <title>Project Management</title>
+ <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"> 
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  	<script src="https://code.jquery.com/jquery-3.6.4.min.js" integrity="sha256-oP6HI9z1XaZNBrJURtCoUT5SUnxFr8s3BzRl+cbzUq8=" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+
+
+<style>
+
+body {
+  font-family: Arial, Helvetica, sans-serif; 
+  background-color: #CCCCFF ;
+}
+*{
+   margin: 0;
+   padding:0;
+  box-sizing: border-box;
+}
+html {
+	scroll-behavior: smooth;
+}
+body {
+   font-family:Arial,Helvetica,sans-serif;
+  }
+.hero {
+}
+ nav {
+	position: fixed;
+	width: 100%;
+	background-color: #fff;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	padding: 10px 5%;
+	box-shadow: 3px 2px 10px rgba(0, 0, 0, 0.15);
+    z-index: 999;	
+}
+nav img {
+	height: 95px;
+	width: 400px;
+	cursor: pointer; 
+}
+
+<!--nav .navigation {
+	display: flex;
+}-->
+#menu-btn {
+	width: 30px;
+	height: 30px;
+	display: none;
+}
+#menu-close {
+	width: 10px;
+	height: 10px;
+	display: none;
+}
+nav .navigation ul {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+}
+nav .navigation ul li {
+	list-style: none;
+	margin-left: 20px;
+}	
+nav .navigation ul li a {
+	 display: block;
+	text-decoration: none;
+	color: rgb(21, 21, 100);
+	font-size: 20px;
+	font-weight: 500;
+	transition: 0.3s ease;
+}	
+nav .navigation ul li a:hover {
+	background-color: #0f1b3e;
+    color: yellow;
+} 
+.dropdown {
+	float: left;
+	overflow: hidden;
+}
+.dropdown .dropbtn {
+	font-size: 20px;
+	border: none;
+	outline: none;
+	color: black;
+	padding: 14px 16px;
+	background-color: inherit;
+	font-family: inherit;
+	margin: 0;
+}
+.dropdown .dropdown-content {
+	display: none;
+	position: absolute;
+	background-color: rgb(21,21,100);
+	min-width: 100px;
+	z-index: 1;
+}
+.dropdown .dropdown-content a {
+	float: none;
+	color: #fff;
+	padding: 10px 10px;
+	text-decoration: none;
+	display: block;
+	text-align: left;
+}
+.dropdown:hover .dropbtn {
+	background-color: #f2f2f2;
+	color: black;
+}
+.dropdown .dropdown-content a:hover {
+	background-color: #ddd;
+	color: black;
+}
+.dropdown:hover .dropdown-content {
+	display: block;
+}
+@media screen and (max-width: 600px) {
+	.navigation .responsive {position: relative; }
+	.navigation .responsive .icon {
+		position: absolute;
+		right: 0;
+		top: 0;
+	}
+	.navigation .responsive a {
+		float: none;
+		display: block;
+		text-align: left;
+	}
+	.navigation .responsive .dropdown{float: none;}
+	.navigation .responsive .dropdown-content {position: relative;}
+	.navigation .responsive .dropdown .dropbtn {
+		 display: block;
+		 width: 100%;
+		 text-align: left;
+	}
+}
+.sub-menu-wrap {
+	position: absolute;
+	top: 100%;
+	right: 1%;
+	width: 180px;
+	max-height: 0px;
+	overflow: hidden;
+	transition: max-height 0.5s;
+}
+.sub-menu-wrap.open-menu {
+	max-height: 350px;
+	
+}
+.sub-menu {
+	background: #fff;
+	padding: 15px;
+	margin: 10px;
+}
+
+
+
+@media(max-width: 769px) {
+	nav {
+       padding: 15px 20px;
+    }
+	#menu-btn {
+	display: initial;
+    }
+    #menu-close {
+	display: initial;
+	font-size: 1.5rem;
+	color: #fff;
+	padding: 30px 0 20px 20px;
+    }
+	nav .navigation ul {
+    position: absolute;
+	top: 0;
+	right: -220px;
+	width: 220px;
+	height: 100vh;
+	background: rgba(17, 20, 104, 0.45);
+	backdrop-filter: blur(4.5px);
+	border: 1px solid rgba(255,255,255,0.18);
+    display: flex;
+	flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+	transition: 0.3s ease;
+    }
+	nav .navigation ul.active{
+		right: 0;
+	}
+	
+     nav .navigation ul li {
+		 padding: 20px 0 20px 40px;
+		 margin-left: 0;
+	 }
+	 nav .navigation ul li a {
+		 color: #fff;
+	 }
+}
+
+
+
+
+
+
+#home12 {
+	background-image: url("https://blogger.googleusercontent.com/img/a/AVvXsEge9AUGDsUxxXOoTYlpAdAezBMz_Wv2jl-5kjPyKJuYncbdrZ058Zz4myC8gybPfiMLYCXq4o5n9Tsfsk2JEgDNfGojy89o__3N8k6HKgs4JIObTqEL-z6o4ADzSF5g5ViDJLC_F8eRhFcBzfI7GjfOD60aFrQ9ArfA8mQDcxnDhoWuiytpBf38l63U");
+	width: 100%;
+	height: 35vh;
+	background-size: cover;
+	background-position: center;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	text-align: center;color: white;
+	font-size: 30px;
+	font-family: cursive;
+	text-align: center;
+	padding-top: 70px;
+}
+.course-box11{
+	width: 90%;
+	background-color: #ffffff;
+	border: 3px solid none;
+	border-radius: 15px;
+	margin-left: 10px;
+	display: table-cell;
+    padding: 30px 30px;
+	filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5));
+}
+#course-container11{
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+	padding: 6vw;
+}
+#course-container11 .courses{
+	width: 80%;
+}
+#course-container11 .courses img{
+	width: 60%;
+	height: 30%;
+	border-radius: 19px;
+}
+#course-container11 .courses .info11 {
+	padding-bottom: 60px;
+	padding-right: 25px;
+}
+#course-container11 .courses .info11 h1{
+    font-size: 45px;
+}
+#course-container11 .courses .info11 h2{
+     font-family: cursive;
+	 font-size: 30px;
+}
+#course-container11 .courses .info11 h3{
+	color: #29303B;
+	padding: 15px 0 10px 0;
+}
+#course-container11 .courses .info11 p{
+	color: black;
+	padding-bottom: 30px;
+	font-family: Georgia, serif;
+	font-size: 20px;
+}
+#course-container11 .courses .info11 a{
+	text-decoration: none;
+	font-size: 0.9rem;
+	padding: 13px 35px;
+	background-color: rgb(21, 21, 100);
+	color: #fff;
+	border-radius:5px;
+	font-weight: 600;
+}
+
+#course-container11 .coursrinfo11{
+	width: 100%;
+	margin-top: 20px;
+}
+#course-container11 .coursrinfo11 img{
+	width: 50%;
+	height: 47vh;
+	border: 5px solid #A0C3F3 ;
+	
+	padding: 15px;
+	margin-right: 7px;
+	filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5));
+}
+course-container11 .coursrinfo11 p{
+	text-align: justify;
+}
+#course-container11 .course-box11 .tab_foot button{
+    width: 200px;
+	height: 40px;
+    padding: 0px 0px;
+    border: 1px solid;
+    border-radius: 25px;
+   cursor: pointer; 
+   transition: all 0.5s ease;
+   color: #fff;
+   background: rgb(21,21,100);
+   justify-content: center;
+   font-size: 20px;
+   margin-left: 30px;
+  
+ 
+   
+}
+#course-container11 .course-box11 .tab_foot button: hover{
+    color: rgb(21,21,100);
+    background: #fff;
+}
+
+@media screen and (max-width: 600px) {
+.course-box11{
+	width: 110%;
+	}
+#course-container11 .courses .info11 h1{
+    font-size: 25px;
+}
+#course-container11 .coursrinfo11 img{
+	width: 97%;
+	height: 40vh;
+	}
+}
+
+
+</style>
+</head>
+<body>
+
+
+<div class="hero">
+<nav>                                          <!--navigation-->
+                                                          
+	<img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgxG_3rFCwf-Sb0nPEtog3YbTzdBRWDYE7D359SasU73HpUayt2aYgG7EqOmogXvzXb33sb4MEvfTRxFHpEwoBRqJeP63QD9vcWPyIrLC2lLRfk3TpGYSFT2Jkc4KpSwxGKoBtAUx_ug3ZnthOEo0izFuElECZDcVvmrvicxVq3JbEN2YOrlyw7GVdW/s320/Techyouth%20logo1.png" alt="">
+      
+   <div class="navigation">
+   <ul>
+          <i id="menu-close" class="fa fa-close"> </i>
+          <li><a href="index.html" class="active">Home</a></li>
+		  <li><a href="aboutus.html"> About Us </a></li>
+		  <li><a href="itcourses.html"> IT Courses</li>
+		  <li><a href="certifiedcourses.html"> Others </a></li>
+		  <li><a href="blog.html"> Blog </a></li>
+		  <li><a href="faq.html"> FAQ </a></li>
+		  <div class="dropdown">
+             <li class="dropbtn"><a href="#"> More
+		     <i class="fa fa-caret-down"> </i>
+		  </li>
+		  <div class="dropdown-content">
+		     <a href="feedback.html">Feedback </a>
+			 <a href="tc.html">Terms &<br>Condition</a>
+		  </div>
+		  </div>
+		 
+   </ul>
+   </div>
+   <div class="sub-menu-wrap" id="subMenu">
+      <div class="sub-menu">
+
+	  </div>
+   </div>
+   <img id="menu-btn" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj378EwcchYeTv5mz32-Mp5P1IHGbYhpYczO_oxeAipLCLqLmG1M5frofK0vbeiwnaq80NcLaHIOIrk2kOSihVtiaSGgn_G_Pvgho0V0pfxnppRHq-i1iN7YE_4B4z-n5BfcgOXfe5Cu6CpeA_emGvXiRVNBkXKhURWF2maxfx8DTpjJf-7y9Al8NvM/w225-h176/baricon.png" alt="">   
+   
+</nav>
+</div>
+
+<script>
+	let subMenu = document.getElementById("subMenu");
+	function toggleMenu(){
+	    subMenu.classList.toggle("open-menu");
+	}
+	
+	
+	
+	$('#menu-btn').click(function(){
+	       $('nav .navigation ul').addClass('active')
+	});
+	
+	$('#menu-close').click(function(){
+	       $('nav .navigation ul').removeClass('active')
+	});
+	
+	
+	
+	
+
+</script>	
+
+
+<br>
+<br>
+<br>
+<br>
+<br> 
+
+<div>
+   <section id="home12">
+    <div class="txtnm">
+    <h1><b> CERTIFIED COURSES </b></h1>
+	</div>
+</div>
+<br>
+
+<section id="course-container11">
+<div class="course-box11">
+ <div class="courses coursrinfo11">
+  <div class="info11"><hr><hr>
+   <div  style="background: linear-gradient(to bottom, #000066 0%, #9900ff 100%);color:white";><br><br>
+   <h1> <center>Project Management</center></h1><br><br>
+   </div><hr><br><br>
+   
+   <div>
+    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjyns3lkxcRuZYMhRnN-u46aCiA8UYT2alWbDerFb2THirN19ZzY0zEUQbEef2vOcqg2LHjR0t9GbNXwe41MmrXAmCgIKKRNPvQAcdZbWHKSK9nB_cePtpwQJq1NoHqX7HtEcPH0Lv8osw-xK1eFrJvUCeEPd8MI4cmCxeC3y1ppeSnBzgGdCWj666m/s320/p1.jpg" align="right" style="border-radius:0% 0%";><br>
+  <h2>What is Project Management?</h2><br>
+  <p>Project management is the practice of planning, organizing, and overseeing the tasks, resources, and budget required to complete a project successfully. It is a process of applying knowledge, skills, tools, and techniques to meet the project's requirements within the given constraints of time, budget, and scope.<br><br>
+Project management involves a series of steps, including project initiation, planning, execution, monitoring and control, and project closure. During project initiation, the project manager defines the project's objectives, scope, and constraints, and identifies the stakeholders involved in the project. During planning, the project manager develops a project plan, which includes a schedule, budget, and resource allocation.</p>
+  </div><hr><hr><br>
+  
+  <div>
+  <h2>What are types of Project Management</h2><br>
+  <p>There are several types of project management approaches, including:<br><br>
+<b><u> Waterfall Project Management</u></b> : The waterfall approach is a linear and sequential approach to project management, where the project progresses through a series of stages, with each stage dependent on the previous stage's completion. The approach is often used in software development projects, where requirements are fixed and well understood.<br>
+<b><u>Agile Project Management</u></b> : Agile is an iterative approach to project management, where the project is broken down into smaller, manageable tasks, and each task is completed in a series of iterations. The approach is well suited for software development projects, where the requirements may change frequently.<br>
+<b><u>Scrum Project Management</u></b> : Scrum is a subset of Agile, and it is a framework for managing and completing complex projects. The approach involves the use of sprints or short development cycles, with each sprint delivering a potentially shippable product increment.<br>
+<b><u>Lean Project Management</u></b> : Lean is an approach that focuses on reducing waste and maximizing value. The approach is often used in manufacturing, but it can also be used in software development projects.<br>
+<b><u>Six Sigma Project Management</u></b> : Six Sigma is a data-driven approach to project management, with a focus on eliminating defects and improving processes. The approach is often used in manufacturing but can also be used in software development projects.<br>
+<b><u>PRINCE2 Project Management</u></b> : PRINCE2 (PRojects IN Controlled Environments) is a process-based approach to project management, with a focus on the organization, management, and control of projects. The approach is widely used in the UK and is gaining popularity in other parts of the world.<br>
+<b><u>PMI Project Management</u></b> : PMI (Project Management Institute) is a professional organization that provides a framework for project management. The approach is based on the PMBOK (Project Management Body of Knowledge) and is widely recognized and used worldwide.</p>
+  </div><hr><hr><br>
+   
+   
+   <div>
+  <h2>How does project management come into existence?</h2><br>
+  <p>Project management has been around for centuries, with evidence of its use dating back to the construction of ancient Egyptian pyramids. However, project management as a formal discipline emerged in the mid-20th century with the development of complex engineering and military projects. In the 1950s and 1960s, the development of tools and techniques such as the Critical Path Method (CPM) and Program Evaluation and Review Technique (PERT) helped project managers plan and control large-scale projects.<br><br>
+In the 1980s and 1990s, the discipline of project management expanded beyond engineering and construction to include software development and other types of projects. This led to the development of project management methodologies such as Agile and Scrum, which emphasize collaboration, flexibility, and continuous improvement.
+Today, project management is a critical discipline for businesses and organizations of all sizes and across all industries, as it helps ensure that projects are completed on time, within budget, and to the desired quality level. With the increasing complexity of modern projects and the need for cross-functional teams to work together effectively, project management is more important than ever.</p>
+  </div><hr><hr><br>
+   
+   
+   <div>
+  <h2>The core components of Project Management</h2><br>
+  <p>The core components of project management typically include:<br><br>
+<b> I] Project Scope: </b>The project scope defines the goals and objectives of the project, the deliverables to be produced, and the tasks that need to be completed to achieve those goals. A well-defined scope is essential for a successful project.<br>
+<b> II] Project Schedule: </b>A project schedule outlines the timeline for completing the project. It includes start and end dates for each task, dependencies between tasks, and deadlines for completing each task.<br>
+<b> III] Project Budget: </b>The project budget outlines the resources required to complete the project, including personnel, equipment, and materials. It should be developed based on the project scope and schedule.<br>
+<b> IV] Project Quality: </b>Project quality ensures that the final deliverables meet the required standards and specifications. Quality management involves defining quality requirements, establishing quality standards, and implementing quality control measures.<br>
+<b> V] Project Risk: </b>Project risk management involves identifying potential risks that could impact the project's success and developing strategies to mitigate those risks. Risk management is an ongoing process that requires continuous monitoring and adjustment.<br>
+<b> VI] Project Communication: </b>Effective communication is essential for project success. Project managers need to communicate regularly with stakeholders, team members, and other project participants to ensure that everyone is on the same page.<br>
+<b> VII] Project Stakeholder Management: </b>Stakeholder management involves identifying stakeholders, understanding their needs and expectations, and developing strategies to manage their involvement in the project. It is important to keep stakeholders informed and engaged throughout the project to ensure their support and buy-in.<br>
+<b> VIII] Project Integration: </b>Project integration involves bringing together all the project components, including scope, schedule, budget, quality, risk, and communication, into a cohesive whole. Project integration ensures that all the project components are aligned and working towards the same goals.</p>
+  </div><hr><hr><br>
+   
+   
+   <div>
+    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhgFDTLCe7FPGNyqQoWgcBtCqWFFCbGguQ-6ddDw0NgfH2Y_q5ZfVB4eHTlleHhUdU5HIljjUzxmcKiRdaN_dbq25rFyoCPs5AVxlsCkYZyTIT7xBBJohWg8eonE-kf82scJkMjITYYdPFPQdb-NZsNxOYZoJG3yhze1oQJtyoPB2td8XpWJ2CE04fz/s320/prom.gif" align="left" style="border-radius:0% 0%";><br>
+  <h2>Why is it important to manage projects?</h2><br>
+  <p>Project management is important for a variety of reasons, including:<br><br>
+1. <u>Effective utilization of resources</u>: Projects require various resources, such as time, money, and personnel. Project management ensures that these resources are utilized effectively and efficiently to achieve project goals.<br>
+2. <u>Clear communication</u>: Project management involves clear and timely communication among project stakeholders, including team members, clients, and vendors. This ensures that everyone involved in the project is aware of the project goals, timelines, and progress.<br>
+3. <u>Meeting project objectives</u>: Effective project management ensures that projects are completed within the scope, budget, and timeline set at the outset. This increases the likelihood that project objectives will be met and that the project will be successful.<br>
+4. <u>Risk management</u>: Project management involves identifying potential risks and developing strategies to mitigate them. This can help prevent project delays, cost overruns, and other issues that can negatively impact project outcomes.<br>
+5. <u>Improved quality</u>: Project management ensures that quality standards are established and adhered to throughout the project lifecycle. This can help ensure that project outcomes meet or exceed stakeholder expectations.<br><br>
+Overall, project management provides a structured approach to achieving project objectives, helps manage risk and uncertainty, and ensures effective communication and utilization of resources.</p>
+  </div><hr><hr><br>
+   
+   
+   <div>
+  <h2>Examples of Project Management</h2><br>
+  <p>An example of project management could be the development of a new software product. The project management process would involve planning, executing, and controlling the project from start to finish.<br>
+1) The planning phase would involve determining the project goals, timeline, and budget, as well as identifying the resources needed and creating a project plan.<br>
+2) The execution phase would involve developing the software product, following the project plan, and monitoring progress to ensure that the project is on track.<br>
+3) The controlling phase would involve monitoring and controlling project risks, making changes to the project plan as needed, and ensuring that the project is completed on time and within budget.<br>
+4) Throughout the project management process, project managers would use various tools and techniques to ensure that the project is completed successfully, including risk management, stakeholder management, and quality control.</p>
+  </div><hr><hr><br>
+   
+   
+   <div>
+    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEidOykUNnDPTAsq6yThq5_Aw36MDOY-LviKOGIc09UMKOhE6ycszEsADGBqtomo2y7hvQogh-3u83AOx127J10U1gHLWchpPD1lA448V6Itn_9OjQw9KWOM1YhK4qpR_rVP4P1Ach00WrciCt8NOT_s9BJCx__sQWq-5v6wzIlXmQiRYUs3WBLOHUyx/s320/p5.webp" align="right" style="border-radius:0% 0%";><br>
+  <h2>The Career Path Progression for project management</h2><br>
+  <p>Project management is a versatile and challenging career path that offers opportunities for growth and advancement. Here is a typical career path progression for project managers:<br><br>
+<b> 1. Project Coordinator/Assistant: </b>This is an entry-level position where the individual is responsible for assisting the project manager in various tasks such as scheduling, budgeting, and monitoring project progress.<br>
+<b> 2. Project Manager: </b>This is the primary role in project management where the individual is responsible for managing the project from start to finish. They plan, execute, and close the project, ensuring it is completed within budget and on time.<br>
+<b> 3. Senior Project Manager: </b>This is a higher-level role that requires more experience and expertise in project management. Senior project managers are responsible for managing larger and more complex projects and supervising project managers.<br>
+<b> 4. Program Manager: </b>Program managers are responsible for managing multiple projects within a program. They oversee project managers and ensure that projects are aligned with the program's goals and objectives.<br>
+<b> 5. Portfolio Manager: </b>Portfolio managers are responsible for managing a portfolio of projects and programs. They ensure that the portfolio aligns with the organization's strategic objectives and delivers the desired business outcomes.<br>
+<b> 6. Director of Project Management: </b>This is a senior management role that oversees the entire project management function within an organization. They ensure that projects and programs are aligned with the organization's strategic objectives and deliver the desired business outcomes.<br>
+<b> 7. Chief Project Officer (CPO): </b>This is the highest level of project management within an organization. CPOs are responsible for setting the strategic direction of the project management function and ensuring that it delivers value to the organization. They typically report directly to the CEO or COO.</p>
+  </div><hr><hr><br>
+   
+    <div class="tab_foot flex_align_justify">
+ <button onclick ="window.location.href='computernet.html';" class="agree">
+              Visit Next Course
+            </button>
+   
+   
+  </div> 
+   
+   
+   
+  </div> 
+ </div>
+</div>
+</section>
+
+ 
+                                <!--footer-->
+<iframe src=
+"footerdemo.html"
+height="400px"
+width="100%"
+align="center">
+
+</iframe>
+
+</body>
+</html>

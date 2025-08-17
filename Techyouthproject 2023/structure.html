@@ -1,0 +1,529 @@
+<html>
+<head>
+ <title>Data Structure</title>
+ <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"> 
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  	<script src="https://code.jquery.com/jquery-3.6.4.min.js" integrity="sha256-oP6HI9z1XaZNBrJURtCoUT5SUnxFr8s3BzRl+cbzUq8=" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<style>
+body {
+  font-family: Arial, Helvetica, sans-serif; 
+  background-color: #CCCCFF ;
+}
+*{
+   margin: 0;
+   padding:0;
+  box-sizing: border-box;
+}
+html {
+	scroll-behavior: smooth;
+}
+body {
+   font-family:Arial,Helvetica,sans-serif;
+  }
+.hero {
+}
+ nav {
+	position: fixed;
+	width: 100%;
+	background-color: #fff;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	padding: 10px 5%;
+	box-shadow: 3px 2px 10px rgba(0, 0, 0, 0.15);
+    z-index: 999;	
+}
+nav img {
+	height: 95px;
+	width: 400px;
+	cursor: pointer; 
+}
+
+<!--nav .navigation {
+	display: flex;
+}-->
+#menu-btn {
+	width: 30px;
+	height: 30px;
+	display: none;
+}
+#menu-close {
+	width: 10px;
+	height: 10px;
+	display: none;
+}
+nav .navigation ul {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+}
+nav .navigation ul li {
+	list-style: none;
+	margin-left: 20px;
+}	
+nav .navigation ul li a {
+	 display: block;
+	text-decoration: none;
+	color: rgb(21, 21, 100);
+	font-size: 20px;
+	font-weight: 500;
+	transition: 0.3s ease;
+}	
+nav .navigation ul li a:hover {
+	background-color: #0f1b3e;
+    color: yellow;
+} 
+.dropdown {
+	float: left;
+	overflow: hidden;
+}
+.dropdown .dropbtn {
+	font-size: 20px;
+	border: none;
+	outline: none;
+	color: black;
+	padding: 14px 16px;
+	background-color: inherit;
+	font-family: inherit;
+	margin: 0;
+}
+.dropdown .dropdown-content {
+	display: none;
+	position: absolute;
+	background-color: rgb(21,21,100);
+	min-width: 100px;
+	z-index: 1;
+}
+.dropdown .dropdown-content a {
+	float: none;
+	color: #fff;
+	padding: 10px 10px;
+	text-decoration: none;
+	display: block;
+	text-align: left;
+}
+.dropdown:hover .dropbtn {
+	background-color: #f2f2f2;
+	color: black;
+}
+.dropdown .dropdown-content a:hover {
+	background-color: #ddd;
+	color: black;
+}
+.dropdown:hover .dropdown-content {
+	display: block;
+}
+@media screen and (max-width: 600px) {
+	.navigation .responsive {position: relative; }
+	.navigation .responsive .icon {
+		position: absolute;
+		right: 0;
+		top: 0;
+	}
+	.navigation .responsive a {
+		float: none;
+		display: block;
+		text-align: left;
+	}
+	.navigation .responsive .dropdown{float: none;}
+	.navigation .responsive .dropdown-content {position: relative;}
+	.navigation .responsive .dropdown .dropbtn {
+		 display: block;
+		 width: 100%;
+		 text-align: left;
+	}
+}
+.sub-menu-wrap {
+	position: absolute;
+	top: 100%;
+	right: 1%;
+	width: 180px;
+	max-height: 0px;
+	overflow: hidden;
+	transition: max-height 0.5s;
+}
+.sub-menu-wrap.open-menu {
+	max-height: 350px;
+	
+}
+.sub-menu {
+	background: #fff;
+	padding: 15px;
+	margin: 10px;
+}
+
+
+
+@media(max-width: 769px) {
+	nav {
+       padding: 15px 20px;
+    }
+	#menu-btn {
+	display: initial;
+    }
+    #menu-close {
+	display: initial;
+	font-size: 1.5rem;
+	color: #fff;
+	padding: 30px 0 20px 20px;
+    }
+	nav .navigation ul {
+    position: absolute;
+	top: 0;
+	right: -220px;
+	width: 220px;
+	height: 100vh;
+	background: rgba(17, 20, 104, 0.45);
+	backdrop-filter: blur(4.5px);
+	border: 1px solid rgba(255,255,255,0.18);
+    display: flex;
+	flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+	transition: 0.3s ease;
+    }
+	nav .navigation ul.active{
+		right: 0;
+	}
+	
+     nav .navigation ul li {
+		 padding: 20px 0 20px 40px;
+		 margin-left: 0;
+	 }
+	 nav .navigation ul li a {
+		 color: #fff;
+	 }
+}
+
+
+
+#home8 {
+	background-image: url("https://blogger.googleusercontent.com/img/a/AVvXsEge9AUGDsUxxXOoTYlpAdAezBMz_Wv2jl-5kjPyKJuYncbdrZ058Zz4myC8gybPfiMLYCXq4o5n9Tsfsk2JEgDNfGojy89o__3N8k6HKgs4JIObTqEL-z6o4ADzSF5g5ViDJLC_F8eRhFcBzfI7GjfOD60aFrQ9ArfA8mQDcxnDhoWuiytpBf38l63U");
+	width: 100%;
+	height: 35vh;
+	background-size: cover;
+	background-position: center;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	color: white;
+	font-size: 30px;
+	font-family: cursive;
+	text-align: center;
+	padding-top: 70px;
+}
+.course-box7{
+	width: 90%;
+	background-color: #ffffff;
+	border: 3px solid none;
+	border-radius: 15px;
+	margin-left: 10px;
+	display: table-cell;
+    padding: 30px 30px;
+	filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5));
+}
+#course-container7{
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+	padding: 6vw;
+}
+#course-container7 .courses{
+	width: 80%;
+}
+#course-container7 .courses img{
+	width: 60%;
+	height: 30%;
+	border-radius: 19px;
+}
+#course-container7 .courses .info7 {
+	padding-bottom: 60px;
+	padding-right: 25px;
+}
+#course-container7 .courses .info7 h1{
+    font-size: 45px;
+}
+#course-container7 .courses .info7 h2{
+     font-family: cursive;
+	 font-size: 30px;
+}
+#course-container7 .courses .info7 h3{
+	color: #29303B;
+	padding: 15px 0 10px 0;
+}
+#course-container7 .courses .info7 p{
+	color: black;
+	padding-bottom: 30px;
+	font-family: Georgia, serif;
+	font-size: 20px;
+}
+#course-container7 .courses .info7 a{
+	text-decoration: none;
+	font-size: 0.9rem;
+	padding: 13px 35px;
+	background-color: rgb(21, 21, 100);
+	color: #fff;
+	border-radius:5px;
+	font-weight: 600;
+}
+
+#course-container7 .coursrinfo7{
+	width: 100%;
+	margin-top: 20px;
+}
+#course-container7 .coursrinfo7 img{
+	width: 52%;
+	height: 57vh;
+	border: 4.5px solid #000;
+	
+	padding: 10px;
+	margin-right: 10px;
+	filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5));
+}
+course-container7 .coursrinfo7 p{
+	text-align: justify;
+}
+#course-container7 .course-box7 .tab_foot button{
+    width: 200px;
+	height: 40px;
+    padding: 0px 0px;
+    border: 1px solid;
+    border-radius: 25px;
+   cursor: pointer; 
+   transition: all 0.5s ease;
+   color: #fff;
+   background: rgb(21,21,100);
+   justify-content: center;
+   font-size: 20px;
+   margin-left: 30px;
+  
+ 
+   
+}
+#course-container7 .course-box7 .tab_foot button: hover{
+    color: rgb(21,21,100);
+    background: #fff;
+}
+
+
+@media screen and (max-width: 600px) {
+.course-box7{
+	width: 110%;
+	}
+#course-container7 .courses .info7 h1{
+    font-size: 25px;
+}
+#course-container7 .coursrinfo7 img{
+	width: 97%;
+	height: 40vh;
+	}
+}
+
+</style>
+</head>
+<body>
+
+<div class="hero">
+<nav>                                          <!--navigation-->
+                                                          
+	<img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgxG_3rFCwf-Sb0nPEtog3YbTzdBRWDYE7D359SasU73HpUayt2aYgG7EqOmogXvzXb33sb4MEvfTRxFHpEwoBRqJeP63QD9vcWPyIrLC2lLRfk3TpGYSFT2Jkc4KpSwxGKoBtAUx_ug3ZnthOEo0izFuElECZDcVvmrvicxVq3JbEN2YOrlyw7GVdW/s320/Techyouth%20logo1.png" alt="">
+      
+   <div class="navigation">
+   <ul>
+          <i id="menu-close" class="fa fa-close"> </i>
+          <li><a href="index.html" class="active">Home</a></li>
+		  <li><a href="aboutus.html"> About Us </a></li>
+		  <li><a href="itcourses.html"> IT Courses</li>
+		  <li><a href="certifiedcourses.html"> Others </a></li>
+		  <li><a href="blog.html"> Blog </a></li>
+		  <li><a href="faq.html"> FAQ </a></li>
+		  <div class="dropdown">
+             <li class="dropbtn"><a href="#"> More
+		     <i class="fa fa-caret-down"> </i>
+		  </li>
+		  <div class="dropdown-content">
+		     <a href="feedback.html">Feedback </a>
+			 <a href="tc.html">Terms &<br>Condition</a>
+		  </div>
+		  </div>
+		 
+   </ul>
+   </div>
+   <div class="sub-menu-wrap" id="subMenu">
+      <div class="sub-menu">
+
+	  </div>
+   </div>
+   <img id="menu-btn" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj378EwcchYeTv5mz32-Mp5P1IHGbYhpYczO_oxeAipLCLqLmG1M5frofK0vbeiwnaq80NcLaHIOIrk2kOSihVtiaSGgn_G_Pvgho0V0pfxnppRHq-i1iN7YE_4B4z-n5BfcgOXfe5Cu6CpeA_emGvXiRVNBkXKhURWF2maxfx8DTpjJf-7y9Al8NvM/w225-h176/baricon.png" alt="">   
+   
+</nav>
+</div>
+
+<script>
+	let subMenu = document.getElementById("subMenu");
+	function toggleMenu(){
+	    subMenu.classList.toggle("open-menu");
+	}
+	
+	
+	
+	$('#menu-btn').click(function(){
+	       $('nav .navigation ul').addClass('active')
+	});
+	
+	$('#menu-close').click(function(){
+	       $('nav .navigation ul').removeClass('active')
+	});
+	
+	
+	
+	
+
+</script>	
+
+
+<br>
+<br>
+<br>
+<br>
+<br>  
+
+
+<div>
+   <section id="home8">
+    <div class="txtnm">
+    <h1><b> CERTIFIED COURSES </b></h1>
+	</div>
+</div>
+<br>
+
+<section id="course-container7">
+<div class="course-box7">
+ <div class="courses coursrinfo7">
+  <div class="info7"><hr><hr>
+   <div  style="background: linear-gradient(to bottom, #000066 0%, #9900ff 100%);color:white";><br><br>
+   <h1> <center>Data Structure</center></h1><br><br>
+   </div><hr><br><br>
+   
+   <div>
+   <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhiQDZtpweJlXmOadTB_jI6Zir7Up8ZjtomUDTKvGJVlX7ojdgYewu74jhvkLzslW2gePwCuIKRDKUDwPu8yUHiwOPSRbCPHR-cUuU7MpG4GfMCFC3If7maVcateucJsVREinP3v8SH_dzJP37EOMz5nWTH-oNR9r2sg2PCio1hdsXWPpmR6j_RK7oL/s320/st.webp" align="left" style="border-radius:0% 0%";><br>
+  <h2>Data Structure</h2><br>
+  <p>Data structure is a way of organizing and storing data in a computer program so that it can be accessed and used efficiently. It is a fundamental concept in computer science and is used in almost every area of computing, from databases to operating systems to artificial intelligence.<br><br>
+A data structure can be thought of as a container that holds data, and provides operations that can be performed on the data. Some common operations that data structures provide include inserting new data, removing existing data, searching for data, and sorting data.</p>
+  </div><hr><hr><br><br>
+  
+  <div>
+  <h2>Why Data Structure is important?</h2><br>
+  <p>Data structure is important because it allows efficient storage and retrieval of data, which is a fundamental requirement in computer science and programming. 
+  The use of appropriate data structures enables faster access to data, efficient memory usage, and improved performance of algorithms. It also simplifies program design and maintenance, as well as facilitates the implementation of complex operations on data. Good knowledge of data structures is essential for computer programmers, software engineers, and other IT professionals to develop robust and scalable software applications.</p>
+  </div><hr><hr><br>
+  
+  <div>
+  <h2>Characteristics of Data Structure</h2><br>
+  <p>The characteristics of data structures include:<br><br>
+<b>1. Memory management: </b>Data structures are used to manage memory in an efficient manner. They allocate and deallocate memory according to the requirements of the program.<br>
+<b>2. Access and retrieval: </b>Data structures enable easy and quick access and retrieval of data. They allow efficient searching, sorting, and indexing of data.<br>
+<b>3. Storage efficiency: </b>Data structures are designed to use storage space in an optimal manner. They aim to minimize the storage space used while ensuring the fast retrieval of data.<br>
+<b>4. Flexibility: </b>Data structures are flexible and can be adapted to the changing needs of the program. They allow the addition, removal, and modification of data elements without causing any adverse effects on the program.<br>
+<b>5. Data abstraction: </b>Data structures enable data abstraction, which means that they can represent complex data in a simplified manner. This simplification helps in the efficient processing of data.<br>
+<b>6. Modularity: </b>Data structures can be designed as modules that can be reused in different programs. This modularity saves time and effort in programming and also helps in the maintenance of the code.</p>
+  </div><hr><hr><br>
+  
+  <div>
+  <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjqPPRsuCAkFhA_OjNKK8gIMfpCeKGGwDcjCciUPKi1tJATtwSEsQAGznZnmiZgVzE5XRXrW3KP-C_-7iBEyElubiGEDbnoECnDRO6gDyOfBJ7UPIuzw_S1jKJ2AfLNkmenIws3g-m6OTHzCgcghX_wJaNiGsfpQbhRGTTRi0MEfOl8JujLK-P-9UsM/w320-h224/datas.gif" align="right" style="border-radius:0% 0%";><br>
+  <h2>How are Data Structure used?</h2><br>
+  <p>Data structures are used in a wide range of applications, such as:<br><br>
+-  Database Management Systems: Data structures are used to organize data in a database management system, allowing for fast retrieval and processing of data.<br>
+-  Operating Systems: Data structures such as queues, stacks, and linked lists are used in operating systems to manage system resources such as memory and input/output devices.<br>
+-  Compilers and Interpreters: Data structures such as parse trees and symbol tables are used in compilers and interpreters to parse, analyze, and interpret programming code.<br>
+-  Artificial Intelligence: Data structures such as trees and graphs are used in artificial intelligence to represent knowledge and make decisions based on that knowledge.<br>
+-  Computer Networking: Data structures such as packets, headers, and queues are used in computer networking to manage and transfer data between systems.<br>
+Overall, data structures are a fundamental component of computer science and are used in almost every aspect of computing.</p>
+  </div><hr><hr><br>
+  
+  <div>
+  <h2>Applications of Data Structure</h2><br>
+  <p>Data structures have a wide range of applications across different fields such as:<br><br>
+<b>1)  Computer Science: </b>Data structures are fundamental to computer science and are used extensively in the design of algorithms and programming languages.<br>
+<b>2)  Database Management: </b>Data structures are used to organize and manage data in databases, enabling efficient data retrieval and manipulation.<br>
+<b>3)  Artificial Intelligence: </b>Data structures are used to represent and manipulate knowledge in artificial intelligence systems.<br>
+<b>4)  Image Processing: </b>Data structures are used to represent and process images in image processing applications.<br>
+<b>5)  Web Development: </b>Data structures are used to represent and manipulate data in web applications, enabling efficient storage and retrieval of information.<br>
+<b>6)  Geographic Information Systems (GIS): </b>Data structures are used to represent and manipulate geographic data in GIS applications.<br>
+<b>7)  Operating Systems: </b>Data structures are used in the design and implementation of operating systems to manage resources such as memory, files, and processes.<br>
+Networking: Data structures are used to represent and manipulate data in networking applications, enabling efficient transmission and processing of information.</p>
+  </div><hr><hr><br>
+  
+  <div>
+  <img src="https://blogger.googleusercontent.com/img/a/AVvXsEgPkkdZ7Mwcq-FuZHnS_Ex6pQ6pKUiDWPp_DinDNLlrcfc5V1J5VAhsmXXSVsNnXiOmH7WFrnT22-TmPPbYjaBaZ1ojUTwdsUsjjpfYPdm_KmIyBFH0d4kv7fUimtI0bwrW7ZvivpOBQ52PRE559Utu9esGjzyiu_LEejcfM-lV0jkV1T7CH-B5mHdl" align="right" style="border-radius:0% 0%";><br>
+  <h2>Classification of Data Structure</h2><br>
+  <p>Data structures can be classified into two broad categories:<br><br>
+<b> Primitive data structures: </b>These are the basic or fundamental data structures that are directly operated upon by machine instructions. They include integer, float, double, character, and pointer data types.<br><br>
+<b> Non-primitive data structures: </b>These are complex data structures that are built using primitive data types and can be used to solve more complex problems. Non-primitive data structures can be further classified as:<br><br>
+1) Arrays<br>
+2) Stacks<br>
+3) Queue<br>
+4) Linked lists<br>
+5) Trees<br>
+6) Graphs<br>
+7) Hash tables</p>
+  </div><hr><hr><br>
+  
+  <div>
+  <h2>Explain most popular Data Structure</h2><br>
+  <p>Some of the most popular data structures are:<br><br>
+1] <b>Arrays: </b>Arrays are the simplest data structure that stores a fixed-size sequence of elements of the same data type. It is the foundation of many other data structures, such as stacks and queues.<br>
+2] <b>Linked Lists: </b>Linked lists are another basic data structure, where each element or node contains a data field and a reference to the next node in the sequence. It allows for dynamic memory allocation and is useful for implementing abstract data types like queues and stacks.<br>
+3] <b>Stacks: </b>A stack is a collection of elements, where the last element added is the first one to be removed. It is commonly used in programming languages for maintaining function calls and other operations that require a last-in, first-out (LIFO) data structure.<br>
+4] <b>Queues: </b>Queues are similar to stacks, but with a first-in, first-out (FIFO) structure. It is useful for operations that require a specific order, such as processing requests or messages.<br>
+5] <b>Trees: </b>Trees are a hierarchical data structure where each element or node has a parent node and zero or more child nodes. It is commonly used in computer science for searching, sorting, and representing hierarchical relationships.<br>
+6] <b>Graphs: </b>Graphs are a non-linear data structure, consisting of a set of nodes or vertices, and a set of edges that connect them. It is useful for modeling complex relationships and processes, such as social networks and transportation systems.<br>
+7] <b>Hash Tables: </b>Hash tables are a type of data structure that maps keys to values, using a hash function to determine the index of each key-value pair. It allows for fast access to data and is commonly used in database indexing and caching.<br><br>
+Each data structure has its own advantages and disadvantages, and the choice of data structure depends on the specific application and use case.
+</p>
+  </div><hr><hr><br>
+  
+  <div>
+  <h2>Future Opportunities in Data Structure</h2><br>
+  <p>- Data structures are an essential part of computer science and have a wide range of applications in industries such as finance, healthcare, telecommunications, e-commerce, and more. As the amount of data generated by organizations continues to grow, the need for efficient data structures that can handle this data also increases. This presents several opportunities for professionals with expertise in data structures, including:<br><br>
+<b>- Data engineer: </b>Data engineers are responsible for designing and maintaining the systems and infrastructure required to process, store, and analyze large amounts of data. They use data structures to organize and optimize data storage and retrieval.<br>
+<b>- Data analyst: </b>Data analysts use data structures to analyze large data sets and identify patterns and insights that can help organizations make data-driven decisions.<br>
+<b>- Software engineer: </b>Software engineers use data structures to design and build efficient and scalable software systems that can handle large amounts of data.<br>
+<b>- Machine learning engineer: </b>Machine learning engineers use data structures to store and process large amounts of data used to train machine learning models.<br>
+<b>- Database administrator: </b>Database administrators use data structures to optimize and manage databases to ensure that data can be retrieved and updated quickly and efficiently.<br><br>
+Overall, data structures play a critical role in the efficient storage and retrieval of data, making them a valuable skillset for professionals in various industries and roles.</p>
+  </div><hr><hr><br>
+   
+   <div class="tab_foot flex_align_justify">
+ <button onclick ="window.location.href='blockchain.html';" class="agree">
+              Visit Next Course
+            </button>
+   
+   
+  </div> 
+   
+   
+  </div> 
+ </div>
+</div>
+</section>
+
+ 
+                                <!--footer-->
+<iframe src=
+"footerdemo.html"
+height="400px"
+width="100%"
+align="center">
+
+</iframe>
+
+</body>
+</html>

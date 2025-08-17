@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<script src="https://code.jquery.com/jquery-3.6.4.min.js" integrity="sha256-oP6HI9z1XaZNBrJURtCoUT5SUnxFr8s3BzRl+cbzUq8=" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <title>B.CS details</title>
+
+<style>
+body {
+   
+    background: #B09FCA;
+    font-family: 'Roboto', sans-serif;
+}
+*{
+   margin: 0;
+   padding:0;
+  box-sizing: border-box;
+}
+html {
+	scroll-behavior: smooth;
+}
+body {
+   font-family:Arial,Helvetica,sans-serif;
+  }
+.hero {
+}
+ nav {
+	position: fixed;
+	width: 100%;
+	background-color: #fff;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	padding: 10px 5%;
+	box-shadow: 3px 2px 10px rgba(0, 0, 0, 0.15);
+    z-index: 999;	
+}
+nav img {
+	height: 95px;
+	width: 400px;
+	cursor: pointer; 
+}
+
+<!--nav .navigation {
+	display: flex;
+}-->
+#menu-btn {
+	width: 30px;
+	height: 30px;
+	display: none;
+}
+#menu-close {
+	width: 10px;
+	height: 10px;
+	display: none;
+}
+nav .navigation ul {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+}
+nav .navigation ul li {
+	list-style: none;
+	margin-left: 20px;
+}	
+nav .navigation ul li a {
+	 display: block;
+	text-decoration: none;
+	color: rgb(21, 21, 100);
+	font-size: 20px;
+	font-weight: 500;
+	transition: 0.3s ease;
+}	
+nav .navigation ul li a:hover {
+	background-color: #0f1b3e;
+    color: yellow;
+} 
+.dropdown {
+	float: left;
+	overflow: hidden;
+}
+.dropdown .dropbtn {
+	font-size: 20px;
+	border: none;
+	outline: none;
+	color: black;
+	padding: 14px 16px;
+	background-color: inherit;
+	font-family: inherit;
+	margin: 0;
+}
+.dropdown .dropdown-content {
+	display: none;
+	position: absolute;
+	background-color: rgb(21,21,100);
+	min-width: 100px;
+	z-index: 1;
+}
+.dropdown .dropdown-content a {
+	float: none;
+	color: #fff;
+	padding: 10px 10px;
+	text-decoration: none;
+	display: block;
+	text-align: left;
+}
+.dropdown:hover .dropbtn {
+	background-color: #f2f2f2;
+	color: black;
+}
+.dropdown .dropdown-content a:hover {
+	background-color: #ddd;
+	color: black;
+}
+.dropdown:hover .dropdown-content {
+	display: block;
+}
+@media screen and (max-width: 600px) {
+	.navigation .responsive {position: relative; }
+	.navigation .responsive .icon {
+		position: absolute;
+		right: 0;
+		top: 0;
+	}
+	.navigation .responsive a {
+		float: none;
+		display: block;
+		text-align: left;
+	}
+	.navigation .responsive .dropdown{float: none;}
+	.navigation .responsive .dropdown-content {position: relative;}
+	.navigation .responsive .dropdown .dropbtn {
+		 display: block;
+		 width: 100%;
+		 text-align: left;
+	}
+}
+.sub-menu-wrap {
+	position: absolute;
+	top: 100%;
+	right: 1%;
+	width: 180px;
+	max-height: 0px;
+	overflow: hidden;
+	transition: max-height 0.5s;
+}
+.sub-menu-wrap.open-menu {
+	max-height: 350px;
+	
+}
+.sub-menu {
+	background: #fff;
+	padding: 15px;
+	margin: 10px;
+}
+
+
+
+@media(max-width: 769px) {
+	nav {
+       padding: 15px 20px;
+    }
+	#menu-btn {
+	display: initial;
+    }
+    #menu-close {
+	display: initial;
+	font-size: 1.5rem;
+	color: #fff;
+	padding: 30px 0 20px 20px;
+    }
+	nav .navigation ul {
+    position: absolute;
+	top: 0;
+	right: -220px;
+	width: 220px;
+	height: 100vh;
+	background: rgba(17, 20, 104, 0.45);
+	backdrop-filter: blur(4.5px);
+	border: 1px solid rgba(255,255,255,0.18);
+    display: flex;
+	flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+	transition: 0.3s ease;
+    }
+	nav .navigation ul.active{
+		right: 0;
+	}
+	
+     nav .navigation ul li {
+		 padding: 20px 0 20px 40px;
+		 margin-left: 0;
+	 }
+	 nav .navigation ul li a {
+		 color: #fff;
+	 }
+}
+
+
+
+
+
+
+
+
+.mytabs {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 100%;
+    padding: 30px;
+}
+.mytabs input[type="radio"] {
+    display: none;
+}
+.mytabs label {
+    padding: 20px;
+    height: 200%;
+    background: ;
+font-size: 27px;
+    font-weight: bold;
+color: #000000;
+}
+
+.mytabs .tab {
+    width: 100%;
+    padding: 20px;
+    background: #fff;
+    order: 1;
+    display: none;
+}
+.mytabs .tab h2 {
+    font-size: 3em;
+}
+
+.mytabs input[type='radio']:checked + label + .tab {
+    display: block;
+border-radius: 3%;
+}
+
+.mytabs input[type="radio"]:checked + label {
+    background: #fff;
+color: #564570;
+}
+               <!--course-inner-->
+#course-inner {
+    display: flex;
+justify-content: space-between;
+align-items: flex-start;
+padding: 8vw ;
+}
+#course-inner h2{
+     color: #29303B;
+}
+#course-inner p {
+     color: ;
+}
+
+#course-inner .overview{
+    width: 100%;
+}
+#course-inner .overview h2{
+display:block;
+}
+#course-inner .overview h2:hover{
+     background-color: #0f1b3e;
+color: #00FFFF;
+}
+#course-inner .overview h2 span{
+    color: #8A2BE2;
+}
+#course-inner .overview h2 span:hover{
+    color: #DDA0DD;
+}
+
+#course-inner .overview .course-img{
+     width: 100%;
+height: 270px;
+align-items: center;
+border-radius: 20px;
+     margin-top: 20px;
+     margin-left: 20px;
+}
+#course-inner .overview .course-head{
+     display: flex;
+align-items: flex-start;
+justify-content: space-between;
+}
+#course-inner .overview .course-head .c-name{
+     width: 70%;
+}
+#course-inner .overview .course-head .c-name h1{
+     color: #29303B;
+font-size: 25px;
+align-items: center;
+margin-left: 45px;
+
+}
+#course-inner .overview .course-head .c-name .star{
+     margin: 6px 0;
+}
+#course-inner .overview .course-head .c-name .star i{
+     color: #FDC93B;
+font-size: 0.9rem;
+}
+#course-inner .overview .course-head .c-name p{
+     font-size: 15px;
+margin-left: 20px;
+}
+#course-inner .overview .tutor {
+     width: 70%;
+}
+
+
+
+
+
+
+.learn p{
+     font-size: 16px;
+}
+.learn p i{
+     color: #654ce4;
+font-weight: 700;
+margin-right: 20px;
+}
+#course-inner .tutor{  
+     display: flex;
+}
+#course-inner .tutor img{
+     width: 70px;
+height: 70px;
+border-radius: 50%;
+margin-right: 10px;
+}
+#course-inner .tutor h1{
+     font-size: 16px;
+
+}
+
+
+h2{
+   display:block;
+}
+h2:hover{
+     background-color: #0f1b3e;
+color: #00FFFF;
+}
+h2 span{
+    color: #8A2BE2;
+}
+h2 span:hover{
+    color: #DDA0DD;
+}
+
+.enroll {
+     margin-top: 30px;
+margin-right: 30px;
+padding: 40px 60px 60px 70px;
+border-radius: 40%;
+box-shadow: 0px 20px 40px 0 rgb(226, 180, 242);
+align-items: center;
+}
+.enroll h3{
+     margin-top: 35px;
+     margin-left: 30px;
+padding-bottom: 5px;
+}
+.enroll p{
+     margin-left: 30px;
+padding-bottom: 5px;
+font-size: 15px;
+color: #64626e;
+}
+.enroll p i{
+     color: #654ce4;
+font-weight: 500;
+margin-right: 10px;
+width: 16px;
+height: 16px;
+line-height: 16px;
+text-align: center;
+}
+
+
+
+
+</style>
+
+</head>
+<body>
+<div class="hero">
+<nav>                                          <!--navigation-->
+                                                          
+	<img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgxG_3rFCwf-Sb0nPEtog3YbTzdBRWDYE7D359SasU73HpUayt2aYgG7EqOmogXvzXb33sb4MEvfTRxFHpEwoBRqJeP63QD9vcWPyIrLC2lLRfk3TpGYSFT2Jkc4KpSwxGKoBtAUx_ug3ZnthOEo0izFuElECZDcVvmrvicxVq3JbEN2YOrlyw7GVdW/s320/Techyouth%20logo1.png" alt="">
+      
+   <div class="navigation">
+   <ul>
+          <i id="menu-close" class="fa fa-close"> </i>
+          <li><a href="index.html" class="active">Home</a></li>
+		  <li><a href="aboutus.html"> About Us </a></li>
+		  <li><a href="itcourses.html"> IT Courses</li>
+		  <li><a href="certifiedcourses.html"> Others </a></li>
+		  <li><a href="blog.html"> Blog </a></li>
+		  <li><a href="faq.html"> FAQ </a></li>
+		  <div class="dropdown">
+             <li class="dropbtn"><a href="#"> More
+		     <i class="fa fa-caret-down"> </i>
+		  </li>
+		  <div class="dropdown-content">
+		     <a href="feedback.html">Feedback </a>
+			 <a href="tc.html">Terms &<br>Condition</a>
+		  </div>
+		  </div>
+		 
+   </ul>
+   </div>
+   <div class="sub-menu-wrap" id="subMenu">
+      <div class="sub-menu">
+
+	  </div>
+   </div>
+   <img id="menu-btn" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj378EwcchYeTv5mz32-Mp5P1IHGbYhpYczO_oxeAipLCLqLmG1M5frofK0vbeiwnaq80NcLaHIOIrk2kOSihVtiaSGgn_G_Pvgho0V0pfxnppRHq-i1iN7YE_4B4z-n5BfcgOXfe5Cu6CpeA_emGvXiRVNBkXKhURWF2maxfx8DTpjJf-7y9Al8NvM/w225-h176/baricon.png" alt="">   
+   
+</nav>
+</div>
+
+<script>
+	let subMenu = document.getElementById("subMenu");
+	function toggleMenu(){
+	    subMenu.classList.toggle("open-menu");
+	}
+	
+	
+	
+	$('#menu-btn').click(function(){
+	       $('nav .navigation ul').addClass('active')
+	});
+	
+	$('#menu-close').click(function(){
+	       $('nav .navigation ul').removeClass('active')
+	});
+	
+	
+	
+	
+
+</script>	
+<br>
+<br>
+<br>
+<br>
+<br>
+
+<div class="mytabs">
+     
+ <label for="tabfree"></label> <label for="tabfree"></label> <label for="tabfree"></label> <label for="tabfree"></label> <label for="tabfree"></label> <label for="tabfree"></label> <label for="tabfree"></label> <label for="tabfree"></label> <label for="tabfree"></label> <label for="tabfree"></label> <label for="tabfree"></label>
+
+    <input type="radio" id="tabfree" name="mytabs" checked="checked">
+    <label for="tabfree">Basic</label>
+    <div class="tab">
+
+<section id="course-inner">
+ <div class="overview">
+   <div class="course-head">
+     <div class="c-name"><br>
+ <img class="course-img" src="https://lh3.googleusercontent.com/-KjqR_GToiYM/ZC1FGOp3XLI/AAAAAAAARHE/UhVNdYNQdmY5ctJLORAoOzPOykQyACGCwCNcBGAsYHQ/h120/bsc-cs-blog-1.jpg" alt="">
+   <h1>BCS (Bachelor Of computer Science) Degree Course </h1>
+   <center><div class="star">
+   <i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="far fa-star"></i>
+   </div></center>
+
+   <p>B.CS typically refers to Bachelor of Computer Science, which is a three-year undergraduate degree program that provides students with a strong foundation in computer science and its applicati </p>
+      </div>
+
+   
+   </div>
+
+<h2 align="center"><span>B</span>as<span>ic</span></h2><br>
+<div class="tutor">
+  <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgt096V9EPWpbU4uJYxyxUWfXfgoJDVU1lmGgn_R5I2jHmv_tKbY8B0gDUAQWAYu90vslEqUtEnEWiCjwqQEhXWWwna-udSQ-68la_LwGovabS19Q86mG5usdUvhYFzvjygikJ5TkO6ftXqtcCdyNE-mmyV0Y7zBybkZiQy2n9xtcClC6OKHID83lfu/s1600/girlicon.png" alt="">
+  <div class="tutor-det">
+       <h1>VAR... Team </h1>
+<p> Web Developer </p>
+  </div>
+</div><br>
+<hr><br>
+
+  <h3>Course Overview </h3>
+<p>B.CS typically refers to Bachelor of Computer Science, which is a three-year undergraduate degree program that provides students with a strong foundation in computer science and its applications. The program covers various aspects of computer science, including programming languages, algorithms, data structures, computer networks, database systems, artificial intelligence, and software engineering.<p>
+<p>Eligibility criteria for B.CS may vary from one institution to another, but generally, students must have completed 10+2 or its equivalent with science stream (PCM) from a recognized board. Some institutions may also require students to clear entrance exams like JEE Main, BITSAT, or state-level engineering entrance exams to secure admission to B.CS programs.</p>
+<p>The B.CS program provides students with the knowledge and skills required to develop software applications, manage computer networks, design databases, and work on emerging technologies like artificial intelligence and machine learning. The program also focuses on developing problem-solving skills and analytical thinking, which are essential for a successful career in computer science.
+After completing B.CS, graduates can pursue various career options in the field of computer science, including software development, data analysis, web development, network administration, cyber security, and database management. Graduates can also pursue higher education in computer science by pursuing a master's degree (M.CS), which can further enhance their knowledge and career prospects.
+Overall, B.CS is a popular undergraduate degree program for students interested in pursuing a career in computer science. The program provides a strong foundation in computer science, which can be applied to various industries and technologies.</p><br>
+  
+<hr><br>
+<h3> 	BCS Eligibility Criteria-</h3>
+        <p>
+       The eligibility criteria for B.CS (Bachelor of Computer Science) may vary from institution to institution. However, the basic eligibility criteria are as follows:</p>
+1.	<b>Education Qualification:</b> The candidate must have completed 10+2 or its equivalent examination from a recognized board with mathematics and computer science as compulsory subjects. Some institutions may accept students from other streams like science, commerce, or arts, provided they have studied mathematics and computer science.<br>
+2.	<b>Minimum Marks:</b> The candidate must have scored a minimum of 50% marks in the qualifying examination. Some institutions may have different minimum marks criteria, which candidates must check before applying.<br>
+3.	<b>Entrance Exam:</b> Some institutions may conduct entrance exams for admission to B.CS programs. Candidates must check the specific entrance exam requirements of the institutions they are interested in.<br>
+4.	<b>Age Limit:</b> There is usually no upper age limit for admission to B.CS programs.<br>
+<p>It's essential to check the eligibility criteria of the institution you are interested in before applying. Some institutions may have additional requirements, such as a certain minimum score in entrance exams, work experience, or extracurricular activities. Therefore, it's recommended to research and compare different institutions to find the one that best suits your needs and interests.</p>
+
+
+
+
+        <div class="learn">
+
+        <p> <i class="far fa-check-circle"></i> Degree Bachelors </p>
+        <p> <i class="far fa-check-circle"></i> Duration 3 years </p>
+        <p> <i class="far fa-check-circle"></i> Eligibility 12 pass with minimum 45% </p>
+        <p> <i class="far fa-check-circle"></i> Recuritment Companies IT & Software Companies </p>
+        <p> <i class="far fa-check-circle"></i> Average B.CS Course Fees INR 35,000 to 2,00,000 lacs </p>
+        <p> <i class="far fa-check-circle"></i> Average Starting Salary INR 12,000 to 8 lacs</p>
+        </div><br>
+        <hr><br>
+        
+        <h3>   List of popular specialization after BCS-</h3>
+       <p> Here is a list of some popular B.Tech specializations:</p>
+       
+        <table border="1" align="center">
+        <tr bgcolor="#E0B0FF">
+        <td>	Electronics and Communication Engineering (ECE)</td>
+        </tr>
+        <tr>
+        <td>	Mechanical Engineering (ME)</td>
+        </tr>
+        <tr bgcolor="#E0B0FF" >
+        <td>	Civil Engineering (CE)</td>
+        </tr>
+        <tr>
+        <td>	Electrical Engineering (EE)</td>
+        </tr>
+        <tr bgcolor="#E0B0FF">
+        <td>		Chemical Computer Science and Engineering (CSE)</td>
+        </tr>
+        <tr>
+        <td>	Aerospace Engineering (AE)</td>
+        </tr>
+        <tr bgcolor="#E0B0FF">
+        <td>	  Robotics and Automation Engineering</td>
+        </tr>
+        <tr>
+        <td>Cyber security</td>
+        </tr>
+        <tr bgcolor="#E0B0FF">
+        <td>Industrial Engineering</td>
+        </tr>
+        <tr>
+        <td>Nano-Technology</td>
+        </tr>
+        </table>
+        </p>
+       
+
+  </div>
+</section>
+</div>
+
+      
+   
+    <input type="radio" id="tabsilver" name="mytabs">
+    <label for="tabsilver">Intermidiate</label>
+    <div class="tab">
+      <center><h2>In<span>term</span>midi<span>ate</span></h2></center>
+	   <div class="enroll">
+      <br>
+         <h3> B.CS include such Courses: </h3>
+         <p> <i class="far fa-check-circle"></i>  Advanced Java programming. </p>
+              <p> <i class="far fa-check-circle"></i>  Software Engineering.</p>
+              <p> <i class="far fa-check-circle"></i> Data networks and communication systems. </p>
+              <p> <i class="far fa-check-circle"></i> Computer Graphics.</p>
+              <p> <i class="far fa-check-circle"></i>GUI programming. </p>
+              <p> <i class="far fa-check-circle"></i> Operations Research.</p>
+     </div>
+	 <br> <br> <br> <br>
+      <p><h3>	Career scope after BCS-</h3>
+<p>After completing a B.CS (Bachelor of Computer Science), graduates have a wide range of career opportunities in the IT industry. Here are some of the popular career options that B.CS graduates can pursue:</p>
+1.	<b>Software Developer:</b> B.CS graduates can work as software developers, who design, develop, and test software applications for businesses, individuals, and organizations.<br>
+2.	<b>Web Developer:</b> B.CS graduates can work as web developers, who design, develop, and maintain websites and web applications for businesses and organizations.<br>
+3.	<b>Database Administrator:</b> B.CS graduates can work as database administrators, who design, implement, and maintain database systems that store and manage data for businesses and organizations.<br>
+4.	<b>Systems Analyst:</b> B.CS graduates can work as systems analysts, who analyze and evaluate existing computer systems and suggest improvements or develop new systems to meet the needs of businesses and organizations.<br>
+5.	<b>Cyber security Analyst:</b> B.CS graduates can work as cyber security analysts, who identify, prevent, and respond to cyber threats and attacks on computer systems and networks.<br>
+6.	<b>Network Administrator:</b> B.CS graduates can work as network administrators, who design, install, and maintain computer networks for businesses and organizations.<br>
+7.	<b>Data Scientist:</b> B.CS graduates can work as data scientists, who analyze and extract insights from large datasets using statistical and computational techniques.<br>
+8.	<b>UX Designer:</b> B.CS graduates can work as UX designers, who design and improve the user experience of software applications, websites, and mobile apps.<br>
+<p>These are just a few of the many career options that B.CS graduates can pursue. With the rapid growth of the IT industry, there is a high demand for skilled professionals in various domains, making it an exciting time to pursue a career in computer science.</p>
+
+
+<br>
+<hr><br>
+
+<p><h3>Top institute for B.cs –</h3>
+<p>There are several top institutes in India that offer BCS (Bachelor of Computer Science) programs. Here are some of the top institutes that you can consider:
+
+</p>
+<table border="1">
+<th>Name of The Institutes / Universities</th>
+<tr bgcolor="#E0B0FF">
+<td><a href="https://home.iitd.ac.in/"style="color:black">1.	Indian Institute of Technology (IIT), Delhi</td>
+</tr>
+<tr>
+<td><a href="https://www.iitb.ac.in/"style="color:black">2.	Indian Institute of Technology (IIT), Bombay</td>
+</tr>
+<tr bgcolor="#E0B0FF">
+<td><a href="https://www.iitk.ac.in/"style="color:black">3.Indian Institute Of Technology (iit) kanpur</td>
+</tr>
+<tr>
+
+<td><a href="http://www.iitkgp.ac.in/"style="color:black">4.	Indian Institute of Technology (IIT), Kharagpur</td>
+</tr>
+<tr bgcolor="#E0B0FF">
+<td><a href="https://www.iitm.ac.in/"style="color:black">5.	Indian Institute of Technology (IIT), Madras</td>
+</tr>
+<tr>
+
+<td><a href="https://www.iitr.ac.in/"style="color:black">6.	Indian Institute of Technology (IIT), Roorkie</td>
+</tr>
+<tr bgcolor="#E0B0FF">
+
+<td><a href="https://www.nitt.edu/"style="color:black">7.	National Institute of Technology (NIT), Trichy.</td>
+</tr>
+<tr>
+
+<td><a href="https://www.bits-pilani.ac.in/"style="color:black">8.	Birla Institute of Technology and Science (BITS), Pilani</td>
+</tr>
+<tr bgcolor="#E0B0FF">
+<td><a href="https://www.psgtech.edu/"style="color:black">9.	PSG College of Technology, Coimbatore.</td>
+</tr>
+
+</table>
+<p>These are just a few of the top institutes in India that offer BCS programs. It's important to note that the availability of these programs may vary depending on the institution. It's recommended to research and compare different institutes to find the one that offers the program that best matches your interests and career goals. It's also important to consider factors such as the faculty, campus infrastructure, placement opportunities, and other relevant factors before making a decision.</p>
+ 
+
+    </div>
+
+    <input type="radio" id="tabgold" name="mytabs">
+    <label for="tabgold">Advance</label>
+    <div class="tab">
+      <center><h2>Ad<span>van</span>ce</h2></center><br>
+	  
+      <p><h3>  Courses after BCS-</h3>
+<p>After completing a BCS (Bachelor of Computer Science), there are various courses that graduates can pursue to enhance their knowledge and skills in specific areas of computer science. Here are some popular courses that graduates can consider after completing a BCS program:</p>
+
+	1.	<b>Master of Computer Applications (MCA):</b> MCA is a three-year postgraduate program that provides advanced knowledge and skills in computer applications. It covers topics such as software development, database management, web development, and computer networks.<br>
+2.	<b>Master of Science (MS) in Computer Science:</b> MS in Computer Science is a two-year postgraduate program that provides advanced knowledge and skills in various domains of computer science. It covers topics such as algorithms, computer systems, databases, artificial intelligence, and machine learning.<br>
+3.	<b>Postgraduate Diploma in Computer Applications (PGDCA):</b> PGDCA is a one-year postgraduate program that provides advanced knowledge and skills in computer applications. It covers topics such as programming languages, database management, web development, and computer networks.<br>
+4.<b>	Diploma in Information Technology:</b> Diploma in Information Technology is a one-year program that provides basic knowledge and skills in various domains of information technology. It covers topics such as computer fundamentals, programming languages, web development, and computer networks.<br>
+5.	<b>Certificate Courses:</b> There are various certificate courses that graduates can pursue to enhance their knowledge and skills in specific areas of computer science. These courses can range from a few weeks to a few months and cover topics such as programming languages, web development, data analysis, and cyber security.<br>
+<p>These are just a few of the many courses that BCS graduates can consider to enhance their knowledge and skills in computer science. It's recommended to research and compare different courses to find the one that best matches your interests and career goals. It's also important to consider factors such as the course curriculum, faculty, and career prospects before making a decision.</p>
+
+
+<br>
+<hr><br>
+
+
+</p>
+<p><h3>Job profile after BCS-</h3>
+<p>After completing a BCS (Bachelor of Computer Science) program, there are various job opportunities available in the field of computer science. Here are some popular job profiles that BCS graduates can consider:</p>
+
+<table border="1">
+<tr bgcolor="#E0B0FF">
+<th>Job Profile</th>
+<th>About</th>
+
+</tr>
+<tr>
+<th>Software Developer: </td>
+<td>Software developers design, develop, and maintain software applications using programming languages such as Java, Python, and C++. They work on various stages of the software development lifecycle and collaborate with other team members to ensure the software meets the requirements and specifications.</td>
+
+</tr>
+<tr bgcolor="#E0B0FF">
+<th>Web Developer: </th>
+<td>	Web developers design and develop websites and web applications using programming languages such as HTML, CSS, and JavaScript. They work on various aspects of website development such as front-end development, back-end development, and database integration.</td>
+
+</tr>
+<tr>
+<th>Database Administrator</th>
+	<td>	: Database administrators manage and maintain databases for organizations. They are responsible for ensuring the security, performance, and availability of databases and ensure that data is organized and accessible to authorized users</td>
+	
+</tr>
+<tr bgcolor="#E0B0FF">
+<th>Network Administrator: </th>
+<td>	Network administrators manage and maintain computer networks for organizations. They are responsible for ensuring the security, performance, and availability of networks and ensure that users can access network resources..</td>
+
+</tr>
+<tr>
+<th>Data Analyst:</th>	
+<td>	Data analysts collect, process, and analyze data to extract insights and support decision-making processes. They use various tools and techniques to analyze data and present their findings in a meaningful way.</td>	
+</tr>
+<tr bgcolor="#E0B0FF">
+<th>Cyber security Analyst: </th>
+<td>Cyber security analysts are responsible for ensuring the security of computer systems and networks. They monitor systems for security breaches, investigate security incidents, and develop and implement security policies and procedures</td>
+</table>
+<p>These are just a few of the many job profiles that BCS graduates can consider. It's recommended to research and explore different job opportunities to find the one that best matches your interests and career goals. It's also important to consider factors such as job responsibilities, career prospects, and work environment before making a decision
+</p>
+
+
+
+    </div>
+     <label for="tabfree"></label>
+<label for="tabfree"></label>
+<label for="tabfree"></label>
+<label for="tabfree"></label>
+<label for="tabfree"></label>
+<label for="tabfree"></label>
+<label for="tabfree"></label>
+<label for="tabfree"></label>
+
+
+  </div>
+ 
+ 
+ 
+ 
+  <hr>
+<iframe src=
+"footerdemo.html"
+height="400px"
+width="100%"
+align="center">
+
+</iframe>
+
+</body>
+</html>

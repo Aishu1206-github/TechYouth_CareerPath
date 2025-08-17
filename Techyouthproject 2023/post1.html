@@ -1,0 +1,471 @@
+<html>
+<head>
+ <title>Tips for Young Job Seekers </title>
+ <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"> 
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
+  <script src="https://code.jquery.com/jquery-3.6.4.min.js" integrity="sha256-oP6HI9z1XaZNBrJURtCoUT5SUnxFr8s3BzRl+cbzUq8=" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+
+
+<style>
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+ 
+}
+body {
+  font-family: Arial, Helvetica, sans-serif; 
+  background:linear-gradient(to bottom, #ff99cc 0%, #660066 100%);
+}
+html {
+	scroll-behavior: smooth;
+}
+.hero {
+}
+ nav {
+	position: fixed;
+	width: 100%;
+	background-color: #fff;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	padding: 10px 5%;
+	box-shadow: 3px 2px 10px rgba(0, 0, 0, 0.15);
+    z-index: 999;	
+}
+nav img {
+	height: 95px;
+	width: 400px;
+	cursor: pointer; 
+}
+
+nav .navigation {
+	display: flex;
+}
+#menu-btn {
+	width: 30px;
+	height: 30px;
+	display: none;
+}
+#menu-close {
+	width: 10px;
+	height: 10px;
+	display: none;
+}
+nav .navigation ul {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+}
+nav .navigation ul li {
+	list-style: none;
+	margin-left: 20px;
+}	
+nav .navigation ul li a {
+	 display: block;
+	text-decoration: none;
+	color: rgb(21, 21, 100);
+	font-size: 20px;
+	font-weight: 500;
+	transition: 0.3s ease;
+}	
+nav .navigation ul li a:hover {
+	background-color: #0f1b3e;
+    color: yellow;
+} 
+.dropdown {
+	float: left;
+	overflow: hidden;
+}
+.dropdown .dropbtn {
+	font-size: 20px;
+	border: none;
+	outline: none;
+	color: black;
+	padding: 14px 16px;
+	background-color: inherit;
+	font-family: inherit;
+	margin: 0;
+}
+.dropdown .dropdown-content {
+	display: none;
+	position: absolute;
+	background-color: rgb(21,21,100);
+	min-width: 100px;
+	z-index: 1;
+}
+.dropdown .dropdown-content a {
+	float: none;
+	color: #fff;
+	padding: 10px 10px;
+	text-decoration: none;
+	display: block;
+	text-align: left;
+}
+.dropdown:hover .dropbtn {
+	background-color: #f2f2f2;
+	color: black;
+}
+.dropdown .dropdown-content a:hover {
+	background-color: #ddd;
+	color: black;
+}
+.dropdown:hover .dropdown-content {
+	display: block;
+}
+@media screen and (max-width: 600px) {
+	.navigation .responsive {position: relative; }
+	.navigation .responsive .icon {
+		position: absolute;
+		right: 0;
+		top: 0;
+	}
+	.navigation .responsive a {
+		float: none;
+		display: block;
+		text-align: left;
+	}
+	.navigation .responsive .dropdown{float: none;}
+	.navigation .responsive .dropdown-content {position: relative;}
+	.navigation .responsive .dropdown .dropbtn {
+		 display: block;
+		 width: 100%;
+		 text-align: left;
+	}
+}
+.sub-menu-wrap {
+	position: absolute;
+	top: 100%;
+	right: 1%;
+	width: 180px;
+	max-height: 0px;
+	overflow: hidden;
+	transition: max-height 0.5s;
+}
+.sub-menu-wrap.open-menu {
+	max-height: 350px;
+	
+}
+.sub-menu {
+	background: #fff;
+	padding: 15px;
+	margin: 10px;
+}
+
+
+
+@media(max-width: 769px) {
+	nav {
+       padding: 15px 20px;
+    }
+	#menu-btn {
+	display: initial;
+    }
+    #menu-close {
+	display: initial;
+	font-size: 1.5rem;
+	color: #fff;
+	padding: 30px 0 20px 20px;
+    }
+	nav .navigation ul {
+    position: absolute;
+	top: 0;
+	right: -220px;
+	width: 220px;
+	height: 100vh;
+	background: rgba(17, 20, 104, 0.45);
+	backdrop-filter: blur(4.5px);
+	border: 1px solid rgba(255,255,255,0.18);
+    display: flex;
+	flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+	transition: 0.3s ease;
+    }
+	nav .navigation ul.active{
+		right: 0;
+	}
+	
+     nav .navigation ul li {
+		 padding: 20px 0 20px 40px;
+		 margin-left: 0;
+	 }
+	 nav .navigation ul li a {
+		 color: #fff;
+	 }
+}
+
+
+
+
+
+#home {
+	background-image: url("https://blogger.googleusercontent.com/img/a/AVvXsEge9AUGDsUxxXOoTYlpAdAezBMz_Wv2jl-5kjPyKJuYncbdrZ058Zz4myC8gybPfiMLYCXq4o5n9Tsfsk2JEgDNfGojy89o__3N8k6HKgs4JIObTqEL-z6o4ADzSF5g5ViDJLC_F8eRhFcBzfI7GjfOD60aFrQ9ArfA8mQDcxnDhoWuiytpBf38l63U");
+	width: 100%;
+	height: 35vh;
+	background-size: cover;
+	background-position: center;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	color: white;
+	font-size: 30px;
+	font-family: cursive;
+	text-align: center;
+	padding-top: 20px;
+}
+.course-box1{
+	width: 90%;
+	background-color: #ffffff  ; 
+	border: 3px solid none;
+	border-radius: 2% 2%;
+	margin-left: 10px;
+	display: table-cell;
+	justify-content: center;
+    padding: 15px 15px;
+	filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5));
+}
+#course-container1{
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+	padding: 6vw;
+}
+#course-container1 .courses{
+	width: 80%;
+}
+
+#course-container1 .courses img{
+	width: 40%;
+	height: 30%;
+	border-radius: 19px;
+}
+#course-container1 .courses .info1 {
+	padding-bottom: 60px;
+	padding-right: 25px;
+}
+#course-container1 .courses .info1 h1{
+    font-size: 42px;
+	color: #000066 ;
+	font-family: cursive;
+	text-shadow: 7px 7px 4px #66ffff;
+}
+#course-container1 .courses .info1 h2{
+     font-family: cursive;
+	 font-size: 30px;
+	 color: #6600cc;
+}
+#course-container1 .courses .info1 h3{
+	color: #29303B;
+	padding: 15px 0 10px 0;
+}
+#course-container1 .courses .info1 p{
+	color: black;
+	padding-bottom: 30px;
+	font-family: cursive;
+	justify-content: center;
+	font-size: 19px;
+}
+#course-container1 .courses .info1 b{
+    color:  #0000ff;
+	font-size:24px;
+}
+#course-container1 .courses .info1 a{
+	text-decoration: none;
+	font-size: 0.9rem;
+	padding: 13px 35px;
+	background-color: rgb(21, 21, 100);
+	color: #fff;
+	border-radius:5px;
+	font-weight: 600;
+}
+
+#course-container1 .coursrinfo1{
+	width: 100%;
+	margin-top: 20px;
+}
+
+#course-container1 .coursrinfo1 img{
+	width: 52%;
+	height: 50vh;
+	border: 8px solid #ccccff;
+	padding: 9px;
+	margin-right: 10px;
+	filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5));
+}
+#course-container1 .coursrinfo1 p{
+	text-align: justify;
+}
+
+#course-container1 .course-box1 .tab_foot button{
+    width: 150px;
+	height: 40px;
+    padding: 0px 0px;
+    border: 1px solid;
+    border-radius: 25px;
+   cursor: pointer; 
+   transition: all 0.5s ease;
+   color: #fff;
+   background: rgb(21,21,100);
+   justify-content: center;
+   font-size: 20px;
+   margin-left: 800px;
+  
+ 
+   
+}
+#course-container1 .course-box1 .tab_foot button: hover{
+    color: rgb(21,21,100);
+    background: #fff;
+}
+
+@media(max-width: 769px) {
+.course-box1{
+	width: 120%;
+	}
+#course-container1 .courses .info1 h1{
+    font-size: 35px;
+	}
+#course-container1 .coursrinfo1{
+  width: 100%;
+}
+#course-container1 .coursrinfo1 img{
+	width: 100%;
+	height: 45vh;
+}
+
+
+</style>
+</head>
+<body>
+
+<!--navigation-->
+<div class="hero">
+<nav>                                          <!--navigation-->
+                                                          
+	<img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgxG_3rFCwf-Sb0nPEtog3YbTzdBRWDYE7D359SasU73HpUayt2aYgG7EqOmogXvzXb33sb4MEvfTRxFHpEwoBRqJeP63QD9vcWPyIrLC2lLRfk3TpGYSFT2Jkc4KpSwxGKoBtAUx_ug3ZnthOEo0izFuElECZDcVvmrvicxVq3JbEN2YOrlyw7GVdW/s320/Techyouth%20logo1.png" alt="">
+      
+   <div class="navigation">
+   <ul>
+          <i id="menu-close" class="fa fa-close"> </i>
+          <li><a href="index.html">Home</a></li>
+		  <li><a href="aboutus.html"> About Us </a></li>
+		  <li><a class="active" href="itcourses.html"> IT Courses</li>
+		  <li><a href="certifiedcourses.html"> Others </a></li>
+		  <li><a href="blog.html"> Blog </a></li>
+		  <li><a href="faq.html"> FAQ </a></li>
+		  <div class="dropdown">
+             <li class="dropbtn"><a href="#"> More
+		     <i class="fa fa-caret-down"> </i>
+		  </li>
+		  <div class="dropdown-content">
+		     <a href="feedback.html">Feedback </a>
+			 <a href="tc.html">Terms &<br>Condition</a>
+		  </div>
+		  </div>
+		 
+   </ul>
+   </div>
+   <div class="sub-menu-wrap" id="subMenu">
+      <div class="sub-menu">
+
+	  </div>
+   </div>
+   <img id="menu-btn" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj378EwcchYeTv5mz32-Mp5P1IHGbYhpYczO_oxeAipLCLqLmG1M5frofK0vbeiwnaq80NcLaHIOIrk2kOSihVtiaSGgn_G_Pvgho0V0pfxnppRHq-i1iN7YE_4B4z-n5BfcgOXfe5Cu6CpeA_emGvXiRVNBkXKhURWF2maxfx8DTpjJf-7y9Al8NvM/w225-h176/baricon.png" alt="">   
+   
+</nav>
+</div>
+
+<script>
+	let subMenu = document.getElementById("subMenu");
+	function toggleMenu(){
+	    subMenu.classList.toggle("open-menu");
+	}
+	
+	
+	
+	$('#menu-btn').click(function(){
+	       $('nav .navigation ul').addClass('active')
+	});
+	
+	$('#menu-close').click(function(){
+	       $('nav .navigation ul').removeClass('active')
+	});
+	
+</script>	
+
+
+
+
+<div>
+<br> <br> <br>
+   <section id="home">
+    <div class="txtnm">
+    <h1><b> Blogs </b></h1>
+	</div>
+</div>
+<br>
+   
+<section id="course-container1">
+<div class="course-box1">
+ <div class="courses coursrinfo1">
+  <div class="info1">
+    
+   <div align="center">
+  <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj2k4P0LkTzcUvNdDCZyd3sEYJ-Dr9-auFhdVUW7ncSeXuonROjE4_cXRbjOMD9HQvNqAAFz8U-R_ammHz-aSPy7Gm7NJr0QqSLyMGx9wy-Dao3_ormysEoTJt94Bi_2kEwRw4tdwAhv5UEe_YdbxpdtsqfsnvjBqtjD8KKg9rnfWq30uzxpctn6i_B/s320/tips-_-tricks_.gif" style="border-radius:60% 60%";><br><br><br>
+      <h1> <center>Breaking into the Tech Industry: Tips for Young Job Seekers</center></h1><br><br>
+	<p>The tech industry is one of the fastest-growing industries in the world. With new technologies emerging every day, there are plenty of job opportunities for young professionals looking to start a career in tech. However, breaking into the tech industry can be challenging, especially if you don't have any prior experience or connections. Here are some tips for young job seekers looking to start their career in tech.<br><br>
+
+<b> Get a solid education___</b><br>
+While having a college degree is not always necessary for landing a job in tech, it can be helpful. A degree in computer science or a related field can provide you with the necessary knowledge and skills to excel in a tech career. However, there are also plenty of alternative educational resources, such as coding bootcamps, online courses, and certifications, that can also help you gain the skills you need to succeed in the tech industry.<br><br>
+<b>Build a strong portfolio___</b><br>
+In the tech industry, having a strong portfolio of work is often more important than having a degree. Start building your portfolio by working on personal projects, contributing to open-source projects, or doing freelance work. Your portfolio should showcase your skills and experience, and demonstrate your ability to solve real-world problems.<br><br>
+<b>Network___</b><br>
+Networking is crucial in the tech industry. Attend industry events, join online communities, and reach out to people in the industry. Building a strong network can help you learn about job opportunities, gain mentorship, and connect with potential employers.<br><br>
+<b>Stay up-to-date with the latest trends___</b><br>
+The tech industry is constantly evolving, and it's important to stay up-to-date with the latest trends and technologies. Follow industry publications, attend conferences, and participate in online communities to stay informed and ahead of the curve.<br><br>
+<b>Be flexible and open-minded___</b><br>
+The tech industry is highly competitive, and it's important to be flexible and open-minded. Be willing to take on new challenges and learn new skills. Consider starting out with an internship or entry-level position, even if it's not your dream job. This can help you gain valuable experience and build your network.<br><br>
+<b>Be persistent___</b><br>
+Breaking into the tech industry can be challenging, and it may take some time before you land your dream job. Be persistent and don't give up. Keep building your skills, expanding your network, and applying for jobs. With hard work and dedication, you can break into the tech industry and build a successful career.<br><br>
+
+In conclusion, breaking into the tech industry can be a daunting task, but it's not impossible. By following these tips and staying focused, young job seekers can build a successful career in tech. Remember, the key to success is to be persistent, flexible, and open-minded. Good luck on your tech career journey!</p>
+   </div><hr><hr><br><br>
+   
+<div align="center"> 
+<h2><center>_____ YouTube Video on-Tips for Young Job Seekers _____</center></h2> <br><br>
+ <embed style="width:280; height:350;"  src="https://www.youtube.com/embed/gwm2dP8pZE0">
+</embed> <br><br>
+ <embed style="width:280; height:350;" src="https://www.youtube.com/embed/PKfo--_huVU">
+</embed></div><br><br><hr><hr>
+         
+ </div>
+ <!--<div class="tab_foot flex_align_justify">
+ <button onclick ="window.location.href='post2.html';" class="agree">
+             Next Blog
+            </button>
+ </div>-->
+    
+ </div>
+</div>
+</section> 
+
+ 
+                                <!--footer-->
+<iframe src=
+"footerdemo.html"
+height="400px"
+width="100%"
+align="center">
+
+</iframe>
+
+</body>
+</html>

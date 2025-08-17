@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/slidemenu.css">
+ <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+  <title> Team Profiles</title>
+  
+<style>
+
+@import 'https://fonts.googleapis.com/css?family=Open+Sans:600,700';
+@import url('https://fonts.googleapis.com/css?family=Poppins:400,500,600,700&display=swap');
+
+* {font-family: 'Open Sans', sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+#sidebar{
+  font-family: 'Poppins', sans-serif;
+  position: fixed;
+  background: #404040;
+  height: 100%;
+  width: 270px;
+  <!--overflow: hidden;-->
+  left: -270px;
+  transition: all 0.3s ease;
+}
+#btn:checked ~ #sidebar{
+  left: 0;
+}
+#sidebar .title{
+  line-height: 65px;
+  text-align: center;
+  background: #333;
+  font-size: 25px;
+  font-weight: 600;
+  color: #f2f2f2;
+  border-bottom: 1px solid #222;
+}
+#sidebar .profile .profile-details{
+  color: #fff;
+  text-align: center;
+  padding: 1vw 1vw;
+} 
+#sidebar .profile .profile-details img{
+  height: 120px;
+  width: 120px;
+  border-radius: 90px;
+} 
+
+#sidebar .list-items{
+  position: relative;
+  background: #404040;
+  width: 100%;
+  height: 100%;
+  list-style: none;
+}
+#sidebar .list-items li .active{ 
+   padding-left: 10px;
+  line-height: 50px; 
+  border-top: 1px solid transparent;
+  border-bottom: 1px solid transparent;
+  box-shadow: 0 0px 10px 0px #222;
+  align-itms: right;
+}
+
+#sidebar .list-items li{
+  padding-left: 60px;
+  line-height: 50px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  border-bottom: 1px solid #333;
+  transition: all 0.3s ease;
+}
+#sidebar .list-items li:hover{
+  border-top: 1px solid transparent;
+  border-bottom: 1px solid transparent;
+  box-shadow: 0 0px 10px 3px #222;
+  align-itms: right;
+}
+#sidebar .list-items li:first-child{
+  border-top: none;
+}
+#sidebar .list-items li a{
+  color: #f2f2f2;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 500;
+  height: 100%;
+  width: 100%;
+  display: block;
+}
+#sidebar .list-items li a i{
+  margin-right: 20px;
+}
+#sidebar .list-items .icons{
+  width: 100%;
+  height: 40px;
+  text-align: center;
+  position: absolute;
+  bottom: 100px;
+  line-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#sidebar .list-items .icons a{
+  height: 100%;
+  width: 40px;
+  display: block;
+  margin: 0 5px;
+  font-size: 18px;
+  color: #f2f2f2;
+  background: #4a4a4a;
+  border-radius: 5px;
+  border: 1px solid #383838;
+  transition: all 0.3s ease;
+}
+#sidebar .list-items .icons a:hover{
+  background: #404040;
+}
+.list-items .icons a:first-child{
+  margin-left: 0px;
+}
+.content{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  color: #202020;
+  z-index: -1;
+  width: 100%;
+  text-align: center;
+}
+.content .header{
+  font-size: 45px;
+  font-weight: 700;
+}
+.content p{
+  font-size: 40px;
+  font-weight: 700;
+}
+
+
+
+
+
+.rwd-table {
+  margin: 0vw 2vw 0vw 33vw;
+  min-width: 300px;
+  max-width: 100%;
+  border-collapse: collapse;
+}
+.rwd-table tr:first-child {
+  border-top: none;
+  background: #428bca;
+  color: #fff;
+}
+.rwd-table tr {
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+  background-color: #f5f9fc;
+  align-items: center;
+}
+.rwd-table tr:nth-child(odd):not(:first-child) {
+  background-color: #ebf3f9;
+}
+.rwd-table th {
+  display: none;
+  align-items: center;
+}
+.rwd-table td {
+  display: block;
+  align-items: center;
+}
+.rwd-table img {
+  border-radius: 90px;
+}
+
+.rwd-table td:first-child {
+  margin-top: .5em;
+}
+.rwd-table td:last-child {
+  margin-bottom: .5em;
+}
+.rwd-table td:before {
+  content: attr(data-th) ": ";
+  font-weight: bold;
+  width: 100px;
+  display: inline-block;
+  color: #000;
+}
+.rwd-table th,
+.rwd-table td {
+  text-align: left;
+}
+.rwd-table {
+  color: #333;
+  border-radius: .4em;
+  overflow: hidden;
+}
+.rwd-table tr {
+  border-color: #bfbfbf;
+}
+.rwd-table th,
+.rwd-table td {
+  padding: .5em 1em;
+}
+@media screen and (max-width: 601px) {
+  .rwd-table tr:nth-child(2) {
+    border-top: none;
+  }
+}
+@media screen and (min-width: 600px) {
+  .rwd-table tr:hover:not(:first-child) {
+    background-color: #d8e7f3;
+  }
+  .rwd-table td:before {
+    display: none;
+  }
+  .rwd-table th,
+  .rwd-table td {
+    display: table-cell;
+    padding: .25em .5em;
+  }
+  .rwd-table th:first-child,
+  .rwd-table td:first-child {
+    padding-left: 0;
+  }
+  .rwd-table th:last-child,
+  .rwd-table td:last-child {
+    padding-right: 0;
+  }
+  .rwd-table th,
+  .rwd-table td {
+    padding: 1em !important;
+  }
+}
+
+
+/* THE END OF THE IMPORTANT STUFF */
+
+/* Basic Styling */
+body {
+     
+}
+h1 {
+  margin: 0vw 0vw 0vw 13vw;
+  text-align: center;
+  font-size: 2.4em;
+  color: #4B79A1;
+}
+.container {
+  display: block;
+  text-align: center;
+}
+h3 {
+  display: inline-block;
+  position: relative;
+  text-align: center;
+  font-size: 1.5em;
+  color: #4B79A1;
+   margin: 0vw 2vw 0vw 13vw;
+}
+h3:before {
+  content: "\25C0";
+  position: absolute;
+  left: -50px;
+  -webkit-animation: leftRight 2s linear infinite;
+  animation: leftRight 2s linear infinite;
+}
+h3:after {
+  content: "\25b6";
+  position: absolute;
+  right: -50px;
+  -webkit-animation: leftRight 2s linear infinite reverse;
+  animation: leftRight 2s linear infinite reverse;
+}
+@-webkit-keyframes leftRight {
+  0%    { -webkit-transform: translateX(0)}
+  25%   { -webkit-transform: translateX(-10px)}
+  75%   { -webkit-transform: translateX(10px)}
+  100%  { -webkit-transform: translateX(0)}
+}
+@keyframes leftRight {
+  0%    { transform: translateX(0)}
+  25%   { transform: translateX(-10px)}
+  75%   { transform: translateX(10px)}
+  100%  { transform: translateX(0)}
+}
+
+/*
+    Don't look at this last part. It's unnecessary. I was just playing with pixel gradients... Don't judge.
+*/
+/*
+@media screen and (max-width: 601px) {
+  .rwd-table tr {
+    background-image: -webkit-linear-gradient(left, #428bca 137px, #f5f9fc 1px, #f5f9fc 100%);
+    background-image: -moz-linear-gradient(left, #428bca 137px, #f5f9fc 1px, #f5f9fc 100%);
+    background-image: -o-linear-gradient(left, #428bca 137px, #f5f9fc 1px, #f5f9fc 100%);
+    background-image: -ms-linear-gradient(left, #428bca 137px, #f5f9fc 1px, #f5f9fc 100%);
+    background-image: linear-gradient(left, #428bca 137px, #f5f9fc 1px, #f5f9fc 100%);
+  }
+  .rwd-table tr:nth-child(odd) {
+    background-image: -webkit-linear-gradient(left, #428bca 137px, #ebf3f9 1px, #ebf3f9 100%);
+    background-image: -moz-linear-gradient(left, #428bca 137px, #ebf3f9 1px, #ebf3f9 100%);
+    background-image: -o-linear-gradient(left, #428bca 137px, #ebf3f9 1px, #ebf3f9 100%);
+    background-image: -ms-linear-gradient(left, #428bca 137px, #ebf3f9 1px, #ebf3f9 100%);
+    background-image: linear-gradient(left, #428bca 137px, #ebf3f9 1px, #ebf3f9 100%);
+  }
+}*/
+
+
+
+
+</style>
+</head>
+<body>
+
+<nav id="sidebar">
+        <div class="title">Admin Panel </div>
+        <div class="profile">
+          <div class="profile-details">
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiWDUSos74HjagK6fPljCF4ffg2MrPSOKmMW0yhJXe8r15g4vjac2lH34_tvcW26g8CF-NoTvfcYOljGs3UO3mkU8DBz0gZLJqKS0YE7aHJtbnKrG1-RNOOFvVTlpxh8N2V6_hUz5VS-wJrzVSg-d1ylayr6vKA3KKJlcDpbbQ6lzHv1jWw93ttjcbj/s1600/girlteam.jpg" alt="">
+             <div class="name-job">
+                 <div class="name"> VAR Team </div>
+                 <div class="email"> var212477@gmail.com </div> 
+             </div> 
+          </div>
+        </div>
+ 
+        <ul class="list-items">
+
+          <li><a href="slidemenubar.html"><i class="fa fa-th-large"></i>Dashboard</a></li>
+          <li><a href="profliedasboard.html"  class="active"><i class="fas fa-user"></i>Profiles</a></li>
+		  <li><a href="adminupdate.html"><i class="fas fa-sliders-h"></i>Update</a></li>
+          <!--<li><a href="#"><i class="fas fa-sliders-h"></i>IT Courses</a></li>
+          <li><a href="#"><i class="fas fa-stream"></i>Other Courses</a></li>-->
+          <li><a href="readiframes.html"><i class="fas fa-address-book"></i>Feedback </a></li>
+          <!--<li><a href="rediframes.html"><i class="fa fa-sign-out"></i>Logout</a></li>-->
+          <li><a href="index.html"><i class="fa fa-arrow-left"></i>Logout</a></li>
+          <div class="icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </ul>
+      </nav>
+
+
+
+
+
+<div class="container">
+<br><br>
+<h1>TEAM PROFILES</h1>
+<br>
+<br>
+  <table class="rwd-table">
+    <tbody>
+      <tr>
+	    <th><b>Profiles</b></th>
+        <th><b>NAME </b></th>
+        <th><b>EMAIL ID</b></th>
+        <th><b>PASSWORD</b></th>
+      </tr>
+      <tr>
+	    <td data-th="Profiles">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg7NhOCPp2L_o1nOtnBFZ_xtiN3hnvwtrukgoontr9h0yPO2_FnPltagLwbp6nMcNnCz0VAz9I29xXIdtEeC6d1KPau81tUS6SMt2HIJ2O7y7DX-I4x1qA_YV7ZBe_tRhbl28DJL4dJbvACJbacOy6tsZOH_d40yLPj8L5RUsKIyCBMpKWl0rKz8UxL/s320/girlteamicon.jpg" alt="" height="50px" width="70px">
+        </td>
+        <td data-th="Supplier Code">
+          VAR
+        </td>
+        <td data-th="Supplier Name">
+          var212477@gmail.com
+        </td>
+        <td data-th="Invoice Number">
+          var@21,24,77
+        </td>
+      </tr>
+      <tr>
+	     <td data-th="Profiles">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg4NPqMiCekgUfiW-EwgPiemnjuz7ynTcaUK3anvNrRcGJEjrKMW2Z8xCtTlKF1bc6wn1AgVv8Hjn8TVJW2q7fS_6yBjzP9rBUEd0FY4-vWA6Cy2yIvZNuauQmArIkkUC0YrSyM1BhHGETmX3awD8cJWlbOvVlsTMIoVtHC2PSpWo2yHIc8-z8jNq3E/s320/girlicon3.webp" alt="" height="50px" width="70px">
+        </td>
+        <td data-th="Supplier Code">
+          Vaishnavi
+        </td>
+        <td data-th="Supplier Name">
+          vaishnavijadhav3003003@gmail.com
+        </td>
+        <td data-th="Invoice Number">
+          ASDF29301
+        </td>
+      </tr>
+      <tr>
+	    <td data-th="Profiles">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjUyUSJN38MlS2v85Kdt5KFuqAQIRukVqumy3cmklBOCFgUssAFw3aeRHXDEmHf_VOVOGSKkqz0LRGn5IcEIFdX8m8Jt1_wuxo7It5sLNDJb2s0q8Dvh_DGAuNV7NM6tQm2C_K-XS6uhkEng82A9YES11_uqxfSryqark26K9SiEmo2MhIBDsITMRdJ/s1600/girlicon.png" alt="" height="50px" width="70px">
+        </td>
+        <td data-th="Supplier Code">
+          Aishwarya
+        </td>
+        <td data-th="Supplier Name">
+          aishujadhav5545@gmail.com
+        </td>
+        <td data-th="Invoice Number">
+          ASDF43000
+        </td>
+      </tr>
+      <tr>
+	    <td data-th="Profiles">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgYfJ8H2orb33bq4uMuZ5-G4psBinGgoMlSOqP4z_0AvKfq5ti2oUcgor5uenOmDiE6KzuLqjNj9wfBtR9vIpJd4aWXli3cMcEU0PWE17-ohTFcB5OqqPcEARzqyd9N2ACUGpripKv0TGXsOtDjb6eMPPQtGYpWY60z2Vf068XOBRVguaK52kmrl0wv/s320/riddhiimg.webp" alt="" height="50px" width="70px">
+        </td>
+        <td data-th="Supplier Code">
+          Riddhi
+        </td>
+        <td data-th="Supplier Name">
+          pawarrd02@gmail.com
+        </td>
+        <td data-th="Invoice Number">
+          ASDF33433
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <br>
+  <br>
+</div>
+</body>
+</html>

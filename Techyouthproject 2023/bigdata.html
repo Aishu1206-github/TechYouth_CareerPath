@@ -1,0 +1,525 @@
+<html>
+<head>
+ <title>Big Data</title>
+ <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"> 
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  	<script src="https://code.jquery.com/jquery-3.6.4.min.js" integrity="sha256-oP6HI9z1XaZNBrJURtCoUT5SUnxFr8s3BzRl+cbzUq8=" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+
+<style>
+body {
+  font-family: Arial, Helvetica, sans-serif; 
+  background-color: #CCCCFF ;
+}
+*{
+   margin: 0;
+   padding:0;
+  box-sizing: border-box;
+}
+html {
+	scroll-behavior: smooth;
+}
+body {
+   font-family:Arial,Helvetica,sans-serif;
+  }
+.hero {
+}
+ nav {
+	position: fixed;
+	width: 100%;
+	background-color: #fff;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	padding: 10px 5%;
+	box-shadow: 3px 2px 10px rgba(0, 0, 0, 0.15);
+    z-index: 999;	
+}
+nav img {
+	height: 95px;
+	width: 400px;
+	cursor: pointer; 
+}
+
+<!--nav .navigation {
+	display: flex;
+}-->
+#menu-btn {
+	width: 30px;
+	height: 30px;
+	display: none;
+}
+#menu-close {
+	width: 10px;
+	height: 10px;
+	display: none;
+}
+nav .navigation ul {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+}
+nav .navigation ul li {
+	list-style: none;
+	margin-left: 20px;
+}	
+nav .navigation ul li a {
+	 display: block;
+	text-decoration: none;
+	color: rgb(21, 21, 100);
+	font-size: 20px;
+	font-weight: 500;
+	transition: 0.3s ease;
+}	
+nav .navigation ul li a:hover {
+	background-color: #0f1b3e;
+    color: yellow;
+} 
+.dropdown {
+	float: left;
+	overflow: hidden;
+}
+.dropdown .dropbtn {
+	font-size: 20px;
+	border: none;
+	outline: none;
+	color: black;
+	padding: 14px 16px;
+	background-color: inherit;
+	font-family: inherit;
+	margin: 0;
+}
+.dropdown .dropdown-content {
+	display: none;
+	position: absolute;
+	background-color: rgb(21,21,100);
+	min-width: 100px;
+	z-index: 1;
+}
+.dropdown .dropdown-content a {
+	float: none;
+	color: #fff;
+	padding: 10px 10px;
+	text-decoration: none;
+	display: block;
+	text-align: left;
+}
+.dropdown:hover .dropbtn {
+	background-color: #f2f2f2;
+	color: black;
+}
+.dropdown .dropdown-content a:hover {
+	background-color: #ddd;
+	color: black;
+}
+.dropdown:hover .dropdown-content {
+	display: block;
+}
+@media screen and (max-width: 600px) {
+	.navigation .responsive {position: relative; }
+	.navigation .responsive .icon {
+		position: absolute;
+		right: 0;
+		top: 0;
+	}
+	.navigation .responsive a {
+		float: none;
+		display: block;
+		text-align: left;
+	}
+	.navigation .responsive .dropdown{float: none;}
+	.navigation .responsive .dropdown-content {position: relative;}
+	.navigation .responsive .dropdown .dropbtn {
+		 display: block;
+		 width: 100%;
+		 text-align: left;
+	}
+}
+.sub-menu-wrap {
+	position: absolute;
+	top: 100%;
+	right: 1%;
+	width: 180px;
+	max-height: 0px;
+	overflow: hidden;
+	transition: max-height 0.5s;
+}
+.sub-menu-wrap.open-menu {
+	max-height: 350px;
+	
+}
+.sub-menu {
+	background: #fff;
+	padding: 15px;
+	margin: 10px;
+}
+
+
+
+@media(max-width: 769px) {
+	nav {
+       padding: 15px 20px;
+    }
+	#menu-btn {
+	display: initial;
+    }
+    #menu-close {
+	display: initial;
+	font-size: 1.5rem;
+	color: #fff;
+	padding: 30px 0 20px 20px;
+    }
+	nav .navigation ul {
+    position: absolute;
+	top: 0;
+	right: -220px;
+	width: 220px;
+	height: 100vh;
+	background: rgba(17, 20, 104, 0.45);
+	backdrop-filter: blur(4.5px);
+	border: 1px solid rgba(255,255,255,0.18);
+    display: flex;
+	flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+	transition: 0.3s ease;
+    }
+	nav .navigation ul.active{
+		right: 0;
+	}
+	
+     nav .navigation ul li {
+		 padding: 20px 0 20px 40px;
+		 margin-left: 0;
+	 }
+	 nav .navigation ul li a {
+		 color: #fff;
+	 }
+}
+
+
+
+
+
+#home10 {
+	background-image: url("https://blogger.googleusercontent.com/img/a/AVvXsEge9AUGDsUxxXOoTYlpAdAezBMz_Wv2jl-5kjPyKJuYncbdrZ058Zz4myC8gybPfiMLYCXq4o5n9Tsfsk2JEgDNfGojy89o__3N8k6HKgs4JIObTqEL-z6o4ADzSF5g5ViDJLC_F8eRhFcBzfI7GjfOD60aFrQ9ArfA8mQDcxnDhoWuiytpBf38l63U");
+	width: 100%;
+	height: 35vh;
+	background-size: cover;
+	background-position: center;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	color: white;
+	font-size: 30px;
+	font-family: cursive;
+	text-align: center;
+	padding-top: 70px;
+}
+.course-box9{
+	width: 90%;
+	background-color: #ffffff;
+	border: 3px solid none;
+	border-radius: 15px;
+	margin-left: 10px;
+	display: table-cell;
+    padding: 30px 30px;
+	filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5));
+}
+#course-container9{
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+	padding: 6vw;
+}
+#course-container9 .courses{
+	width: 80%;
+}
+#course-container9 .courses img{
+	width: 60%;
+	height: 30%;
+	border-radius: 19px;
+}
+#course-container9 .courses .info9 {
+	padding-bottom: 60px;
+	padding-right: 25px;
+}
+#course-container9 .courses .info9 h1{
+    font-size: 45px;
+}
+#course-container9 .courses .info9 h2{
+     font-family: cursive;
+	 font-size: 30px;
+}
+#course-container9 .courses .info9 h3{
+	color: #29303B;
+	padding: 15px 0 10px 0;
+}
+#course-container9 .courses .info9 p{
+	color: black;
+	padding-bottom: 30px;
+	font-family: Georgia, serif;
+	font-size: 20px;
+}
+#course-container9 .courses .info9 a{
+	text-decoration: none;
+	font-size: 0.9rem;
+	padding: 13px 35px;
+	background-color: rgb(21, 21, 100);
+	color: #fff;
+	border-radius:5px;
+	font-weight: 600;
+}
+
+#course-container9 .coursrinfo9{
+	width: 100%;
+	margin-top: 20px;
+}
+#course-container9 .coursrinfo9 img{
+	width: 45%;
+	height: 49vh;
+	border: 3.5px solid #98B2F9 ;
+	padding: 8px;
+	margin-right: 10px;
+	filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5));
+}
+course-container9 .coursrinfo9 p{
+	text-align: justify;
+}
+#course-container9 .course-box9 .tab_foot button{
+    width: 200px;
+	height: 40px;
+    padding: 0px 0px;
+    border: 1px solid;
+    border-radius: 25px;
+   cursor: pointer; 
+   transition: all 0.5s ease;
+   color: #fff;
+   background: rgb(21,21,100);
+   justify-content: center;
+   font-size: 20px;
+   margin-left: 30px;
+  
+ 
+   
+}
+#course-container9 .course-box9 .tab_foot button: hover{
+    color: rgb(21,21,100);
+    background: #fff;
+}
+
+@media screen and (max-width: 600px) {
+.course-box9{
+	width: 110%;
+	}
+#course-container9 .courses .info9 h1{
+    font-size: 25px;
+}
+#course-container9 .coursrinfo9 img{
+	width: 97%;
+	height: 40vh;
+	}
+}
+
+
+
+
+
+</style>
+</head>
+<body>
+
+  <!--navigation-->
+
+<div class="hero">
+<nav>                                          <!--navigation-->
+                                                          
+	<img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgxG_3rFCwf-Sb0nPEtog3YbTzdBRWDYE7D359SasU73HpUayt2aYgG7EqOmogXvzXb33sb4MEvfTRxFHpEwoBRqJeP63QD9vcWPyIrLC2lLRfk3TpGYSFT2Jkc4KpSwxGKoBtAUx_ug3ZnthOEo0izFuElECZDcVvmrvicxVq3JbEN2YOrlyw7GVdW/s320/Techyouth%20logo1.png" alt="">
+      
+   <div class="navigation">
+   <ul>
+          <i id="menu-close" class="fa fa-close"> </i>
+          <li><a href="index.html" class="active">Home</a></li>
+		  <li><a href="aboutus.html"> About Us </a></li>
+		  <li><a href="itcourses.html"> IT Courses</li>
+		  <li><a href="certifiedcourses.html"> Others </a></li>
+		  <li><a href="blog.html"> Blog </a></li>
+		  <li><a href="faq.html"> FAQ </a></li>
+		  <div class="dropdown">
+             <li class="dropbtn"><a href="#"> More
+		     <i class="fa fa-caret-down"> </i>
+		  </li>
+		  <div class="dropdown-content">
+		     <a href="feedback.html">Feedback </a>
+			 <a href="tc.html">Terms &<br>Condition</a>
+		  </div>
+		  </div>
+		 
+   </ul>
+   </div>
+   <div class="sub-menu-wrap" id="subMenu">
+      <div class="sub-menu">
+
+	  </div>
+   </div>
+   <img id="menu-btn" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj378EwcchYeTv5mz32-Mp5P1IHGbYhpYczO_oxeAipLCLqLmG1M5frofK0vbeiwnaq80NcLaHIOIrk2kOSihVtiaSGgn_G_Pvgho0V0pfxnppRHq-i1iN7YE_4B4z-n5BfcgOXfe5Cu6CpeA_emGvXiRVNBkXKhURWF2maxfx8DTpjJf-7y9Al8NvM/w225-h176/baricon.png" alt="">   
+   
+</nav>
+</div>
+
+<script>
+	let subMenu = document.getElementById("subMenu");
+	function toggleMenu(){
+	    subMenu.classList.toggle("open-menu");
+	}
+	
+	
+	
+	$('#menu-btn').click(function(){
+	       $('nav .navigation ul').addClass('active')
+	});
+	
+	$('#menu-close').click(function(){
+	       $('nav .navigation ul').removeClass('active')
+	});
+	
+	
+	
+	
+
+</script>	
+
+
+<br>
+<br>
+<br>
+<br>
+<br> 
+
+<div>
+   <section id="home10">
+    <div class="txtnm">
+    <h1><b> CERTIFIED COURSES </b></h1>
+	</div>
+</div>
+<br>
+
+<section id="course-container9">
+<div class="course-box9">
+ <div class="courses coursrinfo9">
+  <div class="info9"><hr><hr>
+   <div  style="background: linear-gradient(to bottom, #000066 0%, #9900ff 100%);color:white";><br><br>
+   <h1> <center>Big Data</center></h1><br><br>
+   </div><hr><br><br>
+   
+   <div>
+   <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjx4AONmUn_aAam1aHqS_DsMJMhl03sMR8Ogt2_J305hEtHuk3juAf6arf7EDyHdM0vE1-S-HAtu06QTQoL4oRK6IQp0wOPnrrt_bEk5gdg9qBTd71cBjCaeMhOpj-OusGlgCFY-0yY7ix3O9G185IbpjLATDh5Y-xecwIj_m0wsGUxBf467pnWT3Vd/s320/bdcc1.gif" align="left" style="border-radius:0% 0%";><br>
+  <h2>What is Big Data?</h2><br>
+  <p>Big Data refers to extremely large and complex data sets that cannot be easily processed, managed, or analyzed using traditional data processing systems. These data sets are often characterized by the three V's: volume (the amount of data), velocity (the speed at which data is generated and processed), and variety (the different types of data).<br><br>
+The data in Big Data comes from a variety of sources, such as social media, sensors, e-commerce transactions, financial records, and more. This data is often unstructured or semi-structured, making it difficult to organize and analyze with traditional data processing tools.<br>
+Big Data requires specialized tools and techniques to process and analyze the vast amounts of data. These tools and techniques include distributed computing frameworks such as Apache Hadoop and Apache Spark, NoSQL databases, and machine learning algorithms.</p>
+  </div><hr><hr><br>
+  
+  
+  <div>
+  <h2>The 5V's of Big Data</h2><br>
+  <p>The V's of Big Data refer to the characteristics or properties that define the data and its management, which are Volume, Velocity, Variety, Veracity, and Value.<br><br>
+  <b>1]  Volume: </b><br>This refers to the massive amount of data generated from various sources that is beyond the processing capacity of traditional computing systems. Big data requires large-scale storage, processing, and analysis to extract valuable insights.<br>
+  <b>2]  Velocity: </b><br>This refers to the speed at which the data is generated, processed, and analyzed. With the growth of real-time data, it is important to process and analyze data in near real-time to derive meaningful insights.<br>
+  <b>3]  Variety: </b><br>This refers to the different types and formats of data that are being generated from various sources, including structured, semi-structured, and unstructured data. The variety of data requires complex data processing, management, and analysis techniques to extract insights.<br>
+  <img src="https://blogger.googleusercontent.com/img/a/AVvXsEhDF2M1h73RiJVBDPTcHnhMf5MMwoUU3Ghd1xp9vdRCYu9uOcVYRQ-BUjCCHWWfGCMJbm0cOthhNhuK3QdyKZpHQRqgoD_QWQ_aWl5wsna9E9ufiDO43GIFgnlypOjJv4xBGr-Xl4h6AoQv28BVZWfMg90Yy40QERE1MI0fFzxDyqgA0kDUPhrHD2HM" align="right" style="border-radius:0% 0%";><br>
+  <b>4]  Veracity: </b><br>This refers to the accuracy, completeness, and reliability of data. As big data comes from various sources and in different formats, it may not always be reliable, and data quality issues can arise, which require data cleaning and filtering techniques to ensure data accuracy and consistency.<br>
+  <b>5]  Value: </b><br>This refers to the potential insights and business value that can be derived from big data. Big data can help organizations to make data-driven decisions, improve operations, enhance customer experience, and develop new business models. However, to derive value from big data, it is important to have the right tools, technologies, and skills to manage and analyze the data effectively.1</p>
+  </div><hr><hr><br>
+  
+  
+  <div>
+  <h2>The history of big data</h2><br>
+  <p>The history of big data dates back to the early 2000s, when Doug Laney, then an analyst at the META Group, first articulated the concept of the "three Vs" of big data: volume, velocity, and variety. At that time, the amount of digital data being generated was rapidly increasing, thanks to the proliferation of digital devices and the internet. However, it wasn't until a few years later that the term "big data" gained widespread usage, as more and more companies began to realize the value of analyzing the vast amounts of data they were collecting.<br><br>
+    
+ The rise of social media and the increasing availability of data from sensors and other sources also contributed to the growth of big data. In recent years, advancements in technology such as cloud computing, artificial intelligence, and the internet of things have further fueled the growth of big data and its applications.</p>
+  </div><hr><hr><br>
+  
+  
+  <div>
+  <h2>How Big Data works?</h2><br>
+  <p>Big data works through a process that involves capturing, storing, processing, and analyzing large and complex data sets from various sources. This process typically involves the following steps:<br>
+
+<b>Data collection: </b>Big data is collected from various sources, including social media, sensors, online transactions, and other digital sources.<br>
+<b>Data storage: </b>The collected data is then stored in large-scale databases or data warehouses that are designed to handle large volumes of data.<br>
+<b>Data processing: </b>The stored data is processed using advanced analytics tools, such as machine learning algorithms and artificial intelligence, to extract meaningful insights from the data.<br>
+<b>Data analysis: </b>The processed data is then analyzed to identify patterns, trends, and correlations that can be used to make informed business decisions.<br>
+<b>Data visualization: </b>The results of the analysis are presented in a visual format, such as graphs, charts, and dashboards, to help business users easily understand and interpret the insights.<br>
+<b>Actionable insights: </b>Finally, the insights obtained from big data analysis are used to make informed business decisions, optimize operations, and improve customer experience.<br><br>
+
+Overall, big data allows organizations to gain a deeper understanding of their operations and customers, identify new opportunities, and optimize their business processes.</p>
+  </div><hr><hr><br>
+  
+  
+  <div>
+  <h2>What are the Big data use cases?</h2><br>
+  <p>Big data has numerous use cases across various industries. Here are some examples:<br><br>
+1. <u>E-commerce</u>: Online retailers like Amazon and Alibaba use big data to track customer preferences and offer personalized recommendations, resulting in increased sales.<br>
+2. <u>Healthcare</u>: Big data is used in healthcare to improve patient outcomes, reduce costs, and enhance research. Electronic medical records and wearable devices generate vast amounts of data that can be used to identify patterns and make predictions.<br>
+3. <u>Finance</u>: Banks and financial institutions use big data to detect fraudulent activities and make better investment decisions. Big data analytics help them to identify patterns and trends in market data, customer behavior, and transactional data.<br>
+4. <u>Manufacturing</u>: Big data is used in manufacturing to optimize production processes, reduce downtime, and improve quality control. Sensors and IoT devices installed in the production process generate real-time data that can be used to identify problems and improve efficiencies.<br>
+5. <u>Energy</u>: The energy industry uses big data to optimize operations and reduce costs. Sensors and IoT devices installed in power plants and grids generate data that can be used to identify inefficiencies and prevent outages.<br>
+6. <u>Government</u>: Governments use big data to improve public services and make data-driven policy decisions. Big data analytics can help governments to identify patterns and trends in social and economic data, and use that information to improve public services like healthcare, education, and transportation.<br>
+7. <u>Marketing</u>: Big data is used in marketing to better understand customer behavior and preferences, and to develop more effective marketing campaigns. Data from social media, online searches, and purchase history is analyzed to create targeted marketing campaigns.<br>
+These are just a few examples of the many use cases of big data across various industries.</p>
+  </div><hr><hr><br>
+  
+  
+  <div>
+  <h2>Big data challenges</h2><br>
+  <p>Big data poses several challenges that need to be addressed to fully utilize its potential. Some of the major challenges are:<br><br>
+<i><b>I)  Data Quality:</b></i> The quality of big data may vary significantly, and it may contain noise, missing values, or inconsistencies, which can affect the accuracy and reliability of the analysis.<br>
+<i><b>II)  Storage: </b></i>The volume of big data can be enormous, and storing and managing it efficiently can be challenging. Also, as the data grows, it becomes increasingly difficult to ensure data availability and durability.<br>
+<i><b>III)  Processing: </b></i>Analyzing big data requires powerful computational resources and efficient processing techniques to extract insights and patterns from the data.<br>
+<i><b>IV)  Security: </b></i>Big data often contains sensitive information, and ensuring its security and privacy is a major concern. The distributed nature of big data also poses security challenges.<br>
+<i><b>V)  Talent: </b></i>There is a significant shortage of skilled professionals who can work with big data technologies and tools. Finding and retaining talented data scientists and engineers is a challenge for many organizations.<br>
+<i><b>VI)  Integration: </b></i>Integrating big data with existing systems and processes can be challenging, especially when dealing with legacy systems that may not support big data technologies.<br><br>
+Addressing these challenges requires a combination of technology, processes, and people. Organizations need to invest in robust data management systems, powerful computational resources, and skilled professionals to fully leverage the potential of big data.</p>
+  </div><hr><hr><br>
+  
+  
+  <div>
+    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjNBmNmfC9OPveFaYXT6XHuVtVvi5KowVhOSq5IUYwHkdk2ysuZmPZQODvzt2N6V4MkF221yOiu91WjGpmMbJmn-xjVt5FCD3aOjZRkI2G5f6QwdvqvSZHoHWXmy2_EVIt0DOWMFLGrObgjh2BlI6NnwxDuW_GTFHyatMVd4w26s-DPRW5u1sxq8ndd/s320/ddd.jpeg" align="right" style="border-radius:0% 0%";><br>
+  <h2>Is Big Data a good career for future?</h2><br>
+  <p>Yes, big data is a promising and rapidly growing field with a high demand for skilled professionals. With the increasing amount of data being generated in various industries, big data professionals can help organizations make informed decisions and gain insights to improve their operations, customer satisfaction, and overall business performance. <br>
+  The job roles in this field can range from data analyst to big data engineer, data scientist, and business analyst. Therefore, pursuing a career in big data can be a good choice for those interested in data analysis, technology, and business intelligence.</p>
+  </div><hr><hr><br>
+   
+   <div class="tab_foot flex_align_justify">
+ <button onclick ="window.location.href='software.html';" class="agree">
+              Visit Next Course
+            </button>
+   
+   
+  </div> 
+   
+   
+  </div> 
+ </div>
+</div>
+</section>
+
+
+ 
+                                <!--footer-->
+<iframe src=
+"footerdemo.html"
+height="400px"
+width="100%"
+align="center">
+
+</iframe>
+
+</body>
+</html>

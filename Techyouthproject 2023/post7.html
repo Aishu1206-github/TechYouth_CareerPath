@@ -1,0 +1,436 @@
+<html>
+<head>
+ <title> The future of tech careers: Trends and predictions </title>
+ <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"> 
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+   <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
+  <script src="https://code.jquery.com/jquery-3.6.4.min.js" integrity="sha256-oP6HI9z1XaZNBrJURtCoUT5SUnxFr8s3BzRl+cbzUq8=" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+
+
+<style>
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+ 
+}
+body {
+  font-family: Arial, Helvetica, sans-serif; 
+  background:linear-gradient(to bottom, #ff99cc 0%, #660066 100%);
+}
+html {
+	scroll-behavior: smooth;
+}
+.hero {
+}
+ nav {
+	position: fixed;
+	width: 100%;
+	background-color: #fff;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	padding: 10px 5%;
+	box-shadow: 3px 2px 10px rgba(0, 0, 0, 0.15); 
+	z-index: 999;
+}
+nav img {
+	height: 95px;
+	width: 400px;
+	cursor: pointer; 
+}
+
+nav .navigation {
+	display: flex;
+}
+#menu-btn {
+	width: 30px;
+	height: 30px;
+	display: none;
+}
+#menu-close {
+	width: 10px;
+	height: 10px;
+	display: none;
+}
+nav .navigation ul {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+}
+nav .navigation ul li {
+	list-style: none;
+	margin-left: 20px;
+}	
+nav .navigation ul li a {
+	 display: block;
+	text-decoration: none;
+	color: rgb(21, 21, 100);
+	font-size: 20px;
+	font-weight: 500;
+	transition: 0.3s ease;
+}	
+nav .navigation ul li a:hover {
+	background-color: #0f1b3e;
+    color: yellow;
+} 
+.dropdown {
+	float: left;
+	overflow: hidden;
+}
+.dropdown .dropbtn {
+	font-size: 20px;
+	border: none;
+	outline: none;
+	color: black;
+	padding: 14px 16px;
+	background-color: inherit;
+	font-family: inherit;
+	margin: 0;
+}
+.dropdown .dropdown-content {
+	display: none;
+	position: absolute;
+	background-color: rgb(21,21,100);
+	min-width: 100px;
+	z-index: 1;
+}
+.dropdown .dropdown-content a {
+	float: none;
+	color: #fff;
+	padding: 10px 10px;
+	text-decoration: none;
+	display: block;
+	text-align: left;
+}
+.dropdown:hover .dropbtn {
+	background-color: #f2f2f2;
+	color: black;
+}
+.dropdown .dropdown-content a:hover {
+	background-color: #ddd;
+	color: black;
+}
+.dropdown:hover .dropdown-content {
+	display: block;
+}
+@media screen and (max-width: 600px) {
+	.navigation .responsive {position: relative; }
+	.navigation .responsive .icon {
+		position: absolute;
+		right: 0;
+		top: 0;
+	}
+	.navigation .responsive a {
+		float: none;
+		display: block;
+		text-align: left;
+	}
+	.navigation .responsive .dropdown{float: none;}
+	.navigation .responsive .dropdown-content {position: relative;}
+	.navigation .responsive .dropdown .dropbtn {
+		 display: block;
+		 width: 100%;
+		 text-align: left;
+	}
+}
+.sub-menu-wrap {
+	position: absolute;
+	top: 100%;
+	right: 1%;
+	width: 180px;
+	max-height: 0px;
+	overflow: hidden;
+	transition: max-height 0.5s;
+}
+.sub-menu-wrap.open-menu {
+	max-height: 350px;
+	
+}
+.sub-menu {
+	background: #fff;
+	padding: 15px;
+	margin: 10px;
+}
+
+
+
+@media(max-width: 769px) {
+	nav {
+       padding: 15px 20px;
+    }
+	#menu-btn {
+	display: initial;
+    }
+    #menu-close {
+	display: initial;
+	font-size: 1.5rem;
+	color: #fff;
+	padding: 30px 0 20px 20px;
+    }
+	nav .navigation ul {
+    position: absolute;
+	top: 0;
+	right: -220px;
+	width: 220px;
+	height: 100vh;
+	background: rgba(17, 20, 104, 0.45);
+	backdrop-filter: blur(4.5px);
+	border: 1px solid rgba(255,255,255,0.18);
+    display: flex;
+	flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+	transition: 0.3s ease;
+    }
+	nav .navigation ul.active{
+		right: 0;
+	}
+	
+     nav .navigation ul li {
+		 padding: 20px 0 20px 40px;
+		 margin-left: 0;
+	 }
+	 nav .navigation ul li a {
+		 color: #fff;
+	 }
+}
+
+
+
+
+
+#home {
+	background-image: url("https://blogger.googleusercontent.com/img/a/AVvXsEge9AUGDsUxxXOoTYlpAdAezBMz_Wv2jl-5kjPyKJuYncbdrZ058Zz4myC8gybPfiMLYCXq4o5n9Tsfsk2JEgDNfGojy89o__3N8k6HKgs4JIObTqEL-z6o4ADzSF5g5ViDJLC_F8eRhFcBzfI7GjfOD60aFrQ9ArfA8mQDcxnDhoWuiytpBf38l63U");
+	width: 100%;
+	height: 35vh;
+	background-size: cover;
+	background-position: center;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	color: white;
+	font-size: 30px;
+	font-family: cursive;
+	text-align: center;
+	padding-top: 20px;
+}
+.course-box7{
+	width: 85%;
+	background-color: #ffffff  ; 
+	border: 3px solid none;
+	border-radius: 2% 2%;
+	margin-left: 10px;
+	display: table-cell;
+	justify-content: center;
+    padding: 40px 30px;
+	filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5));
+}
+#course-container7{
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+	padding: 6vw;
+}
+#course-container7.courses{
+	width: 80%;
+}
+
+#course-container7 .courses img{
+	width: 40%;
+	height: 30%;
+	border-radius: 19px;
+}
+#course-container7 .courses .info7 {
+	padding-bottom: 60px;
+	padding-right: 25px;
+}
+#course-container7 .courses .info7 h1{
+    font-size: 42px;
+	color: #9733EE ;
+	text-shadow: 7px 7px 4px #fbc7d4;
+	font-family: cursive;
+}
+#course-container7 .courses .info7 h2{
+     font-family: cursive;
+	 font-size: 30px;
+	 color: #734b6d;
+}
+#course-container7 .courses .info7 h3{
+	color: #29303B;
+	padding: 15px 0 10px 0;
+}
+#course-container7 .courses .info7 p{
+	color: black;
+	padding-bottom: 30px;
+	font-family: cursive;
+	justify-content: center;
+	font-size: 19px;
+}
+#course-container7 .courses .info7 a{
+	text-decoration: none;
+	font-size: 0.9rem;
+	padding: 13px 35px;
+	background-color: rgb(21, 21, 100);
+	color: #fff;
+	border-radius:5px;
+	font-weight: 600;
+}
+
+#course-container7 .coursrinfo7{
+	width: 100%;
+	margin-top: 20px;
+}
+
+#course-container7 .coursrinfo7 img{
+	width: 58%;
+	height: 53vh;
+	border: 5px solid #6dd5ed;
+	
+	padding: 9px;
+	margin-right: 10px;
+	filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5));
+}
+#course-container7 .coursrinfo7 p{
+	text-align: justify;
+}
+
+@media(max-width: 769px) {
+.course-box7{
+	width: 120%;
+	}
+#course-container7 .courses .info7 h1{
+    font-size: 35px;
+	}
+#course-container7 .coursrinfo7{
+  width: 100%;
+}
+#course-container7 .coursrinfo7 img{
+	width: 100%;
+	height: 45vh;
+}
+
+
+</style>
+</head>
+<body>
+
+<!--navigation-->
+<div class="hero">
+<nav>                                          <!--navigation-->
+                                                          
+	<img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgxG_3rFCwf-Sb0nPEtog3YbTzdBRWDYE7D359SasU73HpUayt2aYgG7EqOmogXvzXb33sb4MEvfTRxFHpEwoBRqJeP63QD9vcWPyIrLC2lLRfk3TpGYSFT2Jkc4KpSwxGKoBtAUx_ug3ZnthOEo0izFuElECZDcVvmrvicxVq3JbEN2YOrlyw7GVdW/s320/Techyouth%20logo1.png" alt="">
+      
+   <div class="navigation">
+   <ul>
+          <i id="menu-close" class="fa fa-close"> </i>
+          <li><a href="index.html">Home</a></li>
+		  <li><a href="aboutus.html"> About Us </a></li>
+		  <li><a class="active" href="itcourses.html"> IT Courses</li>
+		  <li><a href="certifiedcourses.html"> Others </a></li>
+		  <li><a href="blog.html"> Blog </a></li>
+		  <li><a href="faq.html"> FAQ </a></li>
+		  <div class="dropdown">
+             <li class="dropbtn"><a href="#"> More
+		     <i class="fa fa-caret-down"> </i>
+		  </li>
+		  <div class="dropdown-content">
+		     <a href="feedback.html">Feedback </a>
+			 <a href="tc.html">Terms &<br>Condition</a>
+		  </div>
+		  </div>
+		 
+   </ul>
+   </div>
+   <div class="sub-menu-wrap" id="subMenu">
+      <div class="sub-menu">
+
+	  </div>
+   </div>
+   <img id="menu-btn" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj378EwcchYeTv5mz32-Mp5P1IHGbYhpYczO_oxeAipLCLqLmG1M5frofK0vbeiwnaq80NcLaHIOIrk2kOSihVtiaSGgn_G_Pvgho0V0pfxnppRHq-i1iN7YE_4B4z-n5BfcgOXfe5Cu6CpeA_emGvXiRVNBkXKhURWF2maxfx8DTpjJf-7y9Al8NvM/w225-h176/baricon.png" alt="">   
+   
+</nav>
+</div>
+
+<script>
+	let subMenu = document.getElementById("subMenu");
+	function toggleMenu(){
+	    subMenu.classList.toggle("open-menu");
+	}
+	
+	
+	
+	$('#menu-btn').click(function(){
+	       $('nav .navigation ul').addClass('active')
+	});
+	
+	$('#menu-close').click(function(){
+	       $('nav .navigation ul').removeClass('active')
+	});
+	
+</script>	
+
+
+
+<br><br> <br>
+
+<div>
+   <section id="home">
+    <div class="txtnm">
+    <h1><b> Blogs </b></h1>
+	</div>
+</div>
+<br>
+   
+<section id="course-container7">
+<div class="course-box7">
+ <div class="courses coursrinfo7">
+  <div class="info7">
+    
+   <div align="center">
+   <h1>The future of tech careers: Trends and predictions </h1><br><hr><hr><br>
+     <img src=" https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj1IIj1MMo5SPhd6X0TFWfeTTuS1ZEC04DBcYLUqgQSxteVaL2jJVScf1XbRjUD9a3wjpazqMy548xilPG4DdnMiwCp8f9Os29XqWvokmHtfYqGJ9rVUCZkx9SBGM4RKtBmEDE6UANLV73rcN0WdnAfdfRj2QxS4PzDk_a4G6sWbgzGmNmIRcMsZgaQ/s320/image_processing.gif" style="border-radius:3% 3%";><br><br><br><hr><hr><br><br>
+   <p>Technology is constantly evolving, and so are the careers in the tech industry. With new advancements and innovations, it's important for tech professionals to stay up-to-date with the latest trends and predictions to be successful in their careers. Here are some key trends and predictions for the future of tech careers:<br><br>
+
+<h2>I . AI and automation:</h2><p> Artificial intelligence (AI) and automation are becoming increasingly prevalent in the tech industry. Many companies are investing in these technologies to streamline their operations and increase efficiency. As a result, tech professionals who have skills in AI and automation will be in high demand.<br>
+
+<h2>II . Cybersecurity:</h2><p>  With the rise of cyber threats and data breaches, cybersecurity has become a top priority for businesses of all sizes. This means that cybersecurity professionals will continue to be in high demand in the tech industry.<br>
+
+<h2>III . Data science and analytics:</h2><p>  Data is king in the tech industry, and companies are constantly looking for ways to harness the power of data to gain insights and make better decisions. As a result, data science and analytics professionals will continue to be in high demand.<br>
+
+<h2>IV . Cloud computing:</h2><p>  Cloud computing has become a staple in the tech industry, with many companies moving their operations to the cloud. This means that professionals with cloud computing skills will be in high demand.<br>
+
+<h2>V . Remote work:</h2><p>  The COVID-19 pandemic has accelerated the trend of remote work, and it's likely that many companies will continue to offer remote work options even after the pandemic is over. This means that tech professionals who have experience with remote work and virtual collaboration tools will have an advantage in the job market.<br><br>
+
+<p>While there are many opportunities for tech professionals in the future, there are also challenges to consider. One challenge is the rapid pace of technological change, which means that tech professionals will need to be constantly learning and adapting to new technologies. Another challenge is the potential for job displacement due to automation and AI.<br><br>
+
+In conclusion, the future of tech careers is exciting and full of opportunities, but it's important for tech professionals to stay up-to-date with the latest trends and predictions to remain competitive in the job market. By focusing on in-demand skills like AI, cybersecurity, data science, cloud computing, and virtual collaboration, tech professionals can position themselves for success in the years to come. </p>  </div><hr><hr><br><br> 
+   
+<div align="center"> 
+<h2><center>_______ YouTube Videos on future of tech careers_______</center></h2> <br><br>
+ <embed style="width:280; height:350;" src=" https://www.youtube.com/embed/BYQ5ApjPVB0"></embed><br><br> 
+ <embed style="width:280; height:350;" src=" https://www.youtube.com/embed/98wkJH4RB5Y"></embed></div><hr><hr><br>
+
+  </div>
+ </div>
+</div>
+</section> 
+
+ 
+                                <!--footer-->
+<iframe src=
+"footerdemo.html"
+height="400px"
+width="100%"
+align="center">
+
+</iframe>
+
+</body>
+</html>

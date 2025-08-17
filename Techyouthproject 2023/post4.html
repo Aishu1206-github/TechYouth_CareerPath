@@ -1,0 +1,451 @@
+<html>
+<head>
+ <title>Importance of networking</title>
+ <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"> 
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
+  <script src="https://code.jquery.com/jquery-3.6.4.min.js" integrity="sha256-oP6HI9z1XaZNBrJURtCoUT5SUnxFr8s3BzRl+cbzUq8=" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+
+
+<style>
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+ 
+}
+body {
+  font-family: Arial, Helvetica, sans-serif; 
+  background:linear-gradient(to bottom, #ff99cc 0%, #660066 100%);
+}
+html {
+	scroll-behavior: smooth;
+}
+.hero {
+}
+ nav {
+	position: fixed;
+	width: 100%;
+	background-color: #fff;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	padding: 10px 5%;
+	box-shadow: 3px 2px 10px rgba(0, 0, 0, 0.15); 
+	z-index: 999;
+}
+nav img {
+	height: 95px;
+	width: 400px;
+	cursor: pointer; 
+}
+
+nav .navigation {
+	display: flex;
+}
+#menu-btn {
+	width: 30px;
+	height: 30px;
+	display: none;
+}
+#menu-close {
+	width: 10px;
+	height: 10px;
+	display: none;
+}
+nav .navigation ul {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+}
+nav .navigation ul li {
+	list-style: none;
+	margin-left: 20px;
+}	
+nav .navigation ul li a {
+	 display: block;
+	text-decoration: none;
+	color: rgb(21, 21, 100);
+	font-size: 20px;
+	font-weight: 500;
+	transition: 0.3s ease;
+}	
+nav .navigation ul li a:hover {
+	background-color: #0f1b3e;
+    color: yellow;
+} 
+.dropdown {
+	float: left;
+	overflow: hidden;
+}
+.dropdown .dropbtn {
+	font-size: 20px;
+	border: none;
+	outline: none;
+	color: black;
+	padding: 14px 16px;
+	background-color: inherit;
+	font-family: inherit;
+	margin: 0;
+}
+.dropdown .dropdown-content {
+	display: none;
+	position: absolute;
+	background-color: rgb(21,21,100);
+	min-width: 100px;
+	z-index: 1;
+}
+.dropdown .dropdown-content a {
+	float: none;
+	color: #fff;
+	padding: 10px 10px;
+	text-decoration: none;
+	display: block;
+	text-align: left;
+}
+.dropdown:hover .dropbtn {
+	background-color: #f2f2f2;
+	color: black;
+}
+.dropdown .dropdown-content a:hover {
+	background-color: #ddd;
+	color: black;
+}
+.dropdown:hover .dropdown-content {
+	display: block;
+}
+@media screen and (max-width: 600px) {
+	.navigation .responsive {position: relative; }
+	.navigation .responsive .icon {
+		position: absolute;
+		right: 0;
+		top: 0;
+	}
+	.navigation .responsive a {
+		float: none;
+		display: block;
+		text-align: left;
+	}
+	.navigation .responsive .dropdown{float: none;}
+	.navigation .responsive .dropdown-content {position: relative;}
+	.navigation .responsive .dropdown .dropbtn {
+		 display: block;
+		 width: 100%;
+		 text-align: left;
+	}
+}
+.sub-menu-wrap {
+	position: absolute;
+	top: 100%;
+	right: 1%;
+	width: 180px;
+	max-height: 0px;
+	overflow: hidden;
+	transition: max-height 0.5s;
+}
+.sub-menu-wrap.open-menu {
+	max-height: 350px;
+	
+}
+.sub-menu {
+	background: #fff;
+	padding: 15px;
+	margin: 10px;
+}
+
+
+
+@media(max-width: 769px) {
+	nav {
+       padding: 15px 20px;
+    }
+	#menu-btn {
+	display: initial;
+    }
+    #menu-close {
+	display: initial;
+	font-size: 1.5rem;
+	color: #fff;
+	padding: 30px 0 20px 20px;
+    }
+	nav .navigation ul {
+    position: absolute;
+	top: 0;
+	right: -220px;
+	width: 220px;
+	height: 100vh;
+	background: rgba(17, 20, 104, 0.45);
+	backdrop-filter: blur(4.5px);
+	border: 1px solid rgba(255,255,255,0.18);
+    display: flex;
+	flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+	transition: 0.3s ease;
+    }
+	nav .navigation ul.active{
+		right: 0;
+	}
+	
+     nav .navigation ul li {
+		 padding: 20px 0 20px 40px;
+		 margin-left: 0;
+	 }
+	 nav .navigation ul li a {
+		 color: #fff;
+	 }
+}
+
+
+
+
+#home {
+	background-image: url("https://blogger.googleusercontent.com/img/a/AVvXsEge9AUGDsUxxXOoTYlpAdAezBMz_Wv2jl-5kjPyKJuYncbdrZ058Zz4myC8gybPfiMLYCXq4o5n9Tsfsk2JEgDNfGojy89o__3N8k6HKgs4JIObTqEL-z6o4ADzSF5g5ViDJLC_F8eRhFcBzfI7GjfOD60aFrQ9ArfA8mQDcxnDhoWuiytpBf38l63U");
+	width: 100%;
+	height: 35vh;
+	background-size: cover;
+	background-position: center;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	color: white;
+	font-size: 30px;
+	font-family: cursive;
+	text-align: center;
+	padding-top: 20px;
+}
+.course-box4{
+	width: 85%;
+	background-color: #ffffff  ; 
+	border: 3px solid none;
+	border-radius: 0% 0%;
+	margin-left: 10px;
+	display: table-cell;
+	justify-content: center;
+    padding: 15px 15px;
+	filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5));
+}
+#course-container4{
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+	padding: 6vw;
+}
+#course-container4 .courses{
+	width: 80%;
+}
+
+#course-container4 .courses img{
+	width: 40%;
+	height: 30%;
+	border-radius: 19px;
+}
+#course-container4 .courses .info4 {
+	padding-bottom: 60px;
+	padding-right: 25px;
+}
+#course-container4 .courses .info4 h1{
+    font-size: 42px;
+	color:  #cc0066 ;
+	font-family: cursive;
+	text-shadow: 7px 7px 4px #66ffff;
+}
+#course-container4 .courses .info4 h2{
+     font-family: cursive;
+	 font-size: 33px;
+	 color: #00ff00;
+}
+#course-container4 .courses .info4 h3{
+	color: #29303B;
+	padding: 15px 0 10px 0;
+}
+#course-container4 .courses .info4 p{
+	color: black;
+	padding-bottom: 30px;
+	font-family: cursive;
+	justify-content: center;
+	font-size: 19px;
+}
+#course-container4 .courses .info4 a{
+	text-decoration: none;
+	font-size: 0.9rem;
+	padding: 13px 35px;
+	background-color: rgb(21, 21, 100);
+	color: #fff;
+	border-radius:5px;
+	font-weight: 600;
+}
+
+#course-container4 .coursrinfo4{
+	width: 100%;
+	margin-top: 20px;
+}
+
+#course-container4 .coursrinfo4 img{
+	width: 54%;
+	height: 60vh;
+	border: 8px solid #00ffff ;
+
+	padding: 9px;
+	margin-right: 10px;
+	filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5));
+}
+#course-container4 .coursrinfo4 p{
+	text-align: justify;
+}
+
+@media(max-width: 769px) {
+.course-box4{
+	width: 120%;
+	}
+#course-container4 .courses .info4 h1{
+    font-size: 35px;
+	}
+#course-container4 .coursrinfo4{
+  width: 100%;
+}
+#course-container4 .coursrinfo4 img{
+	width: 100%;
+	height: 45vh;
+}
+
+
+</style>
+</head>
+<body>
+
+<!--navigation-->
+<div class="hero">
+<nav>                                          <!--navigation-->
+                                                          
+	<img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgxG_3rFCwf-Sb0nPEtog3YbTzdBRWDYE7D359SasU73HpUayt2aYgG7EqOmogXvzXb33sb4MEvfTRxFHpEwoBRqJeP63QD9vcWPyIrLC2lLRfk3TpGYSFT2Jkc4KpSwxGKoBtAUx_ug3ZnthOEo0izFuElECZDcVvmrvicxVq3JbEN2YOrlyw7GVdW/s320/Techyouth%20logo1.png" alt="">
+      
+   <div class="navigation">
+   <ul>
+          <i id="menu-close" class="fa fa-close"> </i>
+          <li><a href="index.html">Home</a></li>
+		  <li><a href="aboutus.html"> About Us </a></li>
+		  <li><a class="active" href="itcourses.html"> IT Courses</li>
+		  <li><a href="certifiedcourses.html"> Others </a></li>
+		  <li><a href="blog.html"> Blog </a></li>
+		  <li><a href="faq.html"> FAQ </a></li>
+		  <div class="dropdown">
+             <li class="dropbtn"><a href="#"> More
+		     <i class="fa fa-caret-down"> </i>
+		  </li>
+		  <div class="dropdown-content">
+		     <a href="feedback.html">Feedback </a>
+			 <a href="tc.html">Terms &<br>Condition</a>
+		  </div>
+		  </div>
+		 
+   </ul>
+   </div>
+   <div class="sub-menu-wrap" id="subMenu">
+      <div class="sub-menu">
+
+	  </div>
+   </div>
+   <img id="menu-btn" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj378EwcchYeTv5mz32-Mp5P1IHGbYhpYczO_oxeAipLCLqLmG1M5frofK0vbeiwnaq80NcLaHIOIrk2kOSihVtiaSGgn_G_Pvgho0V0pfxnppRHq-i1iN7YE_4B4z-n5BfcgOXfe5Cu6CpeA_emGvXiRVNBkXKhURWF2maxfx8DTpjJf-7y9Al8NvM/w225-h176/baricon.png" alt="">   
+   
+</nav>
+</div>
+
+<script>
+	let subMenu = document.getElementById("subMenu");
+	function toggleMenu(){
+	    subMenu.classList.toggle("open-menu");
+	}
+	
+	
+	
+	$('#menu-btn').click(function(){
+	       $('nav .navigation ul').addClass('active')
+	});
+	
+	$('#menu-close').click(function(){
+	       $('nav .navigation ul').removeClass('active')
+	});
+	
+</script>	
+
+
+<br> <br> <br>
+<div>
+   <section id="home">
+    <div class="txtnm">
+    <h1><b> Blogs </b></h1>
+	</div>
+</div>
+<br>
+   
+<section id="course-container4">
+<div class="course-box4">
+ <div class="courses coursrinfo4">
+  <div class="info4">
+    
+   
+   <h1 align="center">The importance of networking for young professionals in tech </h1><br><br>
+   <p>Networking is a crucial aspect of professional growth, especially for young professionals in the tech industry. Building strong connections can lead to new job opportunities, mentorship, and even long-term business partnerships. However, networking can be a daunting task for many, especially for those who are new to the industry. In this blog post, we'll discuss the importance of networking for young professionals in tech and provide tips on how to effectively build and maintain professional connections.<br><br>
+
+<b>  Expanding your job opportunities- </b>
+Networking can help you expand your job opportunities by connecting you with professionals in your industry. By attending conferences, events, and job fairs, you can meet potential employers and learn about job openings that may not be advertised online. In addition, maintaining relationships with your former colleagues and supervisors can also lead to job referrals and recommendations.<br><br>
+
+<b>  Building professional relationships- </b>
+Building professional relationships through networking can lead to mentorship and learning opportunities. By connecting with more experienced professionals in your field, you can gain valuable insights into the industry and learn about career paths and opportunities that you may not have otherwise been aware of. A mentor can provide guidance and support as you navigate your career, helping you make more informed decisions and avoid common pitfalls.<br><br>
+  
+<b>  Learning about industry trends- </b>
+Networking can also help you stay up-to-date with the latest industry trends and technologies. By attending industry events and connecting with professionals in your field, you can learn about new tools, technologies, and best practices that can help you stay competitive in the job market. This knowledge can also help you position yourself as an expert in your field, making you a more valuable asset to potential employers.<br><br>
+  <div align="center">
+  <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiIGjvEJ8qFD2vB1PBalD57CD3apvdGAwzKuzI_NH7AJqyak-aCylA1wxo3xwdnHSaZgcI4BXb94kKjChUYMDDPcHVXPWzPITXLdI9iWogDNtUBBCdKQgyiZgKQ9TWljYmaVTNNExIYPnb4ZwgFYhbCKuQM9wCaZDcXAaizPk8VOtQ_l9-B3G6evLR2/s320/networking.gif" style="border-radius:0% 0%";><br><br><br>
+
+<p><b><u><mark>Tips for Effective Networking</mark></u> : </b><br><br>
+
+1. <b>Attend industry events: </b>Attend conferences, events, and job fairs to meet professionals in your field and expand your network.<br>
+
+2. <b>Utilize social media: </b>Use platforms like LinkedIn to connect with professionals in your field and join relevant groups and communities.<br>
+
+3. <b>Build genuine relationships: </b>When networking, focus on building genuine relationships with people rather than just collecting business cards. Take the time to get to know people and find common interests.<br>
+
+4. <b>Follow up:</b>After attending an event or meeting someone new, make sure to follow up with a personalized message or email to maintain the relationship.<br>
+
+5. <b>Give back: </b>Networking is a two-way street. Offer your help and expertise to others in your network, and they will be more likely to help you in return.<br><hr><hr><br>
+
+<p>In conclusion, networking is a critical component of professional growth for young professionals in tech. Building strong connections can lead to job opportunities, mentorship, and a better understanding of industry trends and technologies. By attending industry events, utilizing social media, building genuine relationships, and giving back, young professionals can effectively navigate the world of networking and achieve success in their careers.</p>
+	</div><hr><hr><br><br>
+	
+	
+<div align="center"> 
+<h2><center>_______ YouTube Videos on Importance of Networking _______</center></h2> <br><br>
+ <embed style="width:280; height:350;" src="https://www.youtube.com/embed/kgwqrqKrox8"></embed><br> <br>
+ <embed style="width:280; height:350;" src="https://www.youtube.com/embed/4OTPJZnBP8s"></embed></div><br><br><hr><hr>
+
+  </div>
+                                                          <!--nextbtn-->
+ <div class="tab_foot flex_align_justify">
+ <button onclick ="window.location.href='cyber.html';" class="agree">
+             Next Blog
+            </button>
+ </div>
+ </div>
+</div>
+</section> 
+
+ 
+                                <!--footer-->
+<iframe src=
+"footerdemo.html"
+height="400px"
+width="100%"
+align="center">
+
+</iframe>
+
+</body>
+</html>

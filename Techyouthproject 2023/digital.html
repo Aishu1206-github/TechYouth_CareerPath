@@ -1,0 +1,514 @@
+<html>
+<head>
+ <title>Digital Marketing</title>
+ <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"> 
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  	<script src="https://code.jquery.com/jquery-3.6.4.min.js" integrity="sha256-oP6HI9z1XaZNBrJURtCoUT5SUnxFr8s3BzRl+cbzUq8=" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+
+<style>
+body {
+  font-family: Arial, Helvetica, sans-serif; 
+  background-color: #CCCCFF ;
+}
+*{
+   margin: 0;
+   padding:0;
+  box-sizing: border-box;
+}
+html {
+	scroll-behavior: smooth;
+}
+body {
+   font-family:Arial,Helvetica,sans-serif;
+  }
+.hero {
+}
+ nav {
+	position: fixed;
+	width: 100%;
+	background-color: #fff;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	padding: 10px 5%;
+	box-shadow: 3px 2px 10px rgba(0, 0, 0, 0.15);
+    z-index: 999;	
+}
+nav img {
+	height: 95px;
+	width: 400px;
+	cursor: pointer; 
+}
+
+<!--nav .navigation {
+	display: flex;
+}-->
+#menu-btn {
+	width: 30px;
+	height: 30px;
+	display: none;
+}
+#menu-close {
+	width: 10px;
+	height: 10px;
+	display: none;
+}
+nav .navigation ul {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+}
+nav .navigation ul li {
+	list-style: none;
+	margin-left: 20px;
+}	
+nav .navigation ul li a {
+	 display: block;
+	text-decoration: none;
+	color: rgb(21, 21, 100);
+	font-size: 20px;
+	font-weight: 500;
+	transition: 0.3s ease;
+}	
+nav .navigation ul li a:hover {
+	background-color: #0f1b3e;
+    color: yellow;
+} 
+.dropdown {
+	float: left;
+	overflow: hidden;
+}
+.dropdown .dropbtn {
+	font-size: 20px;
+	border: none;
+	outline: none;
+	color: black;
+	padding: 14px 16px;
+	background-color: inherit;
+	font-family: inherit;
+	margin: 0;
+}
+.dropdown .dropdown-content {
+	display: none;
+	position: absolute;
+	background-color: rgb(21,21,100);
+	min-width: 100px;
+	z-index: 1;
+}
+.dropdown .dropdown-content a {
+	float: none;
+	color: #fff;
+	padding: 10px 10px;
+	text-decoration: none;
+	display: block;
+	text-align: left;
+}
+.dropdown:hover .dropbtn {
+	background-color: #f2f2f2;
+	color: black;
+}
+.dropdown .dropdown-content a:hover {
+	background-color: #ddd;
+	color: black;
+}
+.dropdown:hover .dropdown-content {
+	display: block;
+}
+@media screen and (max-width: 600px) {
+	.navigation .responsive {position: relative; }
+	.navigation .responsive .icon {
+		position: absolute;
+		right: 0;
+		top: 0;
+	}
+	.navigation .responsive a {
+		float: none;
+		display: block;
+		text-align: left;
+	}
+	.navigation .responsive .dropdown{float: none;}
+	.navigation .responsive .dropdown-content {position: relative;}
+	.navigation .responsive .dropdown .dropbtn {
+		 display: block;
+		 width: 100%;
+		 text-align: left;
+	}
+}
+.sub-menu-wrap {
+	position: absolute;
+	top: 100%;
+	right: 1%;
+	width: 180px;
+	max-height: 0px;
+	overflow: hidden;
+	transition: max-height 0.5s;
+}
+.sub-menu-wrap.open-menu {
+	max-height: 350px;
+	
+}
+.sub-menu {
+	background: #fff;
+	padding: 15px;
+	margin: 10px;
+}
+
+
+
+@media(max-width: 769px) {
+	nav {
+       padding: 15px 20px;
+    }
+	#menu-btn {
+	display: initial;
+    }
+    #menu-close {
+	display: initial;
+	font-size: 1.5rem;
+	color: #fff;
+	padding: 30px 0 20px 20px;
+    }
+	nav .navigation ul {
+    position: absolute;
+	top: 0;
+	right: -220px;
+	width: 220px;
+	height: 100vh;
+	background: rgba(17, 20, 104, 0.45);
+	backdrop-filter: blur(4.5px);
+	border: 1px solid rgba(255,255,255,0.18);
+    display: flex;
+	flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+	transition: 0.3s ease;
+    }
+	nav .navigation ul.active{
+		right: 0;
+	}
+	
+     nav .navigation ul li {
+		 padding: 20px 0 20px 40px;
+		 margin-left: 0;
+	 }
+	 nav .navigation ul li a {
+		 color: #fff;
+	 }
+}
+
+
+
+
+
+#home5 {
+	background-image: url("https://blogger.googleusercontent.com/img/a/AVvXsEge9AUGDsUxxXOoTYlpAdAezBMz_Wv2jl-5kjPyKJuYncbdrZ058Zz4myC8gybPfiMLYCXq4o5n9Tsfsk2JEgDNfGojy89o__3N8k6HKgs4JIObTqEL-z6o4ADzSF5g5ViDJLC_F8eRhFcBzfI7GjfOD60aFrQ9ArfA8mQDcxnDhoWuiytpBf38l63U");
+	width: 100%;
+	height: 35vh;
+	background-size: cover;
+	background-position: center;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	color: white;
+	font-size: 30px;
+	font-family: cursive;
+	text-align: center;
+	padding-top: 70px;
+}
+.course-box4{
+	width: 90%;
+	background-color: #ffffff;
+	border: 3px solid none;
+	border-radius: 15px;
+	margin-left: 10px;
+	display: table-cell;
+    padding: 30px 30px;
+	filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5));
+}
+#course-container4{
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+	padding: 6vw;
+}
+#course-container4 .courses{
+	width: 80%;
+}
+#course-container4 .courses img{
+	width: 60%;
+	height: 30%;
+	border-radius: 19px;
+}
+#course-container4 .courses .info4 {
+	padding-bottom: 60px;
+	padding-right: 25px;
+}
+#course-container4 .courses .info4 h1{
+    font-size: 50px;
+}
+#course-container4 .courses .info4 h2{
+     font-family: cursive;
+	 font-size: 30px;
+}
+#course-container4 .courses .info4 h3{
+	color: #29303B;
+	padding: 15px 0 10px 0;
+}
+#course-container4 .courses .info4 p{
+	color: black;
+	padding-bottom: 30px;
+	font-family: Georgia, serif;
+	font-size: 20px;
+}
+#course-container4 .courses .info4 a{
+	text-decoration: none;
+	font-size: 0.9rem;
+	padding: 13px 35px;
+	background-color: rgb(21, 21, 100);
+	color: #fff;
+	border-radius:5px;
+	font-weight: 600;
+}
+
+#course-container4 .coursrinfo4{
+	width: 100%;
+	margin-top: 20px;
+}
+#course-container4 .coursrinfo4 img{
+	width: 54%;
+	height: 57vh;
+	border: 4.5px solid #154360 ;
+	
+	padding: 10px;
+	margin-right: 10px;
+	filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5));
+}
+course-container4 .coursrinfo4 p{
+	text-align: justify;
+}
+#course-container4 .course-box4 .tab_foot button{
+    width: 200px;
+	height: 40px;
+    padding: 0px 0px;
+    border: 1px solid;
+    border-radius: 25px;
+   cursor: pointer; 
+   transition: all 0.5s ease;
+   color: #fff;
+   background: rgb(21,21,100);
+   justify-content: center;
+   font-size: 20px;
+   margin-left: 30px;
+  
+ 
+   
+}
+#course-container4 .course-box4 .tab_foot button: hover{
+    color: rgb(21,21,100);
+    background: #fff;
+}
+
+@media screen and (max-width: 600px) {
+.course-box4{
+	width: 110%;
+	}
+#course-container4 .courses .info4 h1{
+    font-size: 25px;
+}
+#course-container4 .coursrinfo4 img{
+	width: 97%;
+	height: 40vh;
+	}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+<nav>                                          <!--navigation-->
+                                                          
+	<img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgxG_3rFCwf-Sb0nPEtog3YbTzdBRWDYE7D359SasU73HpUayt2aYgG7EqOmogXvzXb33sb4MEvfTRxFHpEwoBRqJeP63QD9vcWPyIrLC2lLRfk3TpGYSFT2Jkc4KpSwxGKoBtAUx_ug3ZnthOEo0izFuElECZDcVvmrvicxVq3JbEN2YOrlyw7GVdW/s320/Techyouth%20logo1.png" alt="">
+      
+   <div class="navigation">
+   <ul>
+          <i id="menu-close" class="fa fa-close"> </i>
+          <li><a href="index.html" class="active">Home</a></li>
+		  <li><a href="aboutus.html"> About Us </a></li>
+		  <li><a href="itcourses.html"> IT Courses</li>
+		  <li><a href="certifiedcourses.html"> Others </a></li>
+		  <li><a href="blog.html"> Blog </a></li>
+		  <li><a href="faq.html"> FAQ </a></li>
+		  <div class="dropdown">
+             <li class="dropbtn"><a href="#"> More
+		     <i class="fa fa-caret-down"> </i>
+		  </li>
+		  <div class="dropdown-content">
+		     <a href="feedback.html">Feedback </a>
+			 <a href="tc.html">Terms &<br>Condition</a>
+		  </div>
+		  </div>
+		 
+   </ul>
+   </div>
+   <div class="sub-menu-wrap" id="subMenu">
+      <div class="sub-menu">
+
+	  </div>
+   </div>
+   <img id="menu-btn" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj378EwcchYeTv5mz32-Mp5P1IHGbYhpYczO_oxeAipLCLqLmG1M5frofK0vbeiwnaq80NcLaHIOIrk2kOSihVtiaSGgn_G_Pvgho0V0pfxnppRHq-i1iN7YE_4B4z-n5BfcgOXfe5Cu6CpeA_emGvXiRVNBkXKhURWF2maxfx8DTpjJf-7y9Al8NvM/w225-h176/baricon.png" alt="">   
+   
+</nav>
+</div>
+
+<script>
+	let subMenu = document.getElementById("subMenu");
+	function toggleMenu(){
+	    subMenu.classList.toggle("open-menu");
+	}
+	
+	
+	
+	$('#menu-btn').click(function(){
+	       $('nav .navigation ul').addClass('active')
+	});
+	
+	$('#menu-close').click(function(){
+	       $('nav .navigation ul').removeClass('active')
+	});
+	
+	
+	
+	
+
+</script>	
+
+
+<br>
+<br>
+<br>
+<br>
+<br> 
+
+
+<div>
+   <section id="home5">
+    <div class="txtnm">
+    <h1><b> CERTIFIED COURSES </b></h1>
+	</div>
+</div>
+<br>
+
+<section id="course-container4">
+<div class="course-box4">
+ <div class="courses coursrinfo4">
+     <div class="info4"><hr><hr>
+      <div style=" background: linear-gradient(to bottom, #000099 0%, #006699 100%); color:white";><br><br>
+   <h1> <center>Digital Marketing</center></h1><br><br>
+   </div><hr><br><br>
+   
+   <div>
+   <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhqfcD8KxFJGvrCgrA8L-SL8w37YPZphmnJAcrLal3WC9tAPbvWzAWpcP-M4kJUguFUEgtHUQwdKwN6V6fEgVMbJdO8csI6pKdyj-L_F3DZAjPjUrM3roxFdBh-rDoo8xbq4VbEX-8FIKfA7ZWEVL7RBr5R5n1MW0i7emWV_4rto9fOlEhn0N7oV9Hx/s320/digitalmarketingGIF2.gif" align="right" style="border-radius:0% 0%";><br>
+  <h2>What is Digital Marketing?</h2><br>
+  <p>Digital marketing refers to the use of digital channels, such as search engines, social media, email, mobile apps, and websites, to promote a brand, product, or service.<br><br>
+  It involves a range of strategies and tactics, including search engine optimization (SEO), pay-per-click (PPC) advertising, content marketing, social media marketing, email marketing, and mobile marketing, among others. <br><br>
+  The goal of digital marketing is to reach and engage a targeted audience, build brand awareness, drive website traffic, generate leads, and ultimately convert leads into customers. It is a rapidly evolving field, driven by advances in technology, changing consumer behaviors, and shifting market trends.</p>
+  </div><hr><hr><br>
+   
+   
+   <div>
+  <h2>Types of Digital Marketing</h2><br>
+  <p>There are several types of digital marketing, some of which are:<br><br>
+<b> 1]  <u>Search Engine Optimization (SEO): </u></b>This involves optimizing a website's content and structure to improve its ranking in search engine results pages.<br>
+<b> 2]  <u>Search Engine Marketing (SEM): </u></b>This involves using paid search advertising to increase a website's visibility in search engine results pages.<br>
+<b> 3]  <u>Social Media Marketing (SMM): </u></b>This involves using social media platforms to promote a brand and engage with customers.<br>
+<b> 4]  <u>Content Marketing: </u></b>This involves creating and sharing valuable content to attract and retain customers.<br>
+<b> 5]  <u>Email Marketing: </u></b>This involves using email campaigns to communicate with customers and promote products or services.<br>
+<b> 6]  <u>Influencer Marketing: </u></b>This involves partnering with influential people on social media to promote a brand or product.<br>
+<b> 7]  <u>Affiliate Marketing: </u></b>This involves earning commissions by promoting other people's products or services.<br>
+<b> 8]  <u>Mobile Marketing: </u></b>This involves using mobile devices to promote products or services, such as through mobile apps or SMS marketing.</p>
+  </div><hr><hr><br>
+  
+  
+  <div>
+  <h2>How Digital Marketing Works?</h2><br>
+  <p>Digital marketing involves promoting and selling products or services using digital technologies, including the internet, social media, search engines, mobile devices, and other digital channels.<br><br>
+The process of digital marketing typically includes the following steps:<br><br>
+<b>1) Defining the target audience: </b>Identify the audience you want to reach with your digital marketing campaign.<br>
+<b>2) Creating a message: </b>Develop a message that resonates with your target audience and highlights the benefits of your product or service.<br>
+<b>3) Choosing digital marketing channels: </b>Select the most appropriate digital marketing channels to reach your target audience, such as social media, email marketing, search engine marketing, and display advertising.<br>
+<b>4) Creating and publishing content: </b>Create content for your digital marketing channels, such as blog posts, videos, social media updates, and advertisements.<br>
+<b>5) Measuring results: </b>Use digital analytics tools to track the effectiveness of your digital marketing campaigns, such as website traffic, engagement rates, and sales conversions.<br>
+<b>6) Adjusting your strategy: </b>Based on your results, adjust your digital marketing strategy to optimize your performance and reach your goals.</p>
+  </div><hr><hr><br>
+  
+  
+  <div>
+  <h2>Why is Digital Marketing important?</h2><br>
+    <img src="https://blogger.googleusercontent.com/img/a/AVvXsEjIuOMw7Cj7_jIZS_5bt18IadTyyVyr5lb8oI_DfpqqcE7O8FpKq01IIHWAZIUQYvaqtu6KQR_mdSexGtHaln9wDICo_7ttUKSA7jl-GAK0kGJl2xTL_vnB6VP_TfkGoDoeS6xNPwHF4VTOS7Xr7rKWO66ULjKXx6hU9_VwntAyZVjNUPxEmLPaTWv6" align="right" style="border-radius:0% 0%";><br>
+  <p>Digital marketing is important because it offers numerous advantages over traditional marketing methods. Some reasons why digital marketing is important are:<br><br>
+1) Wide reach: Digital marketing allows businesses to reach a global audience with minimal effort and cost.<br>
+2) Cost-effective: Digital marketing is often more cost-effective than traditional marketing methods, making it more accessible to small and medium-sized businesses.<br>
+3) Measurable results: Digital marketing provides businesses with real-time data and analytics, allowing them to track the performance of their campaigns and make data-driven decisions.<br>
+4) Targeted advertising: With digital marketing, businesses can target specific audiences based on demographics, interests, behavior, and other factors, ensuring that their ads are seen by the right people.<br>
+5) Increased engagement: Digital marketing offers numerous channels for businesses to engage with their customers, including email, social media, and mobile apps, helping to build stronger customer relationships.<br><br>
+Overall, digital marketing offers businesses the opportunity to connect with customers in a more personalized and effective way, leading to increased brand awareness, customer loyalty, and ultimately, business growth.</p>
+  </div><hr><hr><br>
+   
+   
+   <div>
+  <h2>The benefits of Digital Marketing</h2><br>
+  <p>Digital marketing offers numerous benefits, including:<br><br>
+1. <u>Increased reach</u>: Digital marketing allows businesses to reach a larger audience than traditional marketing methods.<br>
+2. <u>Greater engagement</u>: Digital marketing enables businesses to engage with customers in a more personalized way, creating deeper connections and building brand loyalty.<br>
+3. <u>Increased conversions</u>: With digital marketing, businesses can target specific audiences and tailor their messaging to appeal directly to their needs, resulting in higher conversion rates.<br>
+4. <u>Cost-effective</u>: Compared to traditional marketing methods, digital marketing is often more cost-effective, allowing businesses to get more bang for their marketing buck.<br>
+5. <u>Data-driven</u>: Digital marketing provides access to valuable data and analytics, enabling businesses to measure the success of their campaigns and make data-driven decisions.<br>
+6. <u>Flexibility</u>: Digital marketing allows businesses to quickly and easily adjust their messaging and campaigns to respond to changing market conditions and consumer behavior.<br>
+7. <u>Improved ROI</u>: With its ability to target specific audiences and measure results, digital marketing can provide a higher return on investment than traditional marketing methods.</p>
+  </div><hr><hr><br>
+  
+  <div>
+  <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi6VQWtR5Px427e_zimsXebVF2KYSHJ7n2TV8ohg6dxO9Cmx7tYS9eKudkPrjeBnXl6tbWoASGmU2r7pxMu5ebTkTkNdvbxzSdwKYFYwe1uQFee1ALqqZKZ-3GS_6eXzpa0aN6fTLFLNxu5r4N0FLD2KEgMpwMSQHBdXC9u0OR0u7wXFuyYVOl4vVmx/s320/img.gif"  align="right" style="border-radius:0% 0%";><br>
+  <h2>Future scope of Digital Marketing</h2><br>
+  <p>The future scope of digital marketing is vast and constantly evolving with new technologies and strategies. As businesses continue to shift their focus towards digital channels, the demand for digital marketing professionals is expected to grow.
+Some of the future trends and developments in digital marketing include:<br><br>
+I]  <b>Artificial Intelligence (AI) and Machine Learning (ML) - </b>AI and ML will be increasingly used to analyze data and automate tasks, making digital marketing more efficient and effective.<br>
+II]  <b>Personalization - </b>With the help of AI, digital marketers can personalize their messaging and content to specific audiences, improving engagement and conversion rates.<br>
+III]  <b>Voice search optimization - </b>As voice search continues to grow, businesses will need to optimize their digital content for voice search queries.<br>
+IV]  <b>Virtual and Augmented Reality - </b>Virtual and augmented reality technologies will allow businesses to create immersive experiences for their customers, enhancing their digital marketing efforts.<br>
+V]  <b>Interactive content - </b>Interactive content such as quizzes, polls, and games will become more prevalent, increasing engagement and improving lead generation.<br>
+VI]  <b>Influencer marketing - </b>Influencer marketing will continue to grow, as businesses partner with social media influencers to promote their products and services.<br><br>
+Overall, the future of digital marketing looks promising, with new technologies and strategies continually emerging to help businesses reach and engage their target audiences more effectively.</p>
+  </div><hr><hr><br>
+  
+   <div class="tab_foot flex_align_justify">
+ <button onclick ="window.location.href='iot.html';" class="agree">
+              Visit Next Course
+            </button>
+ </div>
+  
+  </div> 
+ </div>
+</div>
+</section>
+
+
+ 
+                                <!--footer-->
+<iframe src=
+"footerdemo.html"
+height="400px"
+width="100%"
+align="center">
+
+</iframe>
+
+</body>
+</html>

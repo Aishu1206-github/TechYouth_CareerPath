@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <title> Responsive Website Footer Design </title>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+   
+   <style>
+    
+*{
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+   font-family: 'Poppins', sans-serif;
+}
+body{
+   min-height: 100vh;
+   width: 100%;
+   background: #EEECEB;
+}
+footer{
+   position: fixed;
+   background: #4d0066;
+   width: 100%;
+   bottom: 0;
+   left: 0;
+}
+footer .content{
+   max-width: 1250px;
+   margin: auto;
+   padding: 30px 40px 20px 40px;
+}
+footer .content .top{
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+}
+footer .content .top span{
+   font-size: 28px;
+   color: #fff;
+   padding-left: 7px;
+   position: relative;
+   top: 2px;
+}
+footer .content .top i{
+   font-size: 40px;
+   color: #fff;
+   
+}
+footer .content .middle-content{
+   display: flex;
+   justify-content: space-between;
+   margin: 40px 0;
+   border-top: 2px solid #EEECEB;
+   width: 100%;
+   padding: 30px 30px 0px 20px;
+}
+footer .content .middle-content{
+   color: #fff;
+}
+footer .content .middle-content li{
+   list-style: none;
+   margin: 5px 0;
+   cursor: pointer;
+}
+footer .content .middle-content p{
+   font-size: 22px;
+}
+footer .content .middle-content li:hover{
+   text-decoration: underline;
+}
+footer .content .top .icons i{
+   width: 40px;
+   height: 40px;
+   text-align: center;
+   line-height: 40px;
+   border-radius: 50%;
+   cursor: pointer;
+   margin-right: 9px;
+}
+footer .content .top .icons i.fa-facebook{
+   background: #D22895;
+   font-size: 20px;
+}
+footer .content .top .icons i.fa-twitter{
+   background: #D02B43;
+   font-size: 20px;
+}
+footer .content .top .icons i.fa-youtube-play{
+   background: #0E2F87;
+   font-size: 20px;
+}
+footer .content .top .icons i.fa-instagram{
+   background: #0DCAC9;
+   font-size: 20px;
+}
+footer .content .top .icons i.fa-linkedin{
+   background: #0ECA0D;
+   font-size: 20px;
+
+}
+footer .content .middle-content .newsletter{
+    display: flex;
+    flex-direction: column;
+}
+footer .content .middle-content .newsletter input, textarea{
+   width: 100%;
+   height: 30px;
+   border: 2px solid #EEECEB;
+   background: none;
+   outline: none;
+   padding-left: 10px;
+   color: #EEECEB;
+   border-radius: 5px;
+   margin-top: 5px;
+   font-size:15px;
+}
+footer .content .middle-content .newsletter input::placeholder{
+   color: #EEECEB;
+}
+footer .content .middle-content .newsletter textarea::placeholder{
+   color: #EEECEB;
+   width: 100%;
+   height: 36px;
+}
+footer .content .middle-content .newsletter .news{
+   font-size: 20px;
+}
+footer .content .middle-content .newsletter button{
+   width: 100%;
+   height: 34px;
+   margin-top: 8px;
+   border-radius: 5px;
+   background: none;
+   outline: none;
+   border: none;
+   background: #0e76a8;
+   color: #fff;
+   font-size: 18px;
+   cursor: pointer;
+   transition: all 0.2s ease;
+}
+footer .content .middle-content .newsletter button:hover {
+   background: #0F0844;
+}
+footer .copyright{
+  
+   font-size: 13px;
+   width: 100%;
+   background: #0e76a8;
+   color: #fff;
+   display: flex;
+   justify-content: space-between;
+   padding: 10px;
+}
+footer .copyright a {
+   color: #fff;
+   text-decoration: none;
+   transition: 0.3s ease;
+}
+footer .copyright a:hover {
+	background-color: ;
+    color: yellow;
+}
+
+@media (max-width: 1000px) {
+   footer {
+     position: relative;
+   }
+   footer .content .middle-content{
+     flex-wrap: wrap;
+	
+   }
+   footer .content .middle-content .newsletter input{
+      width: 70%;
+   }
+   footer .content .middle-content .newsletter button{
+      width: 60%;
+   }
+}
+@media (max-width: 700px) {
+   footer .content .top span{
+      font-size: 23px;
+   }
+   footer .content .top .icons i{
+      width: 30px;
+      height: 30px;
+      font-size: 15px;
+      line-height: 35px;
+	  left-align: 10px;
+   }
+}
+@media (max-width: 705px) {
+   footer .content .middle-content{
+      width: calc(100% - 0px);
+	  
+	  <!--justify-content: center;-->
+   }
+   footer .content .middle-content p{
+       font-size: 20px;
+	   margin-top: -1px;
+   }
+   footer .content .middle-content li{
+       font-size: 15px;
+   }
+   footer .content .middle-content .newsletter input,textarea{
+      width: 50%;
+	  flex: column;
+      height: 25px;
+   }
+   footer .content .middle-content .newsletter button{
+      width: 50%;  
+   }
+   footer .content .middle-content .newsletter .news{
+      font-size: 19px;
+   }
+   
+}
+@media (max-width: 466px) {
+   footer .content .top span{
+      font-size: 15px;
+   }
+   footer .content .middle-content .place-content{
+      margin-right: 0px;
+	  margin-left: 10px;
+   }
+}
+
+.alert{
+  text-align: center;
+  padding:3px;
+  background:#79c879;
+  color:#fff;
+  margin-bottom:10px;
+  display:none;
+}
+   
+   </style>
+</head>
+
+<body>
+    <footer>
+     <div class="content">
+       <div class="top">
+         <i class="fa fa-graduation-cap"><span> TechYouth Career </span></i>
+         <div class="icons">
+            <i class="fa fa-facebook"> </i>
+            <i class="fa fa-twitter"> </i>
+            <i class="fa fa-youtube-play"> </i>
+            <i class="fa fa-instagram"> </i>
+            <i class="fa fa-linkedin"> </i>
+         </div>
+       </div>
+       <div class="middle-content">
+         <div class="place-content">
+          <p> Company </p>
+          <li><span> Home </span></li>
+          <li><span> About Us </span></li>                                           
+          <li><span> IT Courses </span></li>
+          <li><span> Other Courses </span></li>
+         </div>
+         <div class="place-content">
+          <p> IT Courses </p>
+          <li><span> BCA</span></li>
+          <li><span> BTECH </span></li>
+          <li><span> BSC IT </span></li>
+          <li><span> CDAC </span></li>
+         </div>
+         <!--<div class="place-content">
+          <p> Account </p>
+          <li><span> Profile </span></li>
+          <li><span> My Account </span></li>
+          <li><span> Perfrences </span></li>
+          <li><span> Purchase </span></li>
+         </div>-->
+         <div class="place-content">
+          <p> Other Courses </p>
+          <li><span> Digital Marketing </span></li>
+          <li><span> Big Data </span></li>
+          <li><span> Internet Of Things</span></li>
+          <li><span> Block Chain </span></li>
+         </div>
+         <div class="newsletter">
+		 	   <div class="alert">Your message has been sent</div>
+           <form id="contactForm" onsubmit="return formValidation()">
+             <span class="news"> Subscribe Us</span>
+             <input type="email" id="email" placeholder="Enter Email Address" required> <br>
+             <textarea placeholder="Comment" rows="3" id="message"></textarea>
+            <!--<input type="email" name="email" id="email" required> <br> <br>-->
+			<!--<label>Comment</label>-->
+            <!--<textarea name="message" rows="3" id="message"></textarea>-->
+			
+             <button type="submit"> Subscribe </button>
+           </form>
+         </div>
+       </div>
+     </div>
+     <div class="copyright">
+       <span class="copy"> Copyright &copy; 2023 YouthTech Career All Rights Reserved</span>
+       <center> Developers: Riddhi,Aishwarya,Vaishnavi (College Of Computer Application for women,satara.)</center>
+       <a href="tcdemo.html"> Privacy Policy
+           Terms &amp; Condition
+       </a>
+     </div>
+    </footer>
+	
+	<script src="https://www.gstatic.com/firebasejs/4.3.0/firebase.js"></script>
+  <script src="js\fooderdemo.js"></script>
+  <br> <br>
+	
+</body>
+
+</html>
+

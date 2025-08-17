@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title> AboutUs Page </title>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"> 
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js" integrity="sha256-oP6HI9z1XaZNBrJURtCoUT5SUnxFr8s3BzRl+cbzUq8=" crossorigin="anonymous"></script>
+  
+  
+<style>
+   @import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap");        
+*{
+   padding: 0;
+   margin: 0;
+  box-sizing: border-box;
+
+}
+html {
+	scroll-behavior: smooth;
+}		   
+body {
+   font-family: Arial,Helvetica,sans-serif;
+  }
+.hero {
+}
+
+ nav {
+	position: fixed;
+	width: 100%;
+	background-color: #fff;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	padding: 10px 5%;
+	box-shadow: 3px 2px 10px rgba(0, 0, 0, 0.15); 
+	z-index: 999;
+}
+nav img {
+	height: 95px;
+	width: 400px;
+	cursor: pointer; 
+}
+nav .navigation {
+	display: flex;
+}
+#menu-btn {
+	width: 30px;
+	height: 30px;
+	display: none;
+}
+#menu-close {
+	width: 10px;
+	height: 10px;
+	display: none;
+}
+nav .navigation ul {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+}
+nav .navigation ul li {
+	list-style: none;
+	margin-left: 20px;
+}	
+nav .navigation ul li a {
+	 display: block;
+	text-decoration: none;
+	color: rgb(21, 21, 100);
+	font-size: 20px;
+	font-weight: 500;
+	transition: 0.3s ease;
+}	
+nav .navigation ul li a:hover {
+	background-color: #0f1b3e;
+    color: yellow;
+}  
+.dropdown {
+	float: left;
+	overflow: hidden;
+}
+.dropdown .dropbtn {
+	font-size: 20px;
+	border: none;
+	outline: none;
+	color: black;
+	padding: 14px 16px;
+	background-color: inherit;
+	font-family: inherit;
+	margin: 0;
+}
+.dropdown .dropdown-content {
+	display: none;
+	position: absolute;
+	background-color: rgb(21,21,100);
+	min-width: 100px;
+	z-index: 1;
+}
+.dropdown .dropdown-content a {
+	float: none;
+	color: #fff;
+	padding: 10px 10px;
+	text-decoration: none;
+	display: block;
+	text-align: left;
+}
+.dropdown:hover .dropbtn {
+	background-color: #f2f2f2;
+	color: black;
+}
+.dropdown .dropdown-content a:hover {
+	background-color: #ddd;
+	color: black;
+}
+.dropdown:hover .dropdown-content {
+	display: block;
+}
+@media screen and (max-width: 600px) {
+	.navigation .responsive {position: relative; }
+	.navigation .responsive .icon {
+		position: absolute;
+		right: 0;
+		top: 0;
+	}
+	.navigation .responsive a {
+		float: none;
+		display: block;
+		text-align: left;
+	}
+	.navigation .responsive .dropdown{float: none;}
+	.navigation .responsive .dropdown-content {position: relative;}
+	.navigation .responsive .dropdown .dropbtn {
+		 display: block;
+		 width: 100%;
+		 text-align: left;
+	}
+}
+.sub-menu-wrap {
+	position: absolute;
+	top: 100%;
+	right: 1%;
+	width: 180px;
+	max-height: 0px;
+	overflow: hidden;
+	transition: max-height 0.5s;
+}
+.sub-menu-wrap.open-menu {
+	max-height: 350px;
+	
+}
+.sub-menu {
+	background: #fff;
+	padding: 15px;
+	margin: 10px;
+}
+
+
+
+@media(max-width: 769px) {
+	nav {
+       padding: 15px 20px;
+    }
+	#menu-btn {
+	display: initial;
+    }
+    #menu-close {
+	display: initial;
+	font-size: 1.5rem;
+	color: #fff;
+	padding: 30px 0 20px 20px;
+    }
+	nav .navigation ul {
+    position: absolute;
+	top: 0;
+	right: -220px;
+	width: 220px;
+	height: 100vh;
+	background: rgba(17, 20, 104, 0.45);
+	backdrop-filter: blur(4.5px);
+	border: 1px solid rgba(255,255,255,0.18);
+    display: flex;
+	flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+	transition: 0.3s ease;
+    }
+	nav .navigation ul.active{
+		right: 0;
+	}
+	
+     nav .navigation ul li {
+		 padding: 20px 0 20px 40px;
+		 margin-left: 0;
+	 }
+	 nav .navigation ul li a {
+		 color: #fff;
+	 }
+}
+
+
+
+
+
+
+#about-home {
+  
+	background-image: linear-gradient(rgba(9, 5, 54, 0.3), rgba(5, 4, 46, 0.7)),url("https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiBP9wQU5Zw7nJ1Qk36dFgZkDlN4DBsK6yHrPM2LBCuaBEoDuWYCnTaYGkPAVzmaCd6_JPT2BuEu0ynE2WvIomlEWcg1w9WQE1fc2zK76P4nZ48EO7_jsOTnwwIlfqvJpjD4y2W9G3Is4kIcHmXHi9lPrS7OoscaFdBRSfu0f3T4kMTKJAihy3LZCeL/s320/aboutusimg.jpg");
+	width: 100%;
+	height: 45vh;
+	background-size: cover;
+	background-position: center;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	padding-top: 100px;
+}
+#about-home h1 {
+    color: #fff;
+	letter-spacing: 1px;
+	font-size: 3rem;
+	font-family: Copperplate Gothic Bold;
+	
+}
+@media(max-width: 1000px) {
+    #about-home h1 {
+	  font-size: 2.3rem;
+	}
+	
+}
+#about-container {
+    
+	 align-items: center;
+	 padding: 0vw 5vw 2vw 5vw;
+	 
+}
+#about-container h2 {
+    margin-left: 90px;
+	 font-size: 30px;
+	}
+#about-container .about-img {
+     width: 30%;
+}
+#about-container img {
+      width: 70%;
+	  margin-left: 200px;
+	  
+}
+#about-container .about-text {
+      width: 100%;
+	
+}
+#about-container .about-text h2 {
+      color: #29303B;
+	  padding-bottom: 0px;
+}
+#about-container .about-text p {
+      color: #686F7A;
+	  font-weight: 300;
+	  
+}
+#about-container .about-text .about-fe {
+       display: flex;
+	  justify-content: space-between;
+	  align-items: flex-start;
+}
+#about-container .about-text .about-fe img {
+      width: 60px;
+	  background-size: cover;
+	  background-position: center;
+	  margin-left: 5px;  
+}
+#about-container .about-text .about-fe .fe-text {
+       width: 90%;
+}
+#about-container .about-text .about-fe .fe-text h5 {
+      font-size: 19px;
+	  color: #29303B;
+}
+#about-container .about-text .about-fe .fe-text p {
+      font-size: 18px;  
+}
+#about-container .about-text p {
+      font-size: 18px;	  
+}
+
+
+@media(max-width: 1000px) {
+#about-container h2 {
+    margin-left: 30px;
+	 font-size: 23px;
+	}
+  #about-container img {
+      margin-left: 40px;
+      width: 90%;
+	  height: 40vh;
+	  }
+	  #about-container .about-text .about-fe img {
+      width: 50px;
+	  height: 10vh;
+	  }
+	  
+	  
+	  
+  
+}
+
+
+
+
+#content {
+     
+      padding: 0vw 4vw 0vw 4vw;
+	  line-height: 1.5rem;
+}
+#content .aboutimg {
+      display: flex;
+      
+	  padding-left: 10px
+	  padding-right: 10px;
+	  background-size: cover;
+	  background-position: center;
+
+}
+#content .aboutimg img{ 
+       width: 130%;
+	  padding-left: 80px;
+	  padding-right: 50px;
+}
+#content .abouttxt {
+      width: 100%;
+	  line-height: 30px;
+}
+#content .abouttxt img{
+     width: 40%;
+	  padding-left: 10px
+	  padding-right: 10px;
+	  background-size: cover;
+	  background-position: center;
+}
+#content .abouttxt b {
+      font-size: 30px;
+	  font-family: Lucida Bright;  
+}
+#content .abouttxt p {
+      font-size: 19px;  
+	  padding: 0px 20px 0px 0px;
+}
+
+#content .name {
+      font-family: Rockwell;
+      padding-right: 20px;
+	  font-size: 30px;
+}
+#content .name h3{
+      line-height: 2.8vw;
+}
+#content .name h3:hover{
+	 color: FB2858; 
+}
+#content .name h3 span{
+     color: #8A2BE2;
+}
+#content .name h3 span:hover{
+     color: #ED2C49;
+}
+
+@media(max-width: 769px) {
+#content .abouttxt b {
+      font-size: 25px;
+	  }
+#content .abouttxt p {
+      font-size: 17px; 
+	  }
+#content .aboutimg img{
+     width: 55%;
+	 height: 20vh;
+	  padding-left: 2px;
+	  padding-right: 2px;
+}
+
+
+}
+ 
+ 
+ 
+                                     <!--section3-->
+* {
+     margin: 0;
+	 padding: 0;
+	 font-family: 'Poppins', sans-serif;
+}
+.container {
+	 background: #16384c;
+     position: relative;
+	 width: 100%;
+	 display: flex;
+	 justify-content: center;
+	 align-items: center;
+	 flex-wrap: wrap;
+	 padding: 30px;
+}
+.container .card {
+     position: relative;
+     max-width: 350px;
+     height: 290px;
+	 background: #fff;
+	 margin: 10px 10px;
+	 padding: 35px 15px;
+	 display: flex;
+	 flex-direction: column;
+	 box-shadow: 0 5px 202px rgba(0,0,0,0.5);
+	 transition: 0.3s ease-in-out;
+	 border-radius: 20%;
+}
+.container .card:hover {
+     height: 340px;	 
+}
+.container .card .imgBx {
+     position: relative;
+	 border-radius: 50%;
+	 width: 260px;
+	 height: 260px; 
+	 top: -60px;
+	 z-index: 1;
+	 box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+.container .card .imgBx img {
+     max-width: 100%;
+	 border-radius: 4px;
+}
+.container .card .imgBx1 img{
+     position: relative;
+	 border-radius: 50%;
+	 width: 260px;
+	 height: 260px; 
+	 top: -60px;
+	 z-index: 1;
+	 box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+.container .card .imgBx2 img{
+     position: relative;
+	 border-radius: 50%;
+	 width: 260px;
+	 height: 260px; 
+	 top: -60px;
+	 z-index: 1;
+	 box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+.container .card .imgBx3 img{
+     position: relative;
+	 border-radius: 50%;
+	 width: 260px;
+	 height: 260px; 
+	 top: -60px;
+	 z-index: 1;
+	 box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.container .card .content {
+     position: relative;
+	 margin-top: -140px;
+	 padding: 10px 15px;
+	 text-align: center;
+	 color: #111;
+	 visibility: hidden;
+	 opacity: 0;
+	 transition: 0.3s ease-in-out;
+}
+.container .card:hover .content {
+     visibility: visible;
+	 opacity: 1;
+	 margin-top: -40px;
+	 transition-delay: 0.3s;
+}
+@media(max-width: 769px) {
+ nav {
+       padding: 15px 20px;
+    }
+	#menu-btn {
+	display: initial;
+    }
+    #menu-close {
+	display: initial;
+	font-size: 1.5rem;
+	color: #fff;
+	padding: 30px 0 20px 20px;
+    }
+	nav .navigation ul {
+    position: absolute;
+	top: 0;
+	right: -220px;
+	width: 220px;
+	height: 100vh;
+	background: rgba(17, 20, 104, 0.45);
+	backdrop-filter: blur(4.5px);
+	border: 1px solid rgba(255,255,255,0.18);
+    display: flex;
+	flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+	transition: 0.3s ease;
+    }
+	nav .navigation ul.active{
+		right: 0;
+	}
+	
+     nav .navigation ul li {
+		 padding: 20px 0 20px 40px;
+		 margin-left: 0;
+	 }
+	 nav .navigation ul li a {
+		 color: #fff;
+	 }
+  
+}
+  
+</style>
+<body>
+
+<div class="hero">
+<nav>                                          <!--navigation-->
+                                                          
+	<img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgxG_3rFCwf-Sb0nPEtog3YbTzdBRWDYE7D359SasU73HpUayt2aYgG7EqOmogXvzXb33sb4MEvfTRxFHpEwoBRqJeP63QD9vcWPyIrLC2lLRfk3TpGYSFT2Jkc4KpSwxGKoBtAUx_ug3ZnthOEo0izFuElECZDcVvmrvicxVq3JbEN2YOrlyw7GVdW/s320/Techyouth%20logo1.png" alt="">
+      
+   <div class="navigation">
+   <ul>
+          <i id="menu-close" class="fa fa-close"> </i>
+          <li><a href="index.html">Home</a></li>
+		  <li><a class="active" href="aboutus.html"> About Us </a></li>
+		  <li><a href="itcourses.html"> IT Courses</li>
+		  <li><a href="certifiedcourses.html"> Others </a></li>
+		  <li><a href="blog.html"> Blog </a></li>
+		  <li><a href="faq.html"> FAQ </a></li>
+		  <div class="dropdown">
+             <li class="dropbtn"><a href="#"> More
+		     <i class="fa fa-caret-down"> </i>
+		  </li>
+		  <div class="dropdown-content">
+		     <a href="feedback.html">Feedback </a>
+			 <a href="tc.html">Terms &<br>Condition</a>
+		  </div>
+		  </div>
+		 
+   </ul>
+   </div>
+   <div class="sub-menu-wrap" id="subMenu">
+      <div class="sub-menu">
+
+	  </div>
+   </div>
+   <img id="menu-btn" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj378EwcchYeTv5mz32-Mp5P1IHGbYhpYczO_oxeAipLCLqLmG1M5frofK0vbeiwnaq80NcLaHIOIrk2kOSihVtiaSGgn_G_Pvgho0V0pfxnppRHq-i1iN7YE_4B4z-n5BfcgOXfe5Cu6CpeA_emGvXiRVNBkXKhURWF2maxfx8DTpjJf-7y9Al8NvM/w225-h176/baricon.png" alt="">   
+   
+</nav>
+</div>
+
+<script>
+	                                    <!--sllidebar-->
+	let subMenu = document.getElementById("subMenu");
+	function toggleMenu(){
+	    subMenu.classList.toggle("open-menu");
+	}
+	
+	
+	
+	$('#menu-btn').click(function(){
+	       $('nav .navigation ul').addClass('active')
+	});
+	
+	$('#menu-close').click(function(){
+	       $('nav .navigation ul').removeClass('active')
+	});
+	
+</script>
+
+
+
+
+
+                                                  <!--home-->
+<section id="about-home">
+       <h1> ABOUT TECHYOUTH  </h1>
+</section>
+<br>
+<section id="about-container">
+   <h2>Welcome to TECHYOUTH, Enhance your skills with your best Courses</h2>
+   <!--<div class="about-img">
+          <center><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh1DUIcluSTivGsi3sPQMm9YizK0Y9w3XQ62i7TlqNBU0g1wn82dFNRp1Vn6patYS8x89_NIshEEc7BXpj4wi9HfAfKv8aTq7FB2OcTwldPMAEu3t8AYPQScMCus2VH9VlxW5RDbiilDF9p2D99dhjt4Da1O4KJN3OJwOM3f8RV6uObOPeO2cRJwibU/s320/aboutimg4.jpg" alt="" height="100px" width="230px"></center><br>
+		  <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhuEJUkunPE1HL5jj-wrBG0kCkaqiAD7rtoMkRIHn0tjxr1mlmMLsNId_M_GJx0-qI6LpX3XgukZFE5VmzjP_y8Hi53XkaA2tqFdi_sktmN56MHyZEYWagwSWwIuo6fMs5zCNxRlg0AcgSxOzm19nQ7iFEiLIzZNeb8pIVdDuzsRu5G_tmdbKgRWl0b/s320/aboutimg5.jpg" alt="" height="190px" width="300px">
+   </div><br>-->
+   <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEimN71naeQS5O7gcCkHDLpKS2Gpj5u5YzN2lMkMWyOzfL3vwXbaV1y17oSaZlr4YMAIVDg0ife9FFgDLjwAwuPEVy_ttQx31cOO4pyWDQSKoeIPzWIMOr9CS_cvM4gqmDN5mLEi5Y17iAiJcZBkoZrv_mIjJdcQibOIAYMTjSPnXJRbVRsvDcdQ3N42/s320/aboutimg2.jpg" alt="" height="400px" width="400px">
+   <br> <br>
+	 
+   <div class="about-text">
+    <!--<img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEimN71naeQS5O7gcCkHDLpKS2Gpj5u5YzN2lMkMWyOzfL3vwXbaV1y17oSaZlr4YMAIVDg0ife9FFgDLjwAwuPEVy_ttQx31cOO4pyWDQSKoeIPzWIMOr9CS_cvM4gqmDN5mLEi5Y17iAiJcZBkoZrv_mIjJdcQibOIAYMTjSPnXJRbVRsvDcdQ3N42/s320/aboutimg2.jpg" alt="" height="340px" width="450px">-->
+     <!-- <h2>Welcome to TECHYOUTH, Enhance your skills with your best Courses</h2>-->
+	  <p> You can start and finish one of these popular courses in under IT Courses for free!  Check your Best Career Route... 
+	  Take the course Information for Free</p>
+	  <div class="about-fe">
+	        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgZLHDy7JtDZo3-wFMH-JrbxVFrttztKab6fG9BOvGubENFqrcdYAzv6Gvaa7FQahHjuPISk5xXK3bbr5Bk9-LXdYDcHZcMMmGyFq7AOoxnQKT48bm0UokjkUNklSp419ke48g-9c6wurYIM6DTi5WAlYOBugIbrF_XiTVXYqzFI0PZtN8n-0JTscmq/s1600/about50course.jpg" alt="" height="50px" width="50px">
+	        <div class="fe-text">
+	              <h5>30+ Courses</h5>
+		          <p>You can easily access Information about one of these popular degree & certified courses under our site. </p>
+			</div>
+	  </div> 
+      <div class="about-fe">
+	        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhFXCzO5N9LJGTOMI5XRQ8aL5mB8AI_ZP7I7gUTaMcK8iBfH6x-_lLyNN-6wOFLNHoMfKZexFgbkaduzdEioUhuSI1aDO_QYlqIMxYB4QU3cSOmEkvOJSEOGawEnGxyy6i3cBEEIk6D4mQl6VzhRQG83f0j5BLElRX4a9x5KvwyYKqmOb_g6000qJgf/s320/lifeaccessimg2.jpg" alt="" height="50px" width="50px">
+	        <div class="fe-text">
+	              <h5>Lifetime Access</h5>
+		          <p>Information can accees easily anywhere &anytime. It is avaliable Lifetime access 27/4. </p>
+		    </div>
+	  </div>	  
+	</div><br> 
+   
+</section>
+<section id="content">
+<!--<div class="name">
+<h3>T<br>E<br><span>C<br>H</span><br>Y<br>O<br>U<br><span>T<br>H<br></span></h3>
+</div>-->
+<div class="abouttxt">
+<center> <b>Enhance Your Future with TechYouth Career... </b></center> <br>
+<p>This is an Educational website for gradational student who are graduated from IT field and a website which is designed as an informational entitled as, <strong>“TechYouth career search engine”</strong>. <p>Through our website user is able to view all data about what they are looking for their career references. </p>
+<p> Every web page layout helps user to know about after graduation details & courses such as BCA, B.TECH, BCS, Computer Engineering fields and also, we give courses like Digital Marketing, Cyber Security, etc.</p>
+<p>In this course, we provide sections like Basic, Intermediate & Advance. This website is helpful for Youth because they spend lot of time for searching, through so many websites but we give all information in one website.</p>
+
+    
+</div> <br> 
+<div class="aboutimg">
+    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjB3CE2OiAi4IOL0uJqxsmMBn0VEH34K6dGJK6Lr7kn8O3n6LclSYuPkbWAJs5sRSkM1iOF6MLSXEMAp-Y1-Acv8dQS_GiOu-Rg7Gj5N-_aJcaWOAWAncgx-3cXMJ8lKrY2XRVJeL6ZCkumUUZfmDDNLB4MrUejLcLS9W6joP51KedWbae_JbRmzsbY/w248-h150/ssimg5.jpg" alt="" height="150px">
+	<br> <br> <br>
+	<img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhuEktPp1XdMrbuR8g1ZC3Hy_9xXI5fiKbu4zTRoBYomLYAF0eerUj8EYfsAm0Ufo0Cil8oDjHR-J-wyp-P7PhZJ6V5W8Kb-lyccUdvrUyglE0f23lTPt7_h5qvRvIfGXdpqhM80L0aWWphpzn9gqRCqsFRUAoAm7THB5UNa7WawSydGKAvuig63b9a/s320/aboutimg6.webp" alt="" height="150px" width="320px">
+</div>
+</section><br> <br>
+
+
+                          		 <!--section 3-->
+<center> <h1> OUR TEAM </h1> </center><br>
+<div class="container">
+  
+  <div class="card">
+    <div class="imgBx1">
+	    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg4NPqMiCekgUfiW-EwgPiemnjuz7ynTcaUK3anvNrRcGJEjrKMW2Z8xCtTlKF1bc6wn1AgVv8Hjn8TVJW2q7fS_6yBjzP9rBUEd0FY4-vWA6Cy2yIvZNuauQmArIkkUC0YrSyM1BhHGETmX3awD8cJWlbOvVlsTMIoVtHC2PSpWo2yHIc8-z8jNq3E/s320/girlicon3.webp" alt="">
+	</div>
+	<div class="content">
+	    <h3>VAISHNAVI JADHAV </h3> <p> TYBCA(A)<br> ROLL.NO.:24</P>
+	</div>
+  </div>
+  
+  <div class="card">
+    <div class="imgBx2">
+	    <center><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjUyUSJN38MlS2v85Kdt5KFuqAQIRukVqumy3cmklBOCFgUssAFw3aeRHXDEmHf_VOVOGSKkqz0LRGn5IcEIFdX8m8Jt1_wuxo7It5sLNDJb2s0q8Dvh_DGAuNV7NM6tQm2C_K-XS6uhkEng82A9YES11_uqxfSryqark26K9SiEmo2MhIBDsITMRdJ/s1600/girlicon.png" alt=""></center>
+	</div>
+	<div class="content">
+	    <h3>AISHWARYA JADHAV</h3> <p> TYBCA(A) <br> ROLL.NO.:21</P>
+	</div>
+  </div>
+  
+  <div class="card">
+    <div class="imgBx3">
+	    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgYfJ8H2orb33bq4uMuZ5-G4psBinGgoMlSOqP4z_0AvKfq5ti2oUcgor5uenOmDiE6KzuLqjNj9wfBtR9vIpJd4aWXli3cMcEU0PWE17-ohTFcB5OqqPcEARzqyd9N2ACUGpripKv0TGXsOtDjb6eMPPQtGYpWY60z2Vf068XOBRVguaK52kmrl0wv/s320/riddhiimg.webp" alt="">
+	</div>
+	<div class="content">
+	    <h3>RIDDHI PAWAR </h3> <p>TYBCA(B) <br> ROLL.NO.:77</P>
+	</div>
+  </div>
+</div>
+
+
+
+<hr>
+
+
+
+<iframe src=
+"footerdemo.html"
+			height="400px"
+			width="100%"
+			align="center">
+		
+	</iframe>
+      
+</body>
+</html>
+

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>feedback dashboaard</title>
+  <link rel="stylesheet" href="css/slidemenu.css">
+ <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+
+<style>
+@import url('https://fonts.googleapis.com/css?family=Poppins:400,500,600,700&display=swap');
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+ 
+}
+
+#sidebar{
+  position: fixed;
+  background: #404040;
+  height: 100%;
+  width: 270px;
+  <!--overflow: hidden;-->
+  left: -270px;
+  transition: all 0.3s ease;
+}
+#btn:checked ~ #sidebar{
+  left: 0;
+}
+#sidebar .title{
+  line-height: 65px;
+  text-align: center;
+  background: #333;
+  font-size: 25px;
+  font-weight: 600;
+  color: #f2f2f2;
+  border-bottom: 1px solid #222;
+}
+#sidebar .profile .profile-details{
+  color: #fff;
+  text-align: center;
+  padding: 1vw 1vw;
+} 
+#sidebar .profile .profile-details img{
+  height: 120px;
+  width: 120px;
+  border-radius: 90px;
+} 
+#sidebar .list-items{
+  position: relative;
+  background: #404040;
+  width: 100%;
+  height: 100%;
+  list-style: none;
+}
+#sidebar .list-items li .active{ 
+   padding-left: 10px;
+  line-height: 50px; 
+  border-top: 1px solid transparent;
+  border-bottom: 1px solid transparent;
+  box-shadow: 0 0px 10px 0px #222;
+  align-itms: right;
+}
+
+#sidebar .list-items li{
+  padding-left: 60px;
+  line-height: 50px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  border-bottom: 1px solid #333;
+  transition: all 0.3s ease;
+}
+#sidebar .list-items li:hover{
+  border-top: 1px solid transparent;
+  border-bottom: 1px solid transparent;
+  box-shadow: 0 0px 10px 3px #222;
+  align-itms: right;
+}
+#sidebar .list-items li:first-child{
+  border-top: none;
+}
+#sidebar .list-items li a{
+  color: #f2f2f2;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 500;
+  height: 100%;
+  width: 100%;
+  display: block;
+}
+#sidebar .list-items li a i{
+  margin-right: 20px;
+}
+#sidebar .list-items .icons{
+  width: 100%;
+  height: 40px;
+  text-align: center;
+  position: absolute;
+  bottom: 100px;
+  line-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#sidebar .list-items .icons a{
+  height: 100%;
+  width: 40px;
+  display: block;
+  margin: 0 5px;
+  font-size: 18px;
+  color: #f2f2f2;
+  background: #4a4a4a;
+  border-radius: 5px;
+  border: 1px solid #383838;
+  transition: all 0.3s ease;
+}
+#sidebar .list-items .icons a:hover{
+  background: #404040;
+}
+.list-items .icons a:first-child{
+  margin-left: 0px;
+}
+.content{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  color: #202020;
+  z-index: -1;
+  width: 100%;
+  text-align: center;
+}
+.content .header{
+  font-size: 45px;
+  font-weight: 700;
+}
+.content p{
+  font-size: 40px;
+  font-weight: 700;
+}
+
+
+
+#frame {
+  font-family: 'Open Sans', sans-serif;
+  
+}
+#frame h1 {
+  text-align: center;
+  font-size: 2.4em;
+  color: #4B79A1;
+}
+
+
+</style>
+ </head>
+ <body>
+ <nav id="sidebar">
+        <div class="title">Admin Panel </div>
+        <div class="profile">
+          <div class="profile-details">
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiWDUSos74HjagK6fPljCF4ffg2MrPSOKmMW0yhJXe8r15g4vjac2lH34_tvcW26g8CF-NoTvfcYOljGs3UO3mkU8DBz0gZLJqKS0YE7aHJtbnKrG1-RNOOFvVTlpxh8N2V6_hUz5VS-wJrzVSg-d1ylayr6vKA3KKJlcDpbbQ6lzHv1jWw93ttjcbj/s1600/girlteam.jpg" alt="">
+             <div class="name-job">
+                 <div class="name"> VAR Team </div>
+                 <div class="email"> var212477@gmail.com </div> 
+             </div> 
+          </div>
+        </div>
+ 
+        <ul class="list-items">
+
+          <li><a href="slidemenubar.html"><i class="fa fa-th-large"></i>Dashboard</a></li>
+          <li><a href="profliedasboard.html"><i class="fas fa-user"></i>Profiles</a></li>
+		  <li><a href="adminupdate.html"><i class="fas fa-sliders-h"></i>Update</a></li>
+          <!--<li><a href="#"><i class="fas fa-sliders-h"></i>IT Courses</a></li>
+          <li><a href="#"><i class="fas fa-stream"></i>Other Courses</a></li>-->
+          <li><a href="readiframes.html"  class="active"><i class="fas fa-address-book"></i>Feedback </a></li>
+          <!--<li><a href=""><i class="fa fa-sign-out"></i>Logout</a></li>-->
+          <li><a href="index.html"><i class="fa fa-arrow-left"></i>Logout</a></li>
+          <div class="icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </ul>
+      </nav>
+ 
+ 
+ 
+ 
+<section id="frame" style="text-align: center; padding: 2vw 0vw 0vw 20vw;">
+    
+	<center><h1>User Feedback</h1></center>
+	<br> <br>
+	<!--<iframe src=
+""
+			height="200"
+			width="300">		
+	</iframe>--->
+	
+	<iframe src=
+"readindex (3).html"
+			height="530"
+			width="750">
+		
+	</iframe>
+</section>	 
+
+</body>
+</html>

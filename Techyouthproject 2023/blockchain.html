@@ -1,0 +1,511 @@
+<html>
+<head>
+ <title>Block Chain</title>
+ <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"> 
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  	<script src="https://code.jquery.com/jquery-3.6.4.min.js" integrity="sha256-oP6HI9z1XaZNBrJURtCoUT5SUnxFr8s3BzRl+cbzUq8=" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+
+
+<style>
+body {
+  font-family: Arial, Helvetica, sans-serif; 
+ background-color: #CCCCFF ;
+}
+*{
+   margin: 0;
+   padding:0;
+  box-sizing: border-box;
+}
+html {
+	scroll-behavior: smooth;
+}
+body {
+   font-family:Arial,Helvetica,sans-serif;
+  }
+.hero {
+}
+ nav {
+	position: fixed;
+	width: 100%;
+	background-color: #fff;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	padding: 10px 5%;
+	box-shadow: 3px 2px 10px rgba(0, 0, 0, 0.15);
+    z-index: 999;	
+}
+nav img {
+	height: 95px;
+	width: 400px;
+	cursor: pointer; 
+}
+
+<!--nav .navigation {
+	display: flex;
+}-->
+#menu-btn {
+	width: 30px;
+	height: 30px;
+	display: none;
+}
+#menu-close {
+	width: 10px;
+	height: 10px;
+	display: none;
+}
+nav .navigation ul {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+}
+nav .navigation ul li {
+	list-style: none;
+	margin-left: 20px;
+}	
+nav .navigation ul li a {
+	 display: block;
+	text-decoration: none;
+	color: rgb(21, 21, 100);
+	font-size: 20px;
+	font-weight: 500;
+	transition: 0.3s ease;
+}	
+nav .navigation ul li a:hover {
+	background-color: #0f1b3e;
+    color: yellow;
+} 
+.dropdown {
+	float: left;
+	overflow: hidden;
+}
+.dropdown .dropbtn {
+	font-size: 20px;
+	border: none;
+	outline: none;
+	color: black;
+	padding: 14px 16px;
+	background-color: inherit;
+	font-family: inherit;
+	margin: 0;
+}
+.dropdown .dropdown-content {
+	display: none;
+	position: absolute;
+	background-color: rgb(21,21,100);
+	min-width: 100px;
+	z-index: 1;
+}
+.dropdown .dropdown-content a {
+	float: none;
+	color: #fff;
+	padding: 10px 10px;
+	text-decoration: none;
+	display: block;
+	text-align: left;
+}
+.dropdown:hover .dropbtn {
+	background-color: #f2f2f2;
+	color: black;
+}
+.dropdown .dropdown-content a:hover {
+	background-color: #ddd;
+	color: black;
+}
+.dropdown:hover .dropdown-content {
+	display: block;
+}
+@media screen and (max-width: 600px) {
+	.navigation .responsive {position: relative; }
+	.navigation .responsive .icon {
+		position: absolute;
+		right: 0;
+		top: 0;
+	}
+	.navigation .responsive a {
+		float: none;
+		display: block;
+		text-align: left;
+	}
+	.navigation .responsive .dropdown{float: none;}
+	.navigation .responsive .dropdown-content {position: relative;}
+	.navigation .responsive .dropdown .dropbtn {
+		 display: block;
+		 width: 100%;
+		 text-align: left;
+	}
+}
+.sub-menu-wrap {
+	position: absolute;
+	top: 100%;
+	right: 1%;
+	width: 180px;
+	max-height: 0px;
+	overflow: hidden;
+	transition: max-height 0.5s;
+}
+.sub-menu-wrap.open-menu {
+	max-height: 350px;
+	
+}
+.sub-menu {
+	background: #fff;
+	padding: 15px;
+	margin: 10px;
+}
+
+
+
+@media(max-width: 769px) {
+	nav {
+       padding: 15px 20px;
+    }
+	#menu-btn {
+	display: initial;
+    }
+    #menu-close {
+	display: initial;
+	font-size: 1.5rem;
+	color: #fff;
+	padding: 30px 0 20px 20px;
+    }
+	nav .navigation ul {
+    position: absolute;
+	top: 0;
+	right: -220px;
+	width: 220px;
+	height: 100vh;
+	background: rgba(17, 20, 104, 0.45);
+	backdrop-filter: blur(4.5px);
+	border: 1px solid rgba(255,255,255,0.18);
+    display: flex;
+	flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+	transition: 0.3s ease;
+    }
+	nav .navigation ul.active{
+		right: 0;
+	}
+	
+     nav .navigation ul li {
+		 padding: 20px 0 20px 40px;
+		 margin-left: 0;
+	 }
+	 nav .navigation ul li a {
+		 color: #fff;
+	 }
+}
+
+
+
+
+#home9 {
+	background-image: url("https://blogger.googleusercontent.com/img/a/AVvXsEge9AUGDsUxxXOoTYlpAdAezBMz_Wv2jl-5kjPyKJuYncbdrZ058Zz4myC8gybPfiMLYCXq4o5n9Tsfsk2JEgDNfGojy89o__3N8k6HKgs4JIObTqEL-z6o4ADzSF5g5ViDJLC_F8eRhFcBzfI7GjfOD60aFrQ9ArfA8mQDcxnDhoWuiytpBf38l63U");
+	width: 100%;
+	height: 35vh;
+	background-size: cover;
+	background-position: center;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	color: white;
+	font-size: 30px;
+	font-family: cursive;
+	text-align: center;
+	padding-top: 70px;
+}
+.course-box8{
+	width: 90%;
+	background-color: #ffffff;
+	border: 3px solid none;
+	border-radius: 15px;
+	margin-left: 10px;
+	display: table-cell;
+    padding: 30px 30px;
+	filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5));
+}
+#course-container8{
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+	padding: 6vw;
+}
+#course-container8 .courses{
+	width: 80%;
+}
+#course-container8 .courses img{
+	width: 60%;
+	height: 30%;
+	border-radius: 19px;
+}
+#course-container8 .courses .info8 {
+	padding-bottom: 60px;
+	padding-right: 25px;
+}
+#course-container8 .courses .info8 h1{
+    font-size: 45px;
+}
+#course-container8 .courses .info8 h2{
+     font-family: cursive;
+	 font-size: 30px;
+}
+#course-container8 .courses .info8 h3{
+	color: #29303B;
+	padding: 15px 0 10px 0;
+}
+#course-container8 .courses .info8 p{
+	color: black;
+	padding-bottom: 30px;
+	font-family: Georgia, serif;
+	font-size: 20px;
+}
+#course-container8 .courses .info8 a{
+	text-decoration: none;
+	font-size: 0.9rem;
+	padding: 13px 35px;
+	background-color: rgb(21, 21, 100);
+	color: #fff;
+	border-radius:5px;
+	font-weight: 600;
+}
+
+#course-container8 .coursrinfo8{
+	width: 100%;
+	margin-top: 20px;
+}
+#course-container8 .coursrinfo8 img{
+	width: 40%;
+	height: 45vh;
+	border: 4px solid #012278 ;
+
+	padding: 8px;
+	margin-right: 10px;
+	filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5));
+}
+course-container8 .coursrinfo8 p{
+	text-align: justify;
+}
+#course-container8 .course-box8 .tab_foot button{
+    width: 200px;
+	height: 40px;
+    padding: 0px 0px;
+    border: 1px solid;
+    border-radius: 25px;
+   cursor: pointer; 
+   transition: all 0.5s ease;
+   color: #fff;
+   background: rgb(21,21,100);
+   justify-content: center;
+   font-size: 20px;
+   margin-left: 30px;
+  
+ 
+   
+}
+#course-container8 .course-box8 .tab_foot button: hover{
+    color: rgb(21,21,100);
+    background: #fff;
+}
+
+@media screen and (max-width: 600px) {
+.course-box8{
+	width: 110%;
+	}
+#course-container8 .courses .info8 h1{
+    font-size: 25px;
+}
+#course-container8 .coursrinfo8 img{
+	width: 97%;
+	height: 40vh;
+	}
+}
+
+
+
+</style>
+</head>
+<body>
+
+
+<div class="hero">
+<nav>                                          <!--navigation-->
+                                                          
+	<img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgxG_3rFCwf-Sb0nPEtog3YbTzdBRWDYE7D359SasU73HpUayt2aYgG7EqOmogXvzXb33sb4MEvfTRxFHpEwoBRqJeP63QD9vcWPyIrLC2lLRfk3TpGYSFT2Jkc4KpSwxGKoBtAUx_ug3ZnthOEo0izFuElECZDcVvmrvicxVq3JbEN2YOrlyw7GVdW/s320/Techyouth%20logo1.png" alt="">
+      
+   <div class="navigation">
+   <ul>
+          <i id="menu-close" class="fa fa-close"> </i>
+          <li><a href="index.html" class="active">Home</a></li>
+		  <li><a href="aboutus.html"> About Us </a></li>
+		  <li><a href="itcourses.html"> IT Courses</li>
+		  <li><a href="certifiedcourses.html"> Others </a></li>
+		  <li><a href="blog.html"> Blog </a></li>
+		  <li><a href="faq.html"> FAQ </a></li>
+		  <div class="dropdown">
+             <li class="dropbtn"><a href="#"> More
+		     <i class="fa fa-caret-down"> </i>
+		  </li>
+		  <div class="dropdown-content">
+		     <a href="feedback.html">Feedback </a>
+			 <a href="tc.html">Terms &<br>Condition</a>
+		  </div>
+		  </div>
+		 
+   </ul>
+   </div>
+   <div class="sub-menu-wrap" id="subMenu">
+      <div class="sub-menu">
+
+	  </div>
+   </div>
+   <img id="menu-btn" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj378EwcchYeTv5mz32-Mp5P1IHGbYhpYczO_oxeAipLCLqLmG1M5frofK0vbeiwnaq80NcLaHIOIrk2kOSihVtiaSGgn_G_Pvgho0V0pfxnppRHq-i1iN7YE_4B4z-n5BfcgOXfe5Cu6CpeA_emGvXiRVNBkXKhURWF2maxfx8DTpjJf-7y9Al8NvM/w225-h176/baricon.png" alt="">   
+   
+</nav>
+</div>
+
+<script>
+	let subMenu = document.getElementById("subMenu");
+	function toggleMenu(){
+	    subMenu.classList.toggle("open-menu");
+	}
+	
+	
+	
+	$('#menu-btn').click(function(){
+	       $('nav .navigation ul').addClass('active')
+	});
+	
+	$('#menu-close').click(function(){
+	       $('nav .navigation ul').removeClass('active')
+	});
+	
+	
+	
+	
+
+</script>	
+
+
+<br>
+<br>
+<br>
+<br>
+<br> 
+
+<div>
+   <section id="home9">
+    <div class="txtnm">
+    <h1><b> CERTIFIED COURSES </b></h1>
+	</div>
+</div>
+<br>
+
+<section id="course-container8">
+<div class="course-box8">
+ <div class="courses coursrinfo8">
+  <div class="info8"><hr><hr>
+   <div  style=" background: linear-gradient(to bottom, #000099 0%, #006699 100%);color:white";><br><br>
+   <h1> <center>Block Chain</center></h1><br><br>
+   </div><hr><br><br>
+   
+   <div>
+   <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjsHttNR5Jq2OQ7mQAQQbGHtOFjFfltelGVdx50tHoEAnpQYKVP0geU-TzwZh9n9waNBw1PS2toq0D9bGNX2KItsU1jbdSLiPKrmrXCfz_pO5SrTH-VxN7a8ay8Dz6Cz_PrxZgqu_ckXwOsQ9vNO7HFLyDUFDkjzIJO-erq74W1sZPMnZNKrQ4Knx3F/s320/blockchain2.gif" align="left" style="border-radius:3% 3%";><br>
+  <h2>What is Blockchain?</h2><br>
+  <p>Blockchain is a distributed digital ledger that records transactions in a secure and transparent manner. It is a continuously growing list of records, called blocks, which are linked and secured using cryptography. Each block contains a timestamp, a list of transactions, and a cryptographic hash of the previous block.<br><br>
+Blockchain network is decentralized, meaning it does not rely on a central authority or intermediary for transactions to take place. Instead, it is maintained by a network of nodes, each of which has a copy of the entire blockchain. When a new transaction is made, it is broadcast to the network and verified by the nodes using complex mathematical algorithms. Once verified, the transaction is added to a block, which is then added to blockchain.</p>
+  </div><hr><hr><br>
+  
+  
+   <div>
+  <h2>How does Blockchain work?</h2><br>
+  <p>Blockchain is a distributed ledger technology that enables secure and transparent digital transactions without the need for intermediaries. It works by creating a network of nodes, each of which maintains a copy of the entire ledger. Transactions are verified and validated by network participants, and once they are confirmed, they are recorded on the ledger and cannot be altered.<br><br>
+Each block in the blockchain contains a list of transactions that have been verified by the network participants. Each block also contains a unique code called a hash, which is based on the contents of the block and is used to identify it. Once a block is added to the blockchain, it cannot be modified without invalidating the entire chain, making it immutable.<br><br>
+  <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhZOV2-HnpC1MsNa8BwqXl3OVCyVEbo5l51gVCQWTSJaVzLPUtYy4AI8axBoX26no4tZ5xOeGjFwMvhM5Y3jkCQ0LQCtWuekhOMFCpEbRbwUdQfRFVpQ0zLS25t4EFAHyzALz6Asi1tgEu5giq8Puov2DWJKl-BV5qHB0TuC0JRWW6e1WD8m00UrmzQ/w320-h190/block.gif" align="right" style="border-radius:3% 3%";><br>
+To add a block to the chain, a network participant must solve a complex cryptographic puzzle, known as proof of work, which requires significant computing power. This process ensures that only legitimate transactions are added to the chain, and that the network remains secure and trustworthy.
+Overall, blockchain enables a decentralized system of trust that can be used for a variety of applications, including cryptocurrencies, smart contracts, and supply chain management.</p>
+
+  </div><hr><hr><br>
+  
+  
+   <div>
+  <h2>Key elements of  Blockchain</h2><br>
+  <p>The key elements of blockchain technology include:<br><br>
+<b>1. Decentralization: </b>Blockchain is a decentralized technology, meaning that it doesn't rely on a central authority or intermediary to manage transactions.<br>
+<b>2. Distributed ledger: </b>The blockchain is a distributed ledger that records every transaction and stores it in multiple locations, making it difficult to alter or delete any data.<br>
+<b>3. Cryptography: </b>Cryptography is used to secure the blockchain network, protect data privacy, and prevent unauthorized access to the network.<br>
+<b>4. Consensus: </b>The consensus mechanism is used to validate transactions and ensure that all nodes in the network agree on the current state of the ledger.<br>
+<b>5. Smart contracts: </b>Smart contracts are self-executing contracts that are programmed to execute when certain conditions are met.<br>
+<b>6. Immutable records: </b>Once data is added to the blockchain, it is very difficult to alter or delete, making it a permanent and immutable record of all transactions.<br>
+<b>7. Transparency: </b>All transactions on the blockchain are visible to all participants, making it a transparent and auditable system.</p>
+  </div><hr><hr><br>
+  
+  
+   <div>
+  <h2>Why Blockchain is important?</h2><br>
+  <p>Blockchain is important for several reasons:<br><br>
+- <i>Decentralization</i>: One of the main advantages of blockchain is its decentralized nature, which eliminates the need for intermediaries like banks, governments, or other centralized institutions to process and verify transactions. This can increase security, transparency, and efficiency.<br>
+- <i>Security</i>: Blockchain uses advanced cryptographic algorithms to secure the transactions and data stored on the network. This makes it very difficult for hackers to tamper with the data or corrupt the system.<br>
+- <i>Transparency</i>: Blockchain allows all participants to view and verify transactions on the network. This can increase trust and accountability, especially in industries like finance, supply chain, and healthcare.<br>
+- <i>Efficiency</i>: Blockchain can automate many processes and eliminate the need for intermediaries, which can reduce costs, speed up transactions, and increase efficiency.<br>
+- <i>Innovation</i>: Blockchain technology has the potential to disrupt many industries and enable new business models, such as peer-to-peer marketplaces, decentralized autonomous organizations (DAOs), and more.<br><br>
+Overall, blockchain has the potential to revolutionize the way we store and transfer value, data, and assets, and can create a more decentralized, secure, and transparent world.</p>
+  </div><hr><hr><br>
+  
+  
+   <div>
+   
+  <h2>What are concerns around the future of Blockchain?</h2><br>
+  <p>While blockchain technology has many potential benefits, there are also some concerns around its future.
+One concern is that blockchain is still in its early stages of development, and there is a risk that some of the challenges that have yet to be solved may prevent it from reaching its full potential. For example, issues around scalability and interoperability may limit the usefulness of blockchain for certain applications.<br><br>
+Another concern is that the decentralized nature of blockchain could make it more difficult to regulate and enforce laws around issues such as privacy, data protection, and fraud. There is also a risk that bad actors could exploit vulnerabilities in the system, such as through 51% attacks on public blockchains.
+Finally, some experts worry that the hype around blockchain could lead to unrealistic expectations and overinvestment in projects that ultimately fail to deliver on their promises. It remains to be seen whether blockchain will live up to its potential or if it will fall short in some key areas.</p>
+  </div><hr><hr><br>
+  
+  
+   <div>
+  <h2>Benefits of Blockchain</h2><br>
+  <p>Blockchain technology offers several benefits, including:<br><br>
+<b>I. Decentralization: </b>Blockchain is a distributed ledger system that allows multiple parties to access and update the same information, without the need for a central authority or intermediary.<br>
+<b>II. Transparency: </b>The blockchain is a public ledger, which means that anyone can access and view the information stored on it. This increases transparency and accountability, as it is difficult to manipulate or alter data once it is recorded on the blockchain.<br>
+ <img src="https://blogger.googleusercontent.com/img/a/AVvXsEji6eFk6nqRlVvs_5ZToRRy3iRcoKyagljL7lf0WRsQpswtIfTSkwYHGXdGu3LBectCyq1No_ARHlo7bqyu_oqpdEoVJQ9yivVW5Ri2pHzRByGPvYAuSqrN_htENZsrSNEJVAm7-eHUkSropIyzU0CxVgPBvFtUNF_NNM1he00BBvBX691r8jHMy7WP" align="right" style="border-radius:3% 3%";><br>
+<b>III. Security: </b>Blockchain uses advanced cryptography and consensus algorithms to secure the data stored on it. This makes it virtually impossible to hack or manipulate the blockchain, providing a high level of security and trust.<br>
+<b>IV. Efficiency: </b>Blockchain can significantly improve the speed and efficiency of transactions, as it eliminates the need for intermediaries and reduces the time and cost of processing transactions.<br>
+<b>V. Cost savings: </b>By eliminating intermediaries and reducing transaction fees, blockchain can significantly reduce the cost of transactions for businesses and individuals.<br>
+<b>VI. Traceability: </b>The blockchain allows for the tracking and tracing of assets and transactions, providing a comprehensive audit trail that can be used for compliance and regulatory purposes.<br>
+<b>VII. Increased trust: </b>Blockchain technology is built on trust, transparency, and accountability, which can help to build trust between individuals, businesses, and institutions.</p>
+  </div><hr><hr><br>
+   
+   <div class="tab_foot flex_align_justify">
+ <button onclick ="window.location.href='bigdata.html';" class="agree">
+              Visit Next Course
+            </button>
+   
+   
+  </div> 
+   
+   
+  </div> 
+ </div>
+</div>
+</section>
+
+ 
+                                <!--footer-->
+<iframe src=
+"footerdemo.html"
+height="400px"
+width="100%"
+align="center">
+
+</iframe>
+
+</body>
+</html>

@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title> Learn More Page </title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+ <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"> 
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js" integrity="sha256-oP6HI9z1XaZNBrJURtCoUT5SUnxFr8s3BzRl+cbzUq8=" crossorigin="anonymous"></script>
+ <style>
+	 
+h1 {
+   font-size: 2.5rem;
+   font-weight: 700;
+   color: rdb(35, 35, 35);
+}
+span {
+   font-size: .9rem;
+   color: #757373;
+}
+h5 {
+   font-size: 1.1rem;
+   color: rgb(24, 24, 49);
+}
+                                 
+  @import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap");        
+*{
+   padding: 0;
+   margin: 0;
+  box-sizing: border-box;
+
+}
+html {
+	scroll-behavior: smooth;
+}		   
+body {
+   font-family: Arial,Helvetica,sans-serif;
+  }
+.hero {
+}
+
+ nav {
+	position: fixed;
+	width: 100%;
+	background-color: #fff;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	padding: 10px 5%;
+	box-shadow: 3px 2px 10px rgba(0, 0, 0, 0.15); 
+	z-index: 999;
+}
+nav img {
+	height: 95px;
+	width: 400px;
+	cursor: pointer; 
+}
+nav .navigation {
+	display: flex;
+}
+#menu-btn {
+	width: 30px;
+	height: 30px;
+	display: none;
+}
+#menu-close {
+	width: 10px;
+	height: 10px;
+	display: none;
+}
+nav .navigation ul {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+}
+nav .navigation ul li {
+	list-style: none;
+	margin-left: 20px;
+}	
+nav .navigation ul li a {
+	 display: block;
+	text-decoration: none;
+	color: rgb(21, 21, 100);
+	font-size: 20px;
+	font-weight: 500;
+	transition: 0.3s ease;
+}	
+nav .navigation ul li a:hover {
+	background-color: #0f1b3e;
+    color: yellow;
+}  
+.dropdown {
+	float: left;
+	overflow: hidden;
+}
+.dropdown .dropbtn {
+	font-size: 20px;
+	border: none;
+	outline: none;
+	color: black;
+	padding: 14px 16px;
+	background-color: inherit;
+	font-family: inherit;
+	margin: 0;
+}
+.dropdown .dropdown-content {
+	display: none;
+	position: absolute;
+	background-color: rgb(21,21,100);
+	min-width: 100px;
+	z-index: 1;
+}
+.dropdown .dropdown-content a {
+	float: none;
+	color: #fff;
+	padding: 10px 10px;
+	text-decoration: none;
+	display: block;
+	text-align: left;
+}
+.dropdown:hover .dropbtn {
+	background-color: #f2f2f2;
+	color: black;
+}
+.dropdown .dropdown-content a:hover {
+	background-color: #ddd;
+	color: black;
+}
+.dropdown:hover .dropdown-content {
+	display: block;
+}
+@media screen and (max-width: 600px) {
+	.navigation .responsive {position: relative; }
+	.navigation .responsive .icon {
+		position: absolute;
+		right: 0;
+		top: 0;
+	}
+	.navigation .responsive a {
+		float: none;
+		display: block;
+		text-align: left;
+	}
+	.navigation .responsive .dropdown{float: none;}
+	.navigation .responsive .dropdown-content {position: relative;}
+	.navigation .responsive .dropdown .dropbtn {
+		 display: block;
+		 width: 100%;
+		 text-align: left;
+	}
+}
+.sub-menu-wrap {
+	position: absolute;
+	top: 100%;
+	right: 1%;
+	width: 180px;
+	max-height: 0px;
+	overflow: hidden;
+	transition: max-height 0.5s;
+}
+.sub-menu-wrap.open-menu {
+	max-height: 350px;
+	
+}
+.sub-menu {
+	background: #fff;
+	padding: 15px;
+	margin: 10px;
+}
+
+
+
+@media(max-width: 769px) {
+	nav {
+       padding: 15px 20px;
+    }
+	#menu-btn {
+	display: initial;
+    }
+    #menu-close {
+	display: initial;
+	font-size: 1.5rem;
+	color: #fff;
+	padding: 30px 0 20px 20px;
+    }
+	nav .navigation ul {
+    position: absolute;
+	top: 0;
+	right: -220px;
+	width: 220px;
+	height: 100vh;
+	background: rgba(17, 20, 104, 0.45);
+	backdrop-filter: blur(4.5px);
+	border: 1px solid rgba(255,255,255,0.18);
+    display: flex;
+	flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+	transition: 0.3s ease;
+    }
+	nav .navigation ul.active{
+		right: 0;
+	}
+	
+     nav .navigation ul li {
+		 padding: 20px 0 20px 40px;
+		 margin-left: 0;
+	 }
+	 nav .navigation ul li a {
+		 color: #fff;
+	 }
+}
+
+
+
+
+.flip-box {
+    background-color: transparent;
+    width: 900px;
+    height: 500px;
+    border: 0px solid ;
+    perspective: 1000px;
+	
+  }
+.flip-box-inner {
+   position: center;
+   width: 100%;
+   height: 100%;
+   text-align: center;
+   transition: transform 0.8s;
+   transform-style: preserve-3d;
+  }
+.flip-box:hover .flip-box-inner {
+   transform: rotateY(180deg);
+  }
+.flip-box-front, .flip-box-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+	
+  }
+.flip-box-front {
+    background-color: #fff;
+    color: white;
+  }
+.flip-box-back {
+    padding: 3px;
+    background-color: dodgerblue;
+    color: white;
+    transform: rotateY(180deg);
+	text-align: left;
+  }
+  
+  .col-container {
+    display: table;
+    width: 100%;
+  }
+.col {
+  display: table-cell;
+  padding: 10px;
+  }
+  
+@media (max-width: 466px) {
+.flip-box {
+   width: 427px;
+    height: 500px;
+	}
+.flip-box-front, .flip-box-back {
+    font-size: 13px;
+} 	
+} 
+#features .fea-base {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+	grid-gap: 1rem;
+	
+}
+#features .fea-box {
+	background: #F9F9FF;
+	text-align: start;
+}
+#features .fea-box i {                  
+	font-size: 2.3rem;                     
+	color: rgb(44,44,80);                                     
+}                                                      
+#features .fea-box h1 {
+	font-size: 1.5rem;
+	font-weight: 600;
+	color: rgb(46,46,59);
+	padding: 13px 0 7px 0;
+	text-align: center;
+}
+
+                           <!--Topbtn-->
+<!--#progress{
+	background-color: #03cc65;
+	position: fixed;
+	bottom: 0px;
+	height: 70px;
+	width: 70px;
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+	box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+	cursor: pointer;
+}
+#progress img{
+	border-radius: 50%;
+	padding-left: 1200px;
+}-->
+
+     
+	 
+	                           <!--footer-->
+
+
+</style>
+
+</head>
+<body>   
+
+                    <!--marquee--><!--#665791-->
+<div class="hero">
+<nav>                                          <!--navigation-->
+                                                          
+	<img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgxG_3rFCwf-Sb0nPEtog3YbTzdBRWDYE7D359SasU73HpUayt2aYgG7EqOmogXvzXb33sb4MEvfTRxFHpEwoBRqJeP63QD9vcWPyIrLC2lLRfk3TpGYSFT2Jkc4KpSwxGKoBtAUx_ug3ZnthOEo0izFuElECZDcVvmrvicxVq3JbEN2YOrlyw7GVdW/s320/Techyouth%20logo1.png" alt="">
+      
+   <div class="navigation">
+   <ul>
+          <i id="menu-close" class="fa fa-close"> </i>
+          <li><a href="index.html">Home</a></li>
+		  <li><a class="active" href="aboutus.html"> About Us </a></li>
+		  <li><a href="itcourses.html"> IT Courses</li>
+		  <li><a href="certifiedcourses.html"> Others </a></li>
+		  <li><a href="blog.html"> Blog </a></li>
+		  <li><a href="faq.html"> FAQ </a></li>
+		  <div class="dropdown">
+             <li class="dropbtn"><a href="#"> More
+		     <i class="fa fa-caret-down"> </i>
+		  </li>
+		  <div class="dropdown-content">
+		     <a href="feedback.html">Feedback </a>
+			 <a href="tc.html">Terms &<br>Condition</a>
+		  </div>
+		  </div>
+		 
+   </ul>
+   </div>
+   <div class="sub-menu-wrap" id="subMenu">
+      <div class="sub-menu">
+
+	  </div>
+   </div>
+   <img id="menu-btn" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj378EwcchYeTv5mz32-Mp5P1IHGbYhpYczO_oxeAipLCLqLmG1M5frofK0vbeiwnaq80NcLaHIOIrk2kOSihVtiaSGgn_G_Pvgho0V0pfxnppRHq-i1iN7YE_4B4z-n5BfcgOXfe5Cu6CpeA_emGvXiRVNBkXKhURWF2maxfx8DTpjJf-7y9Al8NvM/w225-h176/baricon.png" alt="">   
+   
+</nav>
+</div>
+
+<script>
+	                                    <!--sllidebar-->
+	let subMenu = document.getElementById("subMenu");
+	function toggleMenu(){
+	    subMenu.classList.toggle("open-menu");
+	}
+	
+	
+	
+	$('#menu-btn').click(function(){
+	       $('nav .navigation ul').addClass('active')
+	});
+	
+	$('#menu-close').click(function(){
+	       $('nav .navigation ul').removeClass('active')
+	});
+	
+</script>
+
+<br> <br> <br> <br> <br><br> <br>
+<div style="background:linear-gradient(to bottom, #42275a  80%, #734b6d 100%); color:white";padding:10px;">
+  <Marquee>
+    <h1>
+     Tech Youth Career Search Engine
+   </h1>
+ </Marquee>
+</div>
+<hr>
+                                                        <!--middle section-->                   
+<div style="background-color:#E6E6FA;color:black;padding:20px;">                     
+<img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiZO_XlLBYCmouUa9m6hNw_lZBeWn2MaBYqYpDvZfikax9WXDYdElYCDbRDTKDpYG7bMFrdaVpTCc7P9Xpmk0Qdf3rLoad8BarZ3xLt9sC_b6Vs6CSadFo_bNtO7XSKdOZd54ig3KokfMBb8I91g6XvSl81L6FuOAYTbRXSfNbRrRGBX7AHlwRLQjl6/w320-h240/ssimg1.gif" align="right" height="60%" width="50%" style="border-radius:0% 40%";>
+<p><h3>What is information technology?</h3>
+Information technology (IT) refers to the use of computers, software, and communication technologies to process, store, retrieve, and transmit information. This includes technologies such as computer hardware, software, networks, the Internet, and other electronic devices and systems.
+IT is used in many different areas, including business, education, healthcare, government, entertainment, and many other fields. It has revolutionized the way we communicate, work, and live, allowing for faster and more efficient processing and communication of information.
+Some specific examples of IT include computer programming, database management, networking, cybersecurity, web development, and data analysis
+
+<h3>Why IT Is a Good Career Path?</h3>
+<p>There are many reasons why IT is a good career path:<br></p>
+1.	<b>High demand:</b> The demand for IT professionals continues to grow as technology becomes increasingly integral to businesses and organizations of all sizes.<br>
+2.	<b>Competitive salaries:</b> IT professionals typically earn higher salaries than workers in other industries, reflecting the high value placed on their skills and knowledge.<br>
+<details style="background-color: S; color:#090F39";>
+  <summary><h2>More...</h2></summary>
+<p>3.	<b>Job stability:</b> As long as there are computers and technology, IT professionals will be needed. This means job security and stability, which is especially important in today's uncertain job market.<br>
+4.<b>	Flexibility: </b>Many IT jobs offer flexible work arrangements, such as telecommuting or flexible schedules. This can be a major advantage for those seeking work-life balance or who need to accommodate other commitments.<br>
+5.	<b>Diverse career paths:</b> IT encompasses a wide range of roles and specialties, allowing individuals to pursue careers in areas such as software development, network engineering, cybersecurity, data analysis, and more.<br>
+6.	<b>Continuous learning:</b> Technology is constantly evolving, which means that IT professionals are always learning and adapting to new technologies and practices. This can provide opportunities for growth and career advancement.<br>
+Overall, IT offers a range of benefits that make it an attractive career path for those with an interest in technology and a desire for job stability and growth.
+</p>
+</details>
+</div>
+<hr>
+
+<div style="background-color:#ADD0E4;color:black;padding:20px;"><p>
+<h3>What Are the Fastest Growing Careers in Information Technology?</h3>
+There are several fast-growing careers in information technology, including:<br>
+1.	<b>Cyber security Analyst:</b> As cyber threats continue to increase, the need for cyber security analysts who can prevent and respond to attacks is on the rise.<br>
+2.	<b>Cloud Architect:</b> With more and more companies moving to cloud-based services, there is a growing demand for professionals who can design and manage cloud computing systems.<br>
+3.	<b>Artificial Intelligence/Machine Learning Engineer:</b> As AI and machine learning become more prevalent in various industries, the demand for professionals who can develop and deploy these systems is increasing.<br>
+4.	<b>Data Scientist:</b> As companies continue to collect and analyze large amounts of data, the demand for data scientists who can interpret and make sense of this data is growing.<br>
+5.<b>DevOps Engineer:</b> DevOps engineers help to streamline software development and deployment processes, making it faster and more efficient. The demand for this role is increasing as more companies adopt agile development methodologies.<br>
+6.	<b>Full Stack Developer:</b> Full stack developers have knowledge and expertise in both front-end and back-end development, allowing them to build complete web applications. The demand for full stack developers is growing as more companies seek to build comprehensive digital solutions.<br>
+Overall, these are just a few examples of the fast-growing careers in information technology. There are many other roles that are also in demand, and the industry is constantly evolving, so it's important to stay up-to-date on the latest trends and developments in order to identify new opportunities.
+</p></div>
+<hr>
+
+<div class="col-container">
+ <div class="col" style="background:#B0C4DE;">
+   <h1><center> The Future of Tech Career </center></h1> 
+   <p> The future of tech careers is expected to be dynamic and diverse, as technology continues to evolve and shape the world we live in. Here are some trends that may shape the future of tech careers:<br><br>
+1.	<b>Artificial Intelligence (AI) and Machine Learning (ML):</b> As AI and ML become more prevalent in various industries, there will be a growing need for professionals who can develop and deploy these systems.<br>
+2.	<b>Cloud Computing:</b> Cloud computing is becoming increasingly important for businesses of all sizes. As more companies move their operations to the cloud, there will be a growing need for professionals who can design and manage cloud computing systems.<br>
+3.	<b>Augmented and Virtual Reality (AR/VR):</b> AR/VR technology is being used in industries ranging from gaming to healthcare. As this technology continues to mature, there will be a growing demand for professionals who can design and develop AR/VR applications.<br>
+4.	<b>Data Science and Analytics:</b> As companies continue to collect and analyze large amounts of data, the demand for professionals who can interpret and make sense of this data is expected to grow.<br>
+Overall, the future of tech careers is likely to be shaped by these and other emerging technologies. It will be important for professionals to stay up-to-date on the latest trends and developments in order to identify new opportunities and stay relevant in the industry.</p>
+ </div>
+ 
+ 
+</div>
+<!--<section id="features">
+   <div class="fea-base">
+   <div class="fea-box">
+      <div class="col" style="background:#FDF0FD;">
+	  <i><center><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjUH8dP1fIoY8v3peODex2Pd5ju-yCvoz7nMfGIOYD9E0fsEjiSzCH_HrnS33BalFQzFks5sooTOH0OCHG_P-HWRyJ1GBfpZfg5gjPjBffPicGRiebn7ZIJLgWl8KwVAHHl_d50iZBQmJv136_zRPBC_pjTDabaABP8wJHPthcpzKqaHTfcNkDghgWm/s320/creergoalicon.jpg" height="120px" width="180px"></center></i>
+      <h1>Professional Career Goal</h1> 
+	  <center> <b>Better Professional Skill</b></center>
+      <center> <b>Strength Professional Skill</b></center>
+	  <center> <b>Increse Professional Goal</b></center>
+	  <center> <b>Attain Leadership Quality</b></center>
+      </div>
+	  </div>
+ </div>
+</section>-->
+<hr>
+
+
+<!--<div style="background-color: ;color:black;padding:5px;">
+<img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgP_Hie4pXztdjuW3T1RjbQ5IRaFdenj_TnNFOR5in_dPxNzg2X7neLB8VdMnbqMf4Fb0oGTvx9T6yH9IAIjhliJ1qE4nEnk5cdEcL2Y9qI2aM4OgXnyqbE_qfmL_gNpRMQfUyAY1WRkFvpkzgszfauM4VvrRRIMVmat3RMUGK9BErO7J1euvUz-jpu/w162-h200/professionalgoalimg%20(2).jpg" align="left" height="505px" width="400px">
+</div>-->
+
+<div align="center">
+<div class="flip-box">
+  <div class="flip-box-inner">
+   <div class="flip-box-front">
+     <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgSXdnMBokEwLkSjO9TdNqDYRv_IfC3GAifn3FyXEag5bPKKQT_m85X3_8J8-qlRNlINJVFL4LhjmQG7f9FRYrYB8ml4OVQUq0qMoKeoOVmErjCx01jB7ssY4TlNncs_7aLure9BM3le-ZolthSQKt4kviz2BjNyFJ6MhMRCwF--y4Coxvrzskpnmja/s320/proconimg.gif" height="500px" width="100%">
+   </div>
+  <div class="flip-box-back">
+  <br> <br> 
+   <center><h2>PRO'S</h2></center><br>
+<p> 1.	High demand: There is a growing demand for tech professionals, which can provide job security and stability. <br> 
+2.	Competitive salaries: Tech professionals typically earn higher salaries than workers in other industries, reflecting the high value placed on their skills and knowledge.<br>
+3.	Flexibility: Many tech jobs offer flexible work arrangements, such as telecommuting or flexible schedules, which can be advantageous for work-life balance or accommodating other commitments.<br>
+4.	Continuous learning: Technology is constantly evolving, which means that tech professionals are always learning and adapting to new technologies and practices. This can provide opportunities for growth and career advancement.<br>
+
+ </p><br> <br>
+    <center><h2>CON'S</h2></center><br>
+<p> 1.	High stress: Tech jobs can be high-pressure and fast-paced, which can lead to stress and burnout.<br>
+2.	Long hours: Tech professionals may need to work long hours, especially when meeting project deadlines or responding to emergencies.<br>
+3.	High competition: The tech industry is highly competitive, which can make it difficult to find employment or advance in one's career.<br>
+4.	Isolation: Some tech jobs may require individuals to work independently or remotely, which can be isolating and challenging for those who thrive in a more collaborative work environment.
+
+</p>
+   </div>
+  </div>
+ </div>
+</div>
+</div>
+
+                      <!--Topbtn-->
+ <!--<div id="progress">
+	    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEglYWyrFeBuH72dVDp0UHgJvxQVtCjdo8S0dkM5OBPxxIumENZgWTzS2BfHfAjK6INpG7paa81BxyHSl4hVq-iRaWFTI-L0uayrzRZ0h3V76I1njJED7pB-vswRjetlxfBZ9TGBQU8SknQ6leh5bSaCwTSYx-6inphxYzCniNjMimDCGpWCDaiojUsU/s1600/topicon.png" alt="" height="70px" width="70px">  
+ </div>
+ 
+ <script>
+ let calcScrollValue = () => {
+    let scrollProgress = document.getElementById("progress");
+	let progressValue  = document.getElementById("progress-value");
+	let pos = document.documentElement.scrollTop;
+	let calcHeight = document.documentElement.scrollHeight - 
+	document.documentElement.clientHeight;
+	let scrollValue = Math.round((pos * 100) / calcHeight);
+	if(pos>100) {
+	    scrollProgress.style.display = "grid";
+	}
+	else {
+	    scrollProgress.style.display = "none";
+	}
+	scrollProgress.addEventListener("click", () => {
+	    document.documentElement.scrollTop = 0;
+	});
+  };
+  window.onscroll = calcScrollValue;
+  window.onload = calcScrollValue;
+ </script>-->
+                                         <!--footer-->
+<!--<div>
+<a href=
+"var/footerdemo.html"></a>
+</div>-->
+<iframe src=
+"footerdemo.html"
+			height="400px"
+			width="100%"
+			align="center">
+		
+ </iframe>
+ 
+	
+
+</body>
+</html>

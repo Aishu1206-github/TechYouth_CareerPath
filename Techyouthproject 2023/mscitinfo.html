@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<script src="https://code.jquery.com/jquery-3.6.4.min.js" integrity="sha256-oP6HI9z1XaZNBrJURtCoUT5SUnxFr8s3BzRl+cbzUq8=" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <title>MSC IT (Master of Science in 
+Information Technology
+ details</title>
+
+<style>
+body {
+   
+    background: #B09FCA;
+    font-family: 'Roboto', sans-serif;
+}
+*{
+   margin: 0;
+   padding:0;
+  box-sizing: border-box;
+}
+html {
+	scroll-behavior: smooth;
+}
+body {
+   font-family:Arial,Helvetica,sans-serif;
+  }
+.hero {
+}
+ nav {
+	position: fixed;
+	width: 100%;
+	background-color: #fff;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	padding: 10px 5%;
+	box-shadow: 3px 2px 10px rgba(0, 0, 0, 0.15);
+    z-index: 999;	
+}
+nav img {
+	height: 95px;
+	width: 400px;
+	cursor: pointer; 
+}
+
+<!--nav .navigation {
+	display: flex;
+}-->
+#menu-btn {
+	width: 30px;
+	height: 30px;
+	display: none;
+}
+#menu-close {
+	width: 10px;
+	height: 10px;
+	display: none;
+}
+nav .navigation ul {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+}
+nav .navigation ul li {
+	list-style: none;
+	margin-left: 20px;
+}	
+nav .navigation ul li a {
+	 display: block;
+	text-decoration: none;
+	color: rgb(21, 21, 100);
+	font-size: 20px;
+	font-weight: 500;
+	transition: 0.3s ease;
+}	
+nav .navigation ul li a:hover {
+	background-color: #0f1b3e;
+    color: yellow;
+} 
+.dropdown {
+	float: left;
+	overflow: hidden;
+}
+.dropdown .dropbtn {
+	font-size: 20px;
+	border: none;
+	outline: none;
+	color: black;
+	padding: 14px 16px;
+	background-color: inherit;
+	font-family: inherit;
+	margin: 0;
+}
+.dropdown .dropdown-content {
+	display: none;
+	position: absolute;
+	background-color: rgb(21,21,100);
+	min-width: 100px;
+	z-index: 1;
+}
+.dropdown .dropdown-content a {
+	float: none;
+	color: #fff;
+	padding: 10px 10px;
+	text-decoration: none;
+	display: block;
+	text-align: left;
+}
+.dropdown:hover .dropbtn {
+	background-color: #f2f2f2;
+	color: black;
+}
+.dropdown .dropdown-content a:hover {
+	background-color: #ddd;
+	color: black;
+}
+.dropdown:hover .dropdown-content {
+	display: block;
+}
+@media screen and (max-width: 600px) {
+	.navigation .responsive {position: relative; }
+	.navigation .responsive .icon {
+		position: absolute;
+		right: 0;
+		top: 0;
+	}
+	.navigation .responsive a {
+		float: none;
+		display: block;
+		text-align: left;
+	}
+	.navigation .responsive .dropdown{float: none;}
+	.navigation .responsive .dropdown-content {position: relative;}
+	.navigation .responsive .dropdown .dropbtn {
+		 display: block;
+		 width: 100%;
+		 text-align: left;
+	}
+}
+.sub-menu-wrap {
+	position: absolute;
+	top: 100%;
+	right: 1%;
+	width: 180px;
+	max-height: 0px;
+	overflow: hidden;
+	transition: max-height 0.5s;
+}
+.sub-menu-wrap.open-menu {
+	max-height: 350px;
+	
+}
+.sub-menu {
+	background: #fff;
+	padding: 15px;
+	margin: 10px;
+}
+
+
+
+@media(max-width: 769px) {
+	nav {
+       padding: 15px 20px;
+    }
+	#menu-btn {
+	display: initial;
+    }
+    #menu-close {
+	display: initial;
+	font-size: 1.5rem;
+	color: #fff;
+	padding: 30px 0 20px 20px;
+    }
+	nav .navigation ul {
+    position: absolute;
+	top: 0;
+	right: -220px;
+	width: 220px;
+	height: 100vh;
+	background: rgba(17, 20, 104, 0.45);
+	backdrop-filter: blur(4.5px);
+	border: 1px solid rgba(255,255,255,0.18);
+    display: flex;
+	flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+	transition: 0.3s ease;
+    }
+	nav .navigation ul.active{
+		right: 0;
+	}
+	
+     nav .navigation ul li {
+		 padding: 20px 0 20px 40px;
+		 margin-left: 0;
+	 }
+	 nav .navigation ul li a {
+		 color: #fff;
+	 }
+}
+
+
+
+
+
+.mytabs {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 100%;
+    padding: 30px;
+}
+.mytabs input[type="radio"] {
+    display: none;
+}
+.mytabs label {
+    padding: 20px;
+    height: 200%;
+    background: ;
+font-size: 27px;
+    font-weight: bold;
+color: #000000;
+}
+
+.mytabs .tab {
+    width: 100%;
+    padding: 20px;
+    background: #fff;
+    order: 1;
+    display: none;
+}
+.mytabs .tab h2 {
+    font-size: 3em;
+}
+
+.mytabs input[type='radio']:checked + label + .tab {
+    display: block;
+border-radius: 3%;
+}
+
+.mytabs input[type="radio"]:checked + label {
+    background: #fff;
+color: #564570;
+}
+               <!--course-inner-->
+#course-inner {
+    display: flex;
+justify-content: space-between;
+align-items: flex-start;
+padding: 8vw ;
+}
+#course-inner h2{
+     color: #29303B;
+}
+#course-inner p {
+     color: ;
+}
+
+#course-inner .overview{
+    width: 100%;
+}
+#course-inner .overview h2{
+display:block;
+}
+#course-inner .overview h2:hover{
+     background-color: #0f1b3e;
+color: #00FFFF;
+}
+#course-inner .overview h2 span{
+    color: #8A2BE2;
+}
+#course-inner .overview h2 span:hover{
+    color: #DDA0DD;
+}
+
+#course-inner .overview .course-img{
+     width: 100%;
+height: 270px;
+align-items: center;
+border-radius: 20px;
+     margin-top: 20px;
+     margin-left: 20px;
+}
+#course-inner .overview .course-head{
+     display: flex;
+align-items: flex-start;
+justify-content: space-between;
+}
+#course-inner .overview .course-head .c-name{
+     width: 70%;
+}
+#course-inner .overview .course-head .c-name h1{
+     color: #29303B;
+font-size: 25px;
+align-items: center;
+margin-left: 45px;
+
+}
+#course-inner .overview .course-head .c-name .star{
+     margin: 6px 0;
+}
+#course-inner .overview .course-head .c-name .star i{
+     color: #FDC93B;
+font-size: 0.9rem;
+}
+#course-inner .overview .course-head .c-name p{
+     font-size: 15px;
+margin-left: 20px;
+}
+#course-inner .overview .tutor {
+     width: 70%;
+}
+
+
+
+
+
+
+.learn p{
+     font-size: 16px;
+}
+.learn p i{
+     color: #654ce4;
+font-weight: 700;
+margin-right: 20px;
+}
+#course-inner .tutor{  
+     display: flex;
+}
+#course-inner .tutor img{
+     width: 70px;
+height: 70px;
+border-radius: 50%;
+margin-right: 10px;
+}
+#course-inner .tutor h1{
+     font-size: 16px;
+
+}
+
+
+h2{
+   display:block;
+}
+h2:hover{
+     background-color: #0f1b3e;
+color: #00FFFF;
+}
+h2 span{
+    color: #8A2BE2;
+}
+h2 span:hover{
+    color: #DDA0DD;
+}
+.enroll {
+     margin-top: 30px;
+margin-right: 30px;
+padding: 40px 60px 60px 70px;
+border-radius: 40%;
+box-shadow: 0px 20px 40px 0 rgb(226, 180, 242);
+align-items: center;
+}
+.enroll h3{
+     margin-top: 35px;
+     margin-left: 30px;
+padding-bottom: 5px;
+}
+.enroll p{
+     margin-left: 30px;
+padding-bottom: 5px;
+font-size: 15px;
+color: #64626e;
+}
+.enroll p i{
+     color: #654ce4;
+font-weight: 500;
+margin-right: 10px;
+width: 16px;
+height: 16px;
+line-height: 16px;
+text-align: center;
+}
+
+
+
+
+</style>
+
+</head>
+<body>
+
+<div class="hero">
+<nav>                                          <!--navigation-->
+                                                          
+	<img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgxG_3rFCwf-Sb0nPEtog3YbTzdBRWDYE7D359SasU73HpUayt2aYgG7EqOmogXvzXb33sb4MEvfTRxFHpEwoBRqJeP63QD9vcWPyIrLC2lLRfk3TpGYSFT2Jkc4KpSwxGKoBtAUx_ug3ZnthOEo0izFuElECZDcVvmrvicxVq3JbEN2YOrlyw7GVdW/s320/Techyouth%20logo1.png" alt="">
+      
+   <div class="navigation">
+   <ul>
+          <i id="menu-close" class="fa fa-close"> </i>
+          <li><a href="index.html" class="active">Home</a></li>
+		  <li><a href="aboutus.html"> About Us </a></li>
+		  <li><a href="itcourses.html"> IT Courses</li>
+		  <li><a href="certifiedcourses.html"> Others </a></li>
+		  <li><a href="blog.html"> Blog </a></li>
+		  <li><a href="faq.html"> FAQ </a></li>
+		  <div class="dropdown">
+             <li class="dropbtn"><a href="#"> More
+		     <i class="fa fa-caret-down"> </i>
+		  </li>
+		  <div class="dropdown-content">
+		     <a href="feedback.html">Feedback </a>
+			 <a href="tc.html">Terms &<br>Condition</a>
+		  </div>
+		  </div>
+		 
+   </ul>
+   </div>
+   <div class="sub-menu-wrap" id="subMenu">
+      <div class="sub-menu">
+
+	  </div>
+   </div>
+   <img id="menu-btn" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj378EwcchYeTv5mz32-Mp5P1IHGbYhpYczO_oxeAipLCLqLmG1M5frofK0vbeiwnaq80NcLaHIOIrk2kOSihVtiaSGgn_G_Pvgho0V0pfxnppRHq-i1iN7YE_4B4z-n5BfcgOXfe5Cu6CpeA_emGvXiRVNBkXKhURWF2maxfx8DTpjJf-7y9Al8NvM/w225-h176/baricon.png" alt="">   
+   
+</nav>
+</div>
+
+<script>
+	let subMenu = document.getElementById("subMenu");
+	function toggleMenu(){
+	    subMenu.classList.toggle("open-menu");
+	}
+	
+	
+	
+	$('#menu-btn').click(function(){
+	       $('nav .navigation ul').addClass('active')
+	});
+	
+	$('#menu-close').click(function(){
+	       $('nav .navigation ul').removeClass('active')
+	});
+	
+	
+	
+	
+
+</script>	
+<br><br><br><br><br>
+
+<div class="mytabs">
+     
+ <label for="tabfree"></label> <label for="tabfree"></label> <label for="tabfree"></label> <label for="tabfree"></label> <label for="tabfree"></label> <label for="tabfree"></label> <label for="tabfree"></label> <label for="tabfree"></label> <label for="tabfree"></label> <label for="tabfree"></label> <label for="tabfree"></label>
+
+    <input type="radio" id="tabfree" name="mytabs" checked="checked">
+    <label for="tabfree">Basic</label>
+    <div class="tab">
+
+<section id="course-inner">
+ <div class="overview">
+   <div class="course-head">
+     <div class="c-name">
+ <img class="course-img" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiUITMIDSL4PAxpv4fP-yg5lngD2oPTCnNHzrA2_pzptymB6V4vc1I_AR0L1LFrWFsnyeIeYwX2Y4a_LoInef_5yJFxH9PDsoV9-xoCHgMUAFqO6uY0TPGZguc7qaIGIeUGDI27MLXqv3KBjct68odasETaIM9mdtk8Hm5RkE9vKAQ69vbxC2s02xMT/s1600/images%20(2).jpg" alt="">
+   <h1>MSC IT (Master of Science in Information Technology</h1>
+   <center><div class="star">
+   <i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="far fa-star"></i>
+   </div></center>
+
+   <p>MSc IT (Master of Science in Information Technology) is a postgraduate program that focuses on the study of information technology and its application in various industries. The program typically covers subjects such as software engineering, database management, networking, cyber security, artificial intelligence, and data science. </p>
+      </div>
+ 
+   </div><br>
+
+<h2 align="center"><span>B</span>as<span>ic</span></h2>
+<div class="tutor">
+  <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgt096V9EPWpbU4uJYxyxUWfXfgoJDVU1lmGgn_R5I2jHmv_tKbY8B0gDUAQWAYu90vslEqUtEnEWiCjwqQEhXWWwna-udSQ-68la_LwGovabS19Q86mG5usdUvhYFzvjygikJ5TkO6ftXqtcCdyNE-mmyV0Y7zBybkZiQy2n9xtcClC6OKHID83lfu/s1600/girlicon.png" alt="">
+  <div class="tutor-det">
+       <h1>VAR... Team </h1>
+<p> Web Developer </p>
+  </div>
+</div><br>
+<hr><br>
+
+  <h3>Course Overview </h3>
+<p>MSc IT (Master of Science in Information Technology) is a postgraduate program that focuses on the study of information technology and its application in various industries. The program typically covers subjects such as software engineering, database management, networking, cyber security, artificial intelligence, and data science.</p>
+<p>The MSc IT program is designed to prepare students for various career opportunities in the field of information technology. The program provides students with practical skills and knowledge in areas such as programming, software development, database management, network administration, and cyber security.</p>
+<p>MSc IT program typically spans for two years, divided into four semesters. The eligibility criteria for the program may vary from institution to institution, but generally, candidates must hold a bachelor's degree in a related field, such as computer science, information technology, or computer applications, with a minimum aggregate score of 50% or above.</p>
+<p>After completing the MSc IT program, graduates can apply for various job roles such as software developer, database administrator, system analyst, network administrator, cyber security analyst, data analyst, and technical writer. Graduates can also pursue further studies such as a Ph.D. in Information Technology or related fields to deepen their knowledge and expertise in the field.</p>
+<br>
+<hr><br>
+<h3> MSC IT Eligibility Criteria</h3>
+        <p>
+       The eligibility criteria for pursuing an MSc IT (Master of Science in Information Technology) program may vary from institution to institution, but here are the general requirements:</p>
+1.	<b>Education Qualification:</b> : Candidates must hold a Bachelor's degree in a related field, such as Computer Science, Information Technology, Computer Applications, or equivalent, from a recognized university.<br>
+2.	<b>Minimum Marks:</b>Candidates must have a minimum aggregate score of 50% or above in their Bachelor's degree. Some institutions may have a higher minimum percentage requirement.<br>
+3.	<b>4.	Work Experience: </b>: Some institutions may require candidates to have work experience in the relevant field.<br>
+4.	<b>5.	English Language Proficiency: </b> : Candidates must be proficient in the English language, as most institutions conduct classes and assessments in English.
+<p>Candidates should check the eligibility criteria of the institution they are interested in and ensure that they meet all the requirements before applying for the program.</p>
+
+
+
+
+        <div class="learn">
+
+        <p> <i class="far fa-check-circle"></i> Degree Masters</p>
+        <p> <i class="far fa-check-circle"></i> Duration 2 years </p>
+        <p> <i class="far fa-check-circle"></i> Eligibility Batchelors pass with minimum 45% </p>
+        <p> <i class="far fa-check-circle"></i> Recuritment Companies IT & Software Companies </p>
+        <p> <i class="far fa-check-circle"></i> Average BCA Course Fees INR 80,000 to 3,00,000 lacs </p>
+        <p> <i class="far fa-check-circle"></i> Average Starting Salary INR 40,000 to 8 lacs</p>
+        </div><br>
+        <hr><br>
+        
+        <h3>  List of Popular MSC IT Specializations-</h3>
+       <p>Here are some popular specializations in MSc (Master of Science) that students can pursue:</p>
+       
+       
+        <p>
+       
+1.	MSc in Information Technology (IT)<br>
+2.	MSc in Computer Science (CS)<br>
+3.	MSc in Data Science<br>
+4.	MSc in Artificial Intelligence (AI)<br>
+5.	MSc in Cyber security<br>
+6.	MSc in Machine Learning<br>
+7.	MSc in Big Data Analytics<br>
+8.	MSc in Software Engineering<br>
+9.	MSc in Mobile Application Development<br>
+10.	MSc in Cloud Computing<br>
+11.	MSc in Web Development<br>
+12.	MSc in Internet of Things (IoT)<br>
+<p>Students should choose a specialization based on their interest and career goals, as each specialization can lead to different career paths and opportunities.</p>
+
+  </div>
+</section>
+</div>
+
+   
+    <input type="radio" id="tabsilver" name="mytabs">
+    <label for="tabsilver">Intermidiate</label>
+    <div class="tab">
+      <center><h2>In<span>term</span>midi<span>ate</span></h2></center>
+	  <div class="enroll">
+      <br>
+         <h3>M.SC(IT) include such Courses: </h3>
+         <p> <i class="far fa-check-circle"></i>  Fundamentals of Information Technology </p>
+              <p> <i class="far fa-check-circle"></i>  Computer Networking</p>
+              <p> <i class="far fa-check-circle"></i>  Computer System Architecture </p>
+              <p> <i class="far fa-check-circle"></i> Computer Ethics and Cyber Law</p>
+              <p> <i class="far fa-check-circle"></i>Distributed System </p>
+              <p> <i class="far fa-check-circle"></i> Data Mining</p>
+     </div>
+   <br><br><br><br>
+      <p><h3>	Career scope after MSC IT -</h3>
+<p>An MSc (Master of Science) degree can open up many career opportunities for students, depending on their specialization and interests. Here are some of the career options available after completing an MSc degree:</p>
+<b>1.	Data Scientist: </b>MSc graduates in Data Science or related fields can work as Data Scientists, analyzing large datasets to identify patterns and trends.<br>
+<b>2.	Software Engineer: </b> MSc graduates in Software Engineering or related fields can work as Software Engineers, designing, developing, and testing software applications.<br>
+<b>3.	Network Engineer: </b>MSc graduates in Computer Networks or related fields can work as Network Engineers, designing and maintaining computer networks.<br>
+<b>4.	Cyber security Analyst: </b> : : MSc graduates in Cyber security or related fields can work as Cyber security Analysts, protecting computer systems from security threats and attacks.<br>
+	<b>5.	Artificial Intelligence/Machine Learning Engineer: </b>MSc graduates in Artificial Intelligence or Machine Learning can work as AI/ML Engineers, developing intelligent systems and algorithms.<br>
+	<b>6.	Web Developer: </b>MSc graduates in Web Development or related fields can work as Web Developers, designing and developing websites and web applications.<br>
+	<b>7.	Database Administrator: </b> MSc graduates in Data Science or related fields can work as Database Administrators, managing and maintaining databases<br>
+
+<b>8.	Multimedia Specialist: </b>MSc graduates in Multimedia and Animation or related fields can work as Multimedia Specialists, creating multimedia content for various platforms.<br>
+
+<b>9.	Project Manager: </b>MSc graduates with project management skills can work as Project Managers, managing and overseeing projects in various industries.<br>
+
+<b>10.	Lecturer/Professor: </b>MSc graduates can also pursue a career in academia, teaching and conducting research in universities and colleges.
+
+
+<p>These are just a few examples of the many career opportunities available to MSc graduates. The career scope after an MSc degree is wide, and students should choose a specialization that aligns with their interests and career goals.</p>
+
+<br>
+
+<hr><br>
+
+<p><h3>Top Institutes for MSC IT -</h3>
+<p>There are many top institutes that offer MSc (Master of Science) programs across the world. Here are some of the top institutes for MSc:
+
+</p>
+<table border="1">
+<th>Name of The Institutes / Universities</th>
+<tr bgcolor="#E0B0FF">
+<td><a href="https://www.iitb.ac.in/" style="color:black">1.	Indian Institute of Technology (IIT), Bombay</td>
+</tr>
+<tr>
+<td><a href="https://www.nitk.ac.in/" style="color:black">2.	National Institute of Technology (NIT), Surathkal</td>
+</tr>
+<tr bgcolor="#E0B0FF">
+<td><a href="https://www.bits-pilani.ac.in/" style="color:black">3.		Birla Institute of Technology and Science (BITS), Pilani</td>
+</tr>
+<tr>
+
+<td><a href="http://www.iitd.ac.in/" style="color:black">4.	Indian Institute of Technology (IIT), Delhi</td>
+</tr>
+<tr bgcolor="#E0B0FF">
+<td><a href="https://www.du.ac.in/" style="color:black">	5.	Delhi University (DU), New Delhi</td>
+</tr>
+<tr>
+
+<td><a href="https://vit.ac.in/" style="color:black">	6.	Vellore Institute of Technology (VIT), Vellore</td>
+</tr>
+<tr bgcolor="#E0B0FF">
+
+<td><a href="https://www.sicsr.ac.in/" style="color:black">	7.	Symbiosis Institute of Computer Studies and Research (SICSR), Pune</td>
+</tr>
+<tr>
+
+<td>	<a href="https://uohyd.ac.in/" style="color:black">8.		University of Hyderabad (UoH), Hyderabad</td>
+</tr>
+<tr bgcolor="#E0B0FF">
+<td>	<a href="https://www.jmi.ac.in/" style="color:black">9.		Jamia Millia Islamia University, New Delhi</td>
+</tr>
+
+</table>
+<p>These institutes are renowned for their academic excellence, research facilities, and career opportunities for MSc graduates. However, students should also consider factors such as program requirements, location, and affordability before choosing an institute for their MSc degree. </p>
+ 
+
+    </div>
+
+    <input type="radio" id="tabgold" name="mytabs">
+    <label for="tabgold">Advance</label>
+    <div class="tab">
+      <center><h2>Ad<span>van</span>ce</h2></center><br>
+      <p><h3>Courses After MSC IT</h3>
+<p>After completing an MSc IT degree, there are several courses that one can pursue to enhance their knowledge and skills in a specific field. Here are some courses that one can consider after MSc IT:</p>
+
+	1.	Postgraduate Diploma in Data Science and Big Data Analytics<br>
+2.	Postgraduate Diploma in Cyber Security<br>
+3.	Postgraduate Diploma in Cloud Computing<br>
+4.	Postgraduate Diploma in Artificial Intelligence and Machine Learning<br>
+5.	Postgraduate Diploma in Business Analytics<br>
+6.	Postgraduate Diploma in Computer Networking and Security<br>
+7.	Postgraduate Diploma in Internet of Things (IoT)<br>
+8.	Postgraduate Diploma in Web Development and E-commerce<br>
+9.	Postgraduate Diploma in Digital Marketing<br>
+10.	Postgraduate Diploma in Game Design and Development<br>
+<p>These courses offer specialized knowledge and skills that can help one secure better career opportunities in various industries. Additionally, one can also pursue a PhD in IT or related fields to pursue a career in research or academia</p>
+
+
+
+<br>
+<hr><br>
+
+
+</p>
+<p><h3>	 Job profile after Msc(IT)–</h3>
+<pAfter completing an MSc IT degree, one can explore various job opportunities in IT and related industries. Here are some job profiles that one can consider after MSc IT:</p>
+
+<table border="1">
+<tr>
+<th>Job Profile</th>
+
+</tr>
+<tr bgcolor="#E0B0FF">
+<th>1.	Data Scientist </td>
+
+
+</tr>
+<tr>
+<th>	2.	Data Analyst </th>
+
+
+</tr>
+<tr bgcolor="#E0B0FF">
+<th>3.	Business Analyst </th>
+	
+</tr>
+<tr>
+<th>4.	IT Consultant</th>
+</tr>
+<tr bgcolor="#E0B0FF">
+<th>	5.	Software Engineer: </th>	
+
+</tr>
+<tr>
+<th>6.	Web Developer  </th>
+<tr bgcolor="#E0B0FF">
+<th>	7.	Network Administrator</th>	
+
+</tr><tr>
+<th>	8.	Cyber security Analyst </th>	
+
+</tr><tr bgcolor="#E0B0FF">
+<th>	9.	Database Administrator </th>	
+
+</tr><tr>
+<th>	10.	IT Project Manager </th>	
+
+</tr><tr bgcolor="#E0B0FF">
+<th>	11.	Systems Analyst </th>	
+
+</tr><tr>
+<th>12.	Technical Writer </th>	
+
+</tr><tr bgcolor="#E0B0FF">
+<th>	13.	User Experience (UX) Designer </th>	
+
+</tr><tr>
+<th>	14.	Artificial Intelligence (AI) Developer</th>	
+
+</tr><tr bgcolor="#E0B0FF">
+<th>	15.	Machine Learning Engineer</th>	
+
+</tr>
+</table>
+<p>These job profiles require specialized knowledge and skills in IT and related fields. The specific job profile may vary depending on the industry, organization, and level of experience
+</p>
+
+
+
+    </div>
+     <label for="tabfree"></label>
+<label for="tabfree"></label>
+<label for="tabfree"></label>
+<label for="tabfree"></label>
+<label for="tabfree"></label>
+<label for="tabfree"></label>
+<label for="tabfree"></label>
+<label for="tabfree"></label>
+
+
+  </div>
+ 
+ 
+ 
+ 
+  <hr>
+<iframe src=
+"footerdemo.html"
+height="400px"
+width="100%"
+align="center">
+
+</iframe>
+
+</body>
+</html>

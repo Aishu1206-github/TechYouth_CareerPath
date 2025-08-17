@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<script src="https://code.jquery.com/jquery-3.6.4.min.js" integrity="sha256-oP6HI9z1XaZNBrJURtCoUT5SUnxFr8s3BzRl+cbzUq8=" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <title>B.SC(IT) Course details</title>
+
+<style>
+body {
+   
+    background: #B09FCA;
+    font-family: 'Roboto', sans-serif;
+}
+ *{
+   margin: 0;
+   padding:0;
+  box-sizing: border-box;
+}
+html {
+	scroll-behavior: smooth;
+}
+body {
+   font-family:Arial,Helvetica,sans-serif;
+  }
+.hero {
+}
+ nav {
+	position: fixed;
+	width: 100%;
+	background-color: #fff;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	padding: 10px 5%;
+	box-shadow: 3px 2px 10px rgba(0, 0, 0, 0.15);
+    z-index: 999;	
+}
+nav img {
+	height: 95px;
+	width: 400px;
+	cursor: pointer; 
+}
+
+<!--nav .navigation {
+	display: flex;
+}-->
+#menu-btn {
+	width: 30px;
+	height: 30px;
+	display: none;
+}
+#menu-close {
+	width: 10px;
+	height: 10px;
+	display: none;
+}
+nav .navigation ul {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+}
+nav .navigation ul li {
+	list-style: none;
+	margin-left: 20px;
+}	
+nav .navigation ul li a {
+	 display: block;
+	text-decoration: none;
+	color: rgb(21, 21, 100);
+	font-size: 20px;
+	font-weight: 500;
+	transition: 0.3s ease;
+}	
+nav .navigation ul li a:hover {
+	background-color: #0f1b3e;
+    color: yellow;
+} 
+.dropdown {
+	float: left;
+	overflow: hidden;
+}
+.dropdown .dropbtn {
+	font-size: 20px;
+	border: none;
+	outline: none;
+	color: black;
+	padding: 14px 16px;
+	background-color: inherit;
+	font-family: inherit;
+	margin: 0;
+}
+.dropdown .dropdown-content {
+	display: none;
+	position: absolute;
+	background-color: rgb(21,21,100);
+	min-width: 100px;
+	z-index: 1;
+}
+.dropdown .dropdown-content a {
+	float: none;
+	color: #fff;
+	padding: 10px 10px;
+	text-decoration: none;
+	display: block;
+	text-align: left;
+}
+.dropdown:hover .dropbtn {
+	background-color: #f2f2f2;
+	color: black;
+}
+.dropdown .dropdown-content a:hover {
+	background-color: #ddd;
+	color: black;
+}
+.dropdown:hover .dropdown-content {
+	display: block;
+}
+@media screen and (max-width: 600px) {
+	.navigation .responsive {position: relative; }
+	.navigation .responsive .icon {
+		position: absolute;
+		right: 0;
+		top: 0;
+	}
+	.navigation .responsive a {
+		float: none;
+		display: block;
+		text-align: left;
+	}
+	.navigation .responsive .dropdown{float: none;}
+	.navigation .responsive .dropdown-content {position: relative;}
+	.navigation .responsive .dropdown .dropbtn {
+		 display: block;
+		 width: 100%;
+		 text-align: left;
+	}
+}
+.sub-menu-wrap {
+	position: absolute;
+	top: 100%;
+	right: 1%;
+	width: 180px;
+	max-height: 0px;
+	overflow: hidden;
+	transition: max-height 0.5s;
+}
+.sub-menu-wrap.open-menu {
+	max-height: 350px;
+	
+}
+.sub-menu {
+	background: #fff;
+	padding: 15px;
+	margin: 10px;
+}
+
+
+
+@media(max-width: 769px) {
+	nav {
+       padding: 15px 20px;
+    }
+	#menu-btn {
+	display: initial;
+    }
+    #menu-close {
+	display: initial;
+	font-size: 1.5rem;
+	color: #fff;
+	padding: 30px 0 20px 20px;
+    }
+	nav .navigation ul {
+    position: absolute;
+	top: 0;
+	right: -220px;
+	width: 220px;
+	height: 100vh;
+	background: rgba(17, 20, 104, 0.45);
+	backdrop-filter: blur(4.5px);
+	border: 1px solid rgba(255,255,255,0.18);
+    display: flex;
+	flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+	transition: 0.3s ease;
+    }
+	nav .navigation ul.active{
+		right: 0;
+	}
+	
+     nav .navigation ul li {
+		 padding: 20px 0 20px 40px;
+		 margin-left: 0;
+	 }
+	 nav .navigation ul li a {
+		 color: #fff;
+	 }
+}
+
+
+
+
+.mytabs {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 100%;
+    padding: 30px;
+}
+.mytabs input[type="radio"] {
+    display: none;
+}
+.mytabs label {
+    padding: 20px;
+    height: 200%;
+    background: ;
+font-size: 27px;
+    font-weight: bold;
+color: #000000;
+}
+
+.mytabs .tab {
+    width: 100%;
+    padding: 20px;
+    background: #fff;
+    order: 1;
+    display: none;
+}
+.mytabs .tab h2 {
+    font-size: 3em;
+}
+
+.mytabs input[type='radio']:checked + label + .tab {
+    display: block;
+border-radius: 3%;
+}
+
+.mytabs input[type="radio"]:checked + label {
+    background: #fff;
+color: #564570;
+}
+               <!--course-inner-->
+#course-inner {
+    display: flex;
+justify-content: space-between;
+align-items: flex-start;
+padding: 8vw ;
+}
+#course-inner h2{
+     color: #29303B;
+}
+#course-inner p {
+     color: ;
+}
+
+#course-inner .overview{
+    width: 100%;
+}
+#course-inner .overview h2{
+display:block;
+}
+#course-inner .overview h2:hover{
+     background-color: #0f1b3e;
+color: #00FFFF;
+}
+#course-inner .overview h2 span{
+    color: #8A2BE2;
+}
+#course-inner .overview h2 span:hover{
+    color: #DDA0DD;
+}
+
+#course-inner .overview .course-img{
+     width: 100%;
+height: 270px;
+align-items: center;
+border-radius: 20px;
+     margin-top: 20px;
+     margin-left: 20px;
+}
+#course-inner .overview .course-head{
+     display: flex;
+align-items: flex-start;
+justify-content: space-between;
+}
+#course-inner .overview .course-head .c-name{
+     width: 70%;
+}
+#course-inner .overview .course-head .c-name h1{
+     color: #29303B;
+font-size: 25px;
+align-items: center;
+margin-left: 45px;
+
+}
+#course-inner .overview .course-head .c-name .star{
+     margin: 6px 0;
+}
+#course-inner .overview .course-head .c-name .star i{
+     color: #FDC93B;
+font-size: 0.9rem;
+}
+#course-inner .overview .course-head .c-name p{
+     font-size: 15px;
+margin-left: 20px;
+}
+#course-inner .overview .tutor {
+     width: 70%;
+}
+
+
+
+.learn p{
+     font-size: 16px;
+}
+.learn p i{
+     color: #654ce4;
+font-weight: 700;
+margin-right: 20px;
+}
+#course-inner .tutor{  
+     display: flex;
+}
+#course-inner .tutor img{
+     width: 70px;
+height: 70px;
+border-radius: 50%;
+margin-right: 10px;
+}
+#course-inner .tutor h1{
+     font-size: 16px;
+
+}
+
+
+h2{
+   display:block;
+}
+h2:hover{
+     background-color: #0f1b3e;
+color: #00FFFF;
+}
+h2 span{
+    color: #8A2BE2;
+}
+h2 span:hover{
+    color: #DDA0DD;
+}
+
+.enroll {
+     margin-top: 30px;
+margin-right: 30px;
+padding: 40px 60px 60px 70px;
+border-radius: 40%;
+box-shadow: 0px 20px 40px 0 rgb(226, 180, 242);
+align-items: center;
+}
+.enroll h3{
+     margin-top: 35px;
+     margin-left: 30px;
+padding-bottom: 5px;
+}
+.enroll p{
+     margin-left: 30px;
+padding-bottom: 5px;
+font-size: 15px;
+color: #64626e;
+}
+.enroll p i{
+     color: #654ce4;
+font-weight: 500;
+margin-right: 10px;
+width: 16px;
+height: 16px;
+line-height: 16px;
+text-align: center;
+}
+
+
+</style>
+
+</head>
+<body>
+<div class="hero">
+<nav>                                          <!--navigation-->
+                                                          
+	<img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgxG_3rFCwf-Sb0nPEtog3YbTzdBRWDYE7D359SasU73HpUayt2aYgG7EqOmogXvzXb33sb4MEvfTRxFHpEwoBRqJeP63QD9vcWPyIrLC2lLRfk3TpGYSFT2Jkc4KpSwxGKoBtAUx_ug3ZnthOEo0izFuElECZDcVvmrvicxVq3JbEN2YOrlyw7GVdW/s320/Techyouth%20logo1.png" alt="">
+      
+   <div class="navigation">
+   <ul>
+          <i id="menu-close" class="fa fa-close"> </i>
+          <li><a href="index.html" class="active">Home</a></li>
+		  <li><a href="aboutus.html"> About Us </a></li>
+		  <li><a href="itcourses.html"> IT Courses</li>
+		  <li><a href="certifiedcourses.html"> Others </a></li>
+		  <li><a href="blog.html"> Blog </a></li>
+		  <li><a href="faq.html"> FAQ </a></li>
+		  <div class="dropdown">
+             <li class="dropbtn"><a href="#"> More
+		     <i class="fa fa-caret-down"> </i>
+		  </li>
+		  <div class="dropdown-content">
+		     <a href="feedback.html">Feedback </a>
+			 <a href="tc.html">Terms &<br>Condition</a>
+		  </div>
+		  </div>
+		 
+   </ul>
+   </div>
+   <div class="sub-menu-wrap" id="subMenu">
+      <div class="sub-menu">
+
+	  </div>
+   </div>
+   <img id="menu-btn" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj378EwcchYeTv5mz32-Mp5P1IHGbYhpYczO_oxeAipLCLqLmG1M5frofK0vbeiwnaq80NcLaHIOIrk2kOSihVtiaSGgn_G_Pvgho0V0pfxnppRHq-i1iN7YE_4B4z-n5BfcgOXfe5Cu6CpeA_emGvXiRVNBkXKhURWF2maxfx8DTpjJf-7y9Al8NvM/w225-h176/baricon.png" alt="">   
+   
+</nav>
+</div>
+
+<script>
+	let subMenu = document.getElementById("subMenu");
+	function toggleMenu(){
+	    subMenu.classList.toggle("open-menu");
+	}
+	
+	
+	
+	$('#menu-btn').click(function(){
+	       $('nav .navigation ul').addClass('active')
+	});
+	
+	$('#menu-close').click(function(){
+	       $('nav .navigation ul').removeClass('active')
+	});
+	
+
+</script>	
+
+<br><br><br><br><br>
+<div class="mytabs">
+     
+ <label for="tabfree"></label> <label for="tabfree"></label> <label for="tabfree"></label> <label for="tabfree"></label> <label for="tabfree"></label> <label for="tabfree"></label> <label for="tabfree"></label> <label for="tabfree"></label> <label for="tabfree"></label> <label for="tabfree"></label> <label for="tabfree"></label>
+
+    <input type="radio" id="tabfree" name="mytabs" checked="checked">
+    <label for="tabfree">Basic</label>
+    <div class="tab">
+
+<section id="course-inner">
+ <div class="overview">
+   <div class="course-head">
+     <div class="c-name">
+ <img class="course-img" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgtmHGAk3E1YVfQHppbf3LijY9NBrkGeA1UZ-RR9q1cvrsSF-uOmxaOhUc1hlxESwc2PuUdQ60m1wyQE4JFVKx4yR0H15l0uSFDVMdyEdtpewQvbz4VfPYTQojNTpl5lOla5YnOMH1vPdUTkDGoyd8ITrAac-BX4L_2sbHvGYC1qho_ABEhmq-k45vz/s320/bsc-it.jpg" alt="">
+   <h1>Bachalor of Science in IT Degree Course </h1>
+   <center><div class="star">
+   <i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="far fa-star"></i>
+   </div></center>
+
+   <p>BSc IT stands for Bachelor of Science in Information Technology. It is an undergraduate degree program that focuses on the study of information technology and its application in various fields. </p>
+      </div>
+   
+   </div>
+<br>
+<h2 align="center"><span>B</span>as<span>ic</span></h2>
+<div class="tutor">
+  <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgt096V9EPWpbU4uJYxyxUWfXfgoJDVU1lmGgn_R5I2jHmv_tKbY8B0gDUAQWAYu90vslEqUtEnEWiCjwqQEhXWWwna-udSQ-68la_LwGovabS19Q86mG5usdUvhYFzvjygikJ5TkO6ftXqtcCdyNE-mmyV0Y7zBybkZiQy2n9xtcClC6OKHID83lfu/s1600/girlicon.png" alt="">
+  <div class="tutor-det">
+       <h1>VAR... Team </h1>
+<p> Web Developer </p>
+  </div>
+</div><br>
+<hr><br>
+
+  <h3>Course Overview </h3>
+<p>BSc IT stands for Bachelor of Science in Information Technology. It is an undergraduate degree program that focuses on the study of information technology and its application in various fields.</p>
+
+        <p>The program typically includes courses in computer programming, database management, networking, web development, software engineering, information systems, and project management. </p>
+
+        <p>The aim of BSc IT is to equip students with the necessary skills and knowledge to design, develop, and manage information technology systems for various organizations. The program emphasizes both theoretical and practical aspects of IT, with an emphasis on problem-solving and critical thinking.
+Graduates of BSc IT can pursue careers in various fields, including software development, database management, network administration, IT consulting, and project management. Additionally, BSc IT can serve as a foundation for further studies in related fields such as computer science, information systems, and cyber security.</p>
+   <br>
+<hr><br>
+<h3> B.SC IT Eligibility Criteria</h3>
+        <p>
+        The eligibility criteria for BSc IT may vary depending on the institution, but generally, the following criteria are common:<br>
+•	Candidates must have completed 10+2 (or equivalent) from a recognized board with a minimum aggregate score of 50% (may vary depending on the institution)<br>
+•	Candidates should have studied Mathematics and/or Computer Science as a subject in 10+2 (or equivalent) level<br>
+•	Candidates may also have to clear an entrance exam conducted by the institution or a national-level exam like JEE, NEST, or BITSAT.<br>
+
+
+        <div class="learn">
+
+        <p> <i class="far fa-check-circle"></i> Degree Bachelors </p>
+        <p> <i class="far fa-check-circle"></i> Duration 3 years </p>
+        <p> <i class="far fa-check-circle"></i> Eligibility 12 pass with minimum 45% </p>
+        <p> <i class="far fa-check-circle"></i> Recuritment Companies IT & Software Companies </p>
+        <p> <i class="far fa-check-circle"></i> Average B.SC(IT) Course Fees INR 35,000 to 2,00,000 lacs </p>
+        <p> <i class="far fa-check-circle"></i> Average Starting Salary INR 12,000 to 8 lacs</p>
+        </div><br>
+        <hr><br>
+        
+        <h3> List of Popular B.SC(IT) Specializations-</h3>
+        <p>It's important to note that not all institutions offer all specializations, and the availability may vary depending on the institution. It's also important to research and choose a specialization that aligns with your interests and career goals.
+Here are some popular specializations in BSc IT:<br>
+        B.SC Specializations:
+        <table border="1" align="center">
+        <tr bgcolor="#E0B0FF">
+        <td>Web Development</td>
+        </tr>
+        <tr>
+        <td>Database Administration</td>
+        </tr>
+        <tr bgcolor="#E0B0FF">
+        <td>Networking and Security</td>
+        </tr>
+        <tr>
+        <td>Software Engineering</td>
+        </tr>
+        <tr bgcolor="#E0B0FF">
+        <td>	Artificial Intelligence and Machine Learning</td>
+        </tr>
+        <tr>
+        <td>Cloud Computing</td>
+        </tr>
+        <tr bgcolor="#E0B0FF">
+        <td>Data Science and Analytics</td>
+        </tr>
+        <tr>
+        <td>Cyber security</td>
+        </tr>
+        <tr bgcolor="#E0B0FF">
+        <td>Mobile Application Development</td>
+        </tr>
+        <tr>
+        <td>Cloud Computing</td>
+        </tr>
+        </table>
+        </p>
+       
+
+  </div>
+</section>
+</div>
+
+   
+    <input type="radio" id="tabsilver" name="mytabs">
+    <label for="tabsilver">Intermidiate</label>
+    <div class="tab">
+      <center><h2>In<span>term</span>midi<span>ate</span></h2></center>
+	   <div class="enroll">
+      <br>
+         <h3> B.SC(IT) include such Courses: </h3>
+         <p> <i class="far fa-check-circle"></i>  Advanced and Data Structure. </p>
+              <p> <i class="far fa-check-circle"></i>  Computer Graphics </p>
+              <p> <i class="far fa-check-circle"></i>  Computer Organization & Architecture. </p>
+              <p> <i class="far fa-check-circle"></i> Electronics and TeleCommunication Systems. (IoT)</p>
+              <p> <i class="far fa-check-circle"></i> Object-Oriented Programming. </p>
+              <p> <i class="far fa-check-circle"></i> Digital Computer Fundamentals.
+     </div>
+	 <br><br><br><br>
+      <p><h3>Career scope For B.SC IT–</h3>
+<p>BSc IT offers a wide range of career opportunities for graduates in various industries. With the rapid growth of the IT sector and increasing digitization across industries, the demand for IT professionals has increased significantly. Here are some career options and their scope after completing BSc IT:</p>
+1.	<b>Software Developer/Engineer:</b> Develop and maintain software applications for various industries like healthcare, finance, retail, and education. The scope for software developers is vast, with opportunities to work on different platforms and programming languages.<br><br>
+2.	<b>Database Administrator:</b> Manage and maintain the organization's database system and ensure data security and integrity. The scope for database administrators is high, with opportunities to work with various database management systems like Oracle, SQL Server, and MySQL.<br><br>
+3.	<b>Network Administrator/Engineer:</b> Maintain and configure the organization's network infrastructure, ensure network security, and troubleshoot network issues. The scope for network administrators/engineers is vast, with opportunities to work with different types of networks like LAN, WAN, and VPN.<br><br>
+4.	<b>Web Developer/Designer:</b> Design and develop websites and web applications for various industries. The scope for web developers/designers is vast, with opportunities to work with different web development frameworks like HTML, CSS, JavaScript, and PHP.<br><br>
+5.	<b>IT Consultant:</b> Provide advice and guidance to organizations on IT-related matters, including software development, networking, cyber security, and data management. The scope for IT consultants is high, with opportunities to work with different organizations across industries.<br><br>
+6.	<b>Business Analyst:</b> Analyze business requirements and provide solutions to improve business processes and systems. The scope for business analysts is vast, with opportunities to work with various industries and help organizations improve their operations.<br><br>
+7.	<b>System Administrator:</b> Manage and maintain the organization's computer systems, servers, and IT infrastructure. The scope for system administrators is high, with opportunities to work with different operating systems like Windows, Linux, and UNIX.<br><br>
+8.	<b>Data Analyst/Scientist:</b> Collect, analyze, and interpret data to provide insights and improve business performance. The scope for data analysts/scientists is high, with opportunities to work with various data analysis tools like R, Python, and SAS.<br><br>
+9.	<b>Cyber security Analyst:</b> Protect the organization's IT infrastructure from cyber threats and ensure data security and privacy. The scope for cyber security analysts is high, with opportunities to work with various cyber security tools and technologies.<br><br>
+10.	<b>Cloud Solutions Architect:</b> Design and implement cloud-based solutions for organizations to improve their efficiency and scalability. The scope for cloud solutions architects is high, with opportunities to work with various<br><br>
+<p>Cloud computing platforms like AWS, Azure, and Google Cloud.
+Overall, BSc IT offers a wide range of career opportunities, and graduates can choose a career path that aligns with their interests and career goals. With the right skills and expertise, BSc IT graduates can expect to have a successful career in the IT industry.
+</p><br>
+<hr><br>
+
+<p><h3>Top Institutes Offering B.SC(IT)-</h3><br>
+
+<table border="1">
+<th>Name of The Institutes / Universities</th>
+<tr bgcolor="#E0B0FF">
+<td><a href="https://xaviers.ac/" style="color:black">St. Xavier's College, Mumbai</td>
+</tr>
+<tr>
+<td><a href="https://www.loyolacollege.edu/"style="color:black">Loyola College, Chennai</td>
+</tr>
+<tr bgcolor="#E0B0FF">
+<td><a href="https://christuniversity.in/"style="color:black">Christ University, Bangalore</td>
+</tr>
+<tr>
+
+<td><a href="https://www.fergusson.edu/"style="color:black">Fergusson College, Pune</td>
+</tr>
+<tr bgcolor="#E0B0FF">
+<td><a href="https://www.hansrajcollege.ac.in/"style="color:black">Hans raj College, Delhi University</td>
+</tr>
+<tr>
+
+<td><a href="https://stellamariscollege.edu.in/"style="color:black">Stella Maris College, Chennai</td>
+</tr>
+<tr bgcolor="#E0B0FF">
+
+<td><a href="https://mccblr.edu.in/"style="color:black">Mount Carmel College, Bangalore</td>
+</tr>
+<tr>
+
+<td><a href="https://kjssc.somaiya.edu.in/en"style="color:black">KJ Somalia College of Science and Commerce, Mumbai</td>
+</tr>
+<tr bgcolor="#E0B0FF">
+<td><a href="https://www.symbiosiscollege.edu.in/"style="color:black">Symbiosis College of Arts and Commerce, Pune.</td>
+</tr>
+<tr>
+
+<td><a href="https://ramjas.du.ac.in/college/web/index.php"style="color:black">Ramjas College, Delhi University</td>
+</tr>
+</table>
+
+ 
+</p>
+    </div>
+
+    <input type="radio" id="tabgold" name="mytabs">
+    <label for="tabgold">Advance</label>
+    <div class="tab">
+      <center><h2>Ad<span>van</span>ce</h2></center><br>
+      <p><h3> Courses after B.CS(IT)-</h3>
+After completing BSc IT, graduates can pursue various courses to enhance their knowledge and skills and improve their career prospects. Here are some of the popular courses that BSc IT graduates can consider:<br>
+
+1.	<b>MSc IT:</b> Master of Science in Information Technology is a postgraduate course that provides advanced knowledge of IT concepts and technologies. The course covers topics like software engineering, database systems, computer networks, web technologies, and cyber security.<br><br>
+2.	<b>MCA: </b>Master of Computer Applications is a postgraduate course that provides advanced knowledge of computer applications and software development. The course covers topics like programming languages, database management systems, software engineering, and computer networks.<br><br>
+3. <b>	MBA in IT: </b>Master of Business Administration in Information Technology is a postgraduate course that provides knowledge of business management and IT concepts. The course covers topics like IT strategy, project management, e-commerce, and IT infrastructure management.<br><br>
+4.<b>	Certification courses:</b> BSc IT graduates can also consider various certification courses to enhance their skills in specific areas like cyber security, data science, cloud computing, web development, and programming languages. Some popular certification courses include Comitial Security+, Certified Ethical Hacker (CEH), Certified Information Systems Security Professional (CISSP), Certified Data Scientist (CDS), AWS Certified Solutions Architect, and Google Certified Professional Cloud Architect.<br><br>
+5.	<b>Diploma courses:</b> BSc IT graduates can also consider diploma courses in specific areas of IT like software development, web development, and database management. These courses provide practical knowledge and skills in specific areas and can help graduates land entry-level jobs.<br><br>
+<hr>
+
+
+</p><br>
+<p><h3>Job Profiles of B.SC (IT)-</h3>
+
+
+<table border="1">
+<tr>
+<th>Job Profile</th>
+<th>About</th>
+<th>Average Salary (In INR)</th>
+</tr>
+<tr bgcolor="#E0B0FF">
+<th>Wed Developer</td>
+<td>	A web developer is a person who builds and maintains websites using his/her skills in JavaScript, PHP, CSS, XHTML, HTML etc.</td>
+<td>	2 LPA to 10 LPA</td>
+</tr>
+<tr>
+<th>Network Administrator:</th>
+<td>Network administrators manage and maintain computer networks for organizations. They ensure network security, performance, and availability and troubleshoot network issues.</td>
+<td>1.5 LPA to 20 LPA</td>
+</tr>
+<tr bgcolor="#E0B0FF">
+<th>System Engineer:</th>
+	<td>A person who creates, tests and assesses personal computers, circuits and software is a system engineer	2.0 LPA to 7 LPA
+Database Administrator:	Database administrators manage and maintain databases for organizations. They ensure data security, integrity, and availability and perform regular backups and data recovery operations.</td>
+	<th>4.8 LPA to 23.8LPA</th>
+</tr>
+<tr>
+<th>Information Security Analyst:</th>
+<td>	Information security analysts are responsible for protecting organizations' computer systems and networks from cyber threats. They monitor networks for security breaches, install and maintain security software, and develop security policies and procedures.</td>
+<td>	3.0 LPA to 12.4 LPA</td>
+</tr>
+<tr bgcolor="#E0B0FF">
+<th>Business Analyst:</th>	
+<td>Business analysts work with organizations to identify and analyse opportunities. They gather and analyse data, develop solutions, and communicate recommendations to stakeholders.</td>	<td>4 LPA to 15,000 LPA</td>
+</tr>
+</table>
+
+
+
+
+
+</p>
+    </div>
+     <label for="tabfree"></label>
+<label for="tabfree"></label>
+<label for="tabfree"></label>
+<label for="tabfree"></label>
+<label for="tabfree"></label>
+<label for="tabfree"></label>
+<label for="tabfree"></label>
+<label for="tabfree"></label>
+
+
+  </div>
+ 
+ 
+ 
+ 
+  <hr>
+<iframe src=
+"footerdemo.html"
+height="400px"
+width="100%"
+align="center">
+
+</iframe>
+
+</body>
+</html>

@@ -1,0 +1,564 @@
+<html>
+<head>
+ <title>Artificial Intelligence </title>
+ <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"> 
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  
+  	<script src="https://code.jquery.com/jquery-3.6.4.min.js" integrity="sha256-oP6HI9z1XaZNBrJURtCoUT5SUnxFr8s3BzRl+cbzUq8=" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+
+
+<style>
+body {
+  font-family: Arial, Helvetica, sans-serif; 
+  background-color: #CCCCFF ;
+}
+
+*{
+   margin: 0;
+   padding:0;
+  box-sizing: border-box;
+}
+html {
+	scroll-behavior: smooth;
+}
+.hero {
+}
+ nav {
+	position: fixed;
+	width: 100%;
+	background-color: #fff;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	padding: 10px 5%;
+	box-shadow: 3px 2px 10px rgba(0, 0, 0, 0.15);
+    z-index: 999;	
+}
+nav img {
+	height: 95px;
+	width: 400px;
+	cursor: pointer; 
+}
+
+<!--nav .navigation {
+	display: flex;
+}-->
+#menu-btn {
+	width: 30px;
+	height: 30px;
+	display: none;
+}
+#menu-close {
+	width: 10px;
+	height: 10px;
+	display: none;
+}
+nav .navigation ul {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+}
+nav .navigation ul li {
+	list-style: none;
+	margin-left: 20px;
+}	
+nav .navigation ul li a {
+	 display: block;
+	text-decoration: none;
+	color: rgb(21, 21, 100);
+	font-size: 20px;
+	font-weight: 500;
+	transition: 0.3s ease;
+}	
+nav .navigation ul li a:hover {
+	background-color: #0f1b3e;
+    color: yellow;
+} 
+.dropdown {
+	float: left;
+	overflow: hidden;
+}
+.dropdown .dropbtn {
+	font-size: 20px;
+	border: none;
+	outline: none;
+	color: black;
+	padding: 14px 16px;
+	background-color: inherit;
+	font-family: inherit;
+	margin: 0;
+}
+.dropdown .dropdown-content {
+	display: none;
+	position: absolute;
+	background-color: rgb(21,21,100);
+	min-width: 100px;
+	z-index: 1;
+}
+.dropdown .dropdown-content a {
+	float: none;
+	color: #fff;
+	padding: 10px 10px;
+	text-decoration: none;
+	display: block;
+	text-align: left;
+}
+.dropdown:hover .dropbtn {
+	background-color: #f2f2f2;
+	color: black;
+}
+.dropdown .dropdown-content a:hover {
+	background-color: #ddd;
+	color: black;
+}
+.dropdown:hover .dropdown-content {
+	display: block;
+}
+@media screen and (max-width: 600px) {
+	.navigation .responsive {position: relative; }
+	.navigation .responsive .icon {
+		position: absolute;
+		right: 0;
+		top: 0;
+	}
+	.navigation .responsive a {
+		float: none;
+		display: block;
+		text-align: left;
+	}
+	.navigation .responsive .dropdown{float: none;}
+	.navigation .responsive .dropdown-content {position: relative;}
+	.navigation .responsive .dropdown .dropbtn {
+		 display: block;
+		 width: 100%;
+		 text-align: left;
+	}
+}
+.sub-menu-wrap {
+	position: absolute;
+	top: 100%;
+	right: 1%;
+	width: 180px;
+	max-height: 0px;
+	overflow: hidden;
+	transition: max-height 0.5s;
+}
+.sub-menu-wrap.open-menu {
+	max-height: 350px;
+	
+}
+.sub-menu {
+	background: #fff;
+	padding: 15px;
+	margin: 10px;
+}
+
+
+
+@media(max-width: 769px) {
+	nav {
+       padding: 15px 20px;
+    }
+	#menu-btn {
+	display: initial;
+    }
+    #menu-close {
+	display: initial;
+	font-size: 1.5rem;
+	color: #fff;
+	padding: 30px 0 20px 20px;
+    }
+	nav .navigation ul {
+    position: absolute;
+	top: 0;
+	right: -220px;
+	width: 220px;
+	height: 100vh;
+	background: rgba(17, 20, 104, 0.45);
+	backdrop-filter: blur(4.5px);
+	border: 1px solid rgba(255,255,255,0.18);
+    display: flex;
+	flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+	transition: 0.3s ease;
+    }
+	nav .navigation ul.active{
+		right: 0;
+	}
+	
+     nav .navigation ul li {
+		 padding: 20px 0 20px 40px;
+		 margin-left: 0;
+	 }
+	 nav .navigation ul li a {
+		 color: #fff;
+	 }
+}
+
+
+
+
+#home2 {
+	background-image: url("https://blogger.googleusercontent.com/img/a/AVvXsEge9AUGDsUxxXOoTYlpAdAezBMz_Wv2jl-5kjPyKJuYncbdrZ058Zz4myC8gybPfiMLYCXq4o5n9Tsfsk2JEgDNfGojy89o__3N8k6HKgs4JIObTqEL-z6o4ADzSF5g5ViDJLC_F8eRhFcBzfI7GjfOD60aFrQ9ArfA8mQDcxnDhoWuiytpBf38l63U");
+	width: 100%;
+	height: 35vh;
+	background-size: cover;
+	background-position: center;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	color: white;
+	font-size: 30px;
+	font-family: cursive;
+	text-align: center;
+	padding-top: 70px;
+}
+.course-box1{
+	width: 90%;
+	background-color: #ffffff  ; 
+	border: 3px solid none;
+	border-radius: 10px;
+	margin-left: 10px;
+	display: table-cell;
+    padding: 40px 30px;
+	filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5));
+}
+#course-container1{
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+	padding: 6vw;
+}
+#course-container1 .courses{
+	width: 80%;
+}
+
+#course-container1 .courses img{
+	width: 40%;
+	height: 30%;
+	border-radius: 19px;
+}
+#course-container1 .courses .info1 {
+	padding-bottom: 60px;
+	padding-right: 25px;
+}
+#course-container1 .courses .info1 h1{
+    font-size: 40px;
+}
+#course-container1 .courses .info1 h2{
+     font-family: cursive;
+	 font-size: 30px;
+}
+#course-container1 .courses .info1 h3{
+	color: #29303B;
+	padding: 15px 0 10px 0;
+}
+#course-container1 .courses .info1 p{
+	color: black;
+	padding-bottom: 30px;
+	font-family: Georgia, serif;
+	font-size: 20px;
+}
+#course-container1 .courses .info1 a{
+	text-decoration: none;
+	font-size: 0.9rem;
+	padding: 13px 35px;
+	background-color: rgb(21, 21, 100);
+	color: #fff;
+	border-radius:5px;
+	font-weight: 600;
+}
+
+#course-container1 .coursrinfo1{
+	width: 100%;
+	margin-top: 20px;
+}
+
+#course-container1 .coursrinfo1 img{
+	width: 47%;
+	height: 50vh;
+	border: 8px solid #D6EAF8;
+
+	padding: 9px;
+	margin-right: 10px;
+	filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5));
+}
+#course-container1 .coursrinfo1 p{
+	text-align: justify;
+}
+
+
+#course-container1 .course-box1 .tab_foot button{
+    width: 200px;
+	height: 40px;
+    padding: 0px 0px;
+    border: 1px solid;
+    border-radius: 25px;
+   cursor: pointer; 
+   transition: all 0.5s ease;
+   color: #fff;
+   background: rgb(21,21,100);
+   justify-content: center;
+   font-size: 20px;
+   margin-left: 30px;
+  
+ 
+   
+}
+#course-container1 .course-box1 .tab_foot button: hover{
+    color: rgb(21,21,100);
+    background: #fff;
+}
+
+
+
+@media screen and (max-width: 600px) {
+.course-box1{
+	width: 110%;
+	}
+#course-container1 .courses .info1 h1{
+    font-size: 25px;
+}
+#course-container1 .coursrinfo1 img{
+	width: 97%;
+	height: 40vh;
+	}
+}
+
+
+
+
+</style>
+</head>
+<body>
+
+<div class="hero">
+<nav>                                          <!--navigation-->
+                                                          
+	<img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgxG_3rFCwf-Sb0nPEtog3YbTzdBRWDYE7D359SasU73HpUayt2aYgG7EqOmogXvzXb33sb4MEvfTRxFHpEwoBRqJeP63QD9vcWPyIrLC2lLRfk3TpGYSFT2Jkc4KpSwxGKoBtAUx_ug3ZnthOEo0izFuElECZDcVvmrvicxVq3JbEN2YOrlyw7GVdW/s320/Techyouth%20logo1.png" alt="">
+      
+   <div class="navigation">
+   <ul>
+          <i id="menu-close" class="fa fa-close"> </i>
+          <li><a href="index.html" class="active">Home</a></li>
+		  <li><a href="aboutus.html"> About Us </a></li>
+		  <li><a href="itcourses.html"> IT Courses</li>
+		  <li><a href="certifiedcourses.html"> Others </a></li>
+		  <li><a href="blog.html"> Blog </a></li>
+		  <li><a href="faq.html"> FAQ </a></li>
+		  <div class="dropdown">
+             <li class="dropbtn"><a href="#"> More
+		     <i class="fa fa-caret-down"> </i>
+		  </li>
+		  <div class="dropdown-content">
+		     <a href="feedback.html">Feedback </a>
+			 <a href="tc.html">Terms &<br>Condition</a>
+		  </div>
+		  </div>
+		 
+   </ul>
+   </div>
+   <div class="sub-menu-wrap" id="subMenu">
+      <div class="sub-menu">
+
+	  </div>
+   </div>
+   <img id="menu-btn" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj378EwcchYeTv5mz32-Mp5P1IHGbYhpYczO_oxeAipLCLqLmG1M5frofK0vbeiwnaq80NcLaHIOIrk2kOSihVtiaSGgn_G_Pvgho0V0pfxnppRHq-i1iN7YE_4B4z-n5BfcgOXfe5Cu6CpeA_emGvXiRVNBkXKhURWF2maxfx8DTpjJf-7y9Al8NvM/w225-h176/baricon.png" alt="">   
+   
+</nav>
+</div>
+
+<script>
+	let subMenu = document.getElementById("subMenu");
+	function toggleMenu(){
+	    subMenu.classList.toggle("open-menu");
+	}
+	
+	
+	
+	$('#menu-btn').click(function(){
+	       $('nav .navigation ul').addClass('active')
+	});
+	
+	$('#menu-close').click(function(){
+	       $('nav .navigation ul').removeClass('active')
+	});
+	
+	
+	
+	
+
+</script>	
+
+
+<br>
+<br>
+<br>
+<br>
+<br> 
+
+
+
+
+<div>
+   <section id="home2">
+    <div class="txtnm">
+    <h1><b> CERTIFIED COURSES </b></h1>
+	</div>
+</div>
+<br>
+   
+<section id="course-container1">
+<div class="course-box1">
+ <div class="courses coursrinfo1">
+  <div class="info1"><hr><hr>
+    <div style="background: linear-gradient(to bottom, #000066 0%, #9900ff 100%); color:white";><br><br>
+   <h1> <center>Artificial  Intelligence : The  Future  of  Technology</center></h1><br><br>
+    </div><hr><hr><br>
+   
+   
+  <div>
+  <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiwjgL3OHKrvSY8s-cQQ-gSWmLoCKULA7oIGxbTQKaQvSCjkKDwFXCDb21U0LmwE9SeXDuEoMB0lO-wR1T4fFOnGCVRFBh1mkjAaRvkRho4GKJiPMFKLH6FV77RqvFr5C0qK_wdV9IASxLfhSTxv8quR21JVyASy0OU6lNrlDcRVqGhTbQq-wwAR7o2/s320/ai.gif" align="left" style="border-radius:0% 0%";><br>
+  <h2>What is Artificial Intelligence?</h2><br>
+  <p>Artificial Intelligence (AI) is a branch of computer science and engineering that deals with the development of intelligent machines that can perform tasks that usually require human intelligence to complete. It involves the creation of algorithms and computer programs that can mimic human cognitive functions like learning, problem-solving, and decision making.<br><br>
+  AI is built on the principles of machine learning, natural language processing, computer vision, and robotics, and is used to create intelligent systems that can analyze and interpret large amounts of data, recognize speech and images, and interact with humans in a natural way.  AI has the potential to transform many aspects of our lives, from healthcare and transportation to entertainment and education.</p>
+  </div><hr><hr><br><br>
+  
+
+  <div>
+  
+  <h2>How does it works?</h2><br>
+  <p> Artificial intelligence (AI) refers to the ability of machines or computer programs to perform tasks that typically require human intelligence, such as recognizing speech, understanding natural language, recognizing objects, and making decisions.
+There are several different approaches to how AI works, but in general, it involves a machine or computer program processing large amounts of data and using algorithms to identify patterns and make predictions. The machine learns from the data it processes and can improve its performance over time.<br>
+One common approach to AI is machine learning, which involves training a machine to recognize patterns in data through a process of trial and error. The machine is presented with a large dataset and is trained to identify patterns and relationships within the data. As it becomes better at recognizing patterns, it can use this knowledge to make predictions about new data.<br><br>
+Another approach to AI is deep learning, which is a type of machine learning that involves using neural networks to process and analyze data. Neural networks are modeled on the structure of the human brain, with layers of interconnected nodes that process information and make decisions. Deep learning algorithms can process vast amounts of data and can be used for a range of tasks, including image and speech recognition.<br>
+Overall, the key to how AI works is the ability of machines to process vast amounts of data and identify patterns and relationships that can be used to make predictions and decisions. As AI technology continues to improve, it is expected to have an increasingly significant impact on many aspects of our lives. </p>
+  </div><hr><hr><br>
+  
+  
+  <div>
+  <img src="https://blogger.googleusercontent.com/img/a/AVvXsEimrgu1isH5zxpmZQfEbiIQsyv1jrVlCOhS4j_s1bWvxT9vD4waVIai3fqWZUr4rSiFkUTjKprBxJ2Zvfv6johuepF82DMzJdG2Bw7Kvf1Kc851Q0Pyw3V0_8V0dRUitAfqwp2hayOTG9-7trSGFZaESkKlMAynhzCFrtApkT4-HYAHoNU5HdeBcVvy" align="right" style="border-radius:0% 0%";><br>
+  <h2>Why Artificial Intelligence is important? </h2><br>
+  <p>Artificial intelligence (AI) is important because it has the potential to transform many aspects of our lives and bring about significant benefits in areas such as healthcare, transportation, finance, and education, among others.
+AI can be used to analyze vast amounts of data and identify patterns, which can help organizations make better decisions and improve efficiency. <br><br>
+It can also be used to automate routine tasks, freeing up time for more creative and strategic work. In healthcare, AI can help doctors diagnose diseases more accurately and quickly, and in transportation, it can help autonomous vehicles navigate safely on the road. AI also has the potential to revolutionize education by providing personalized learning experiences tailored to individual students.
+Overall, AI has the potential to drive innovation and economic growth, while also improving the quality of life for people around the world.</p>
+  </div><hr><hr><br>
+  
+  
+  <div>
+  <h2>History of Artificial Intelligence</h2><br>
+  <p>   The history of artificial intelligence (AI) dates back to the 1950s, when a group of researchers started exploring the possibility of creating machines that could perform tasks that were typically associated with human intelligence. The term "artificial intelligence" was first coined in 1956 by John McCarthy, one of the pioneers of AI research.<br>
+In the early years of AI research, much of the focus was on developing systems that could solve mathematical problems and perform logical reasoning. These early AI systems were based on rule-based systems and expert systems, which relied on large databases of human knowledge.<br><br>
+    In the 1960s and 1970s, researchers started to explore the idea of machine learning, which involved developing algorithms that could learn from data and improve their performance over time. This led to the development of neural networks and other forms of machine learning, which are now used in a wide range of applications.<br>
+The 1980s saw a resurgence of interest in AI research, with new advances in machine learning and the development of expert systems that could perform tasks in fields such as medicine and engineering. However, the field of AI suffered a setback in the 1990s, when progress slowed due to a lack of funding and technical challenges.<br><br>
+In recent years, advances in computing power, data storage, and machine learning algorithms have led to a renewed interest in AI research. Today, AI is being used in a wide range of applications, from speech recognition and natural language processing to autonomous vehicles and robotics. With the continued development of AI technologies, the possibilities for the future of AI are almost limitless. </p>
+  </div><hr><hr><br>
+  
+  
+  <div>
+  <h2>Types of Artificial Intelligence</h2><br>
+  <p>There are several types of artificial intelligence (AI) that are commonly recognized:<br>
+
+<b>1) Reactive machines:</b> These are the simplest type of AI systems that do not have memory or the ability to use past experiences to inform future decisions. They only respond to current inputs and do not have the capacity to improve over time.<br>
+<b>2) Limited memory:</b> This type of AI system can use past experiences to inform future decisions to a limited extent. Self-driving cars use this type of AI to make decisions based on past experiences.<br>
+<b>3) Theory of mind:</b> These AI systems can understand human emotions, beliefs, and intentions. They can use this information to interact with people more effectively.<br>
+<b>4) Self-aware:</b> This type of AI is theoretical and has not yet been achieved. It would have consciousness and be able to think and reason like a human being.<br>
+<b>5) Artificial general intelligence (AGI):</b> AGI systems have human-like intelligence and can perform any intellectual task that a human can. AGI is still a theoretical concept, and no system has yet been developed that meets this standard.<br>
+<b>6) Artificial superintelligence (ASI):</b>ASI is an AI system that is vastly more intelligent than humans in every way. This type of AI is also still a theoretical concept, and it is not clear whether it is possible to develop such a system. </p>
+  </div><hr><hr><br>
+  
+  
+  <div>
+  <h2> Applications of Artificial Intelligence</h2><br>
+  <p>Artificial intelligence has numerous applications across various industries and sectors. Some of the major applications of artificial intelligence are:<br>
+
+<b>I) <u> Healthcare</u> : </b> AI can be used in healthcare to predict and diagnose diseases, analyze medical images, develop personalized treatment plans, and monitor patients remotely.<br>
+<b>II) <u> Finance</u> : </b>AI is used in the finance industry for fraud detection, credit scoring, risk assessment, and portfolio management.<br>
+<b>III) <u> Retail</u> : </b> AI can be used to analyze customer behavior, optimize prices, and personalize shopping experiences.<br>
+<b>IV) <u> Manufacturing</u> : </b>AI is used in manufacturing for predictive maintenance, quality control, and supply chain optimization.<br>
+<b>V) <u> Transportation</u> : </b>AI can be used to optimize traffic flow, reduce congestion, and improve safety in transportation systems.<br>
+<b>VI) <u> Education</u> : </b>AI can be used to develop personalized learning plans, adapt teaching styles, and provide instant feedback to students.<br>
+<b>VII) <u> Customer service</u> : </b>AI can be used to develop chatbots and virtual assistants to provide 24/7 customer support.<br>
+<b>VIII) <u> Agriculture</u> : </b>AI can be used for precision farming, crop monitoring, and yield prediction.<br>
+
+<p>These are just a few examples of the many applications of artificial intelligence. As AI technology continues to advance, its potential for improving various industries and sectors will only continue to grow.</p>
+  </div><hr><hr><br>
+  
+  
+  <div>
+  <h2>Advantages and Disadvantages of Artificial Intelligence</h2><br>
+  <p><b><i>Advantages of Artificial Intelligence:</i></b><br> 
+
+<b>1] Efficiency:</b> AI can perform tasks much faster and more efficiently than humans, thus improving productivity and reducing costs.<br>   
+<b>2] Accuracy:</b> AI can be programmed to perform tasks with a high degree of accuracy, reducing errors and increasing reliability.<br> 
+<b>3] 24/7 Availability:</b> AI systems can work round the clock without getting tired or needing breaks, allowing for continuous operation.<br> 
+<b>4] Decision-making:</b> AI can analyze vast amounts of data and provide insights to help make better decisions, leading to better outcomes.<br> 
+<b>5] Repetitive Tasks:</b> AI can perform repetitive tasks without getting bored or making mistakes.<br> 
+<b>6] Safety:</b> AI can perform dangerous tasks that would be hazardous for humans, such as handling hazardous materials or exploring hazardous environments.</p><br>
+
+<p><b><i>Disadvantages of Artificial Intelligence:</i></b><br> 
+<b>1] Cost:</b> AI development and implementation can be expensive, requiring significant investment in hardware, software, and expertise.<br> 
+<b>2] Unemployment:</b> AI can replace human jobs, leading to unemployment and economic disruption.<br> 
+<b>3] Dependence:</b> Humans may become overly dependent on AI, leading to a loss of critical thinking and problem-solving skills.<br> 
+<b>4] Bias:</b> AI systems can be biased and may replicate existing prejudices and inequalities in society.<br> 
+<b>5] Security:</b> AI systems may be vulnerable to cyber attacks, leading to data breaches and other security risks.<br> 
+<b>6] Lack of Creativity:</b> AI systems can only operate within their programmed parameters and may lack creativity or imagination.<br> </p>
+<p>It is important to note that while AI has many potential advantages, there are also significant risks and challenges that must be addressed to ensure its responsible development and implementation.</p>
+  </div><hr><hr><br>
+  
+  
+  
+  <div>
+   <img src="https://blogger.googleusercontent.com/img/a/AVvXsEg4o9ZssxTieQQR5AsqOxpfGWCYffaDN1Lz5K8dYJsgQWayEqLQfC2_sBim4ckVDgado5_0jpxSDUndOSAYVD8kjycbKjwi3-ZgZyTDZT3t4TByyTlx5o2u4FK4UEehiTWLE2Ju3bLTKAqyQG7Dgl41rrDM_ShKVzrSLUgsk8sf3YZFMaGvj_dXUrmL " align="right" width="40%" style="border-radius:0% 0%";><br>
+  <h2>What are the career opportunities in Artificial Intelligence?</h2><br>
+  <p>Artificial intelligence (AI) is a rapidly growing field with a wide range of career opportunities. Some of the popular career options in the field of artificial intelligence are:<br><br>
+<b>I)  Machine Learning Engineer: </b> A Machine Learning Engineer designs and builds self-learning AI algorithms that can improve over time.<br>
+<b>II)  Data Scientist: </b> Data Scientists use AI and machine learning algorithms to analyze large amounts of data and generate insights.<br>
+<b>III)  AI Researcher: </b> AI Researchers are responsible for developing new AI algorithms and improving existing ones.<br>
+<b>IV)  AI Ethics and Compliance Officer: </b> AI Ethics and Compliance Officers ensure that AI applications and technologies meet ethical and legal standards.<br>
+<b>V)  Robotics Engineer: </b> Robotics Engineers design and build intelligent robots that can operate autonomously.<br>
+<b>VI)  Natural Language Processing (NLP) Engineer: </b> NLP Engineers develop algorithms and systems that can understand and interpret human language.<br>
+<b>VII)  AI Consultant: </b> AI Consultants advise businesses on the development and implementation of AI technologies.<br>
+<b>VIII)  Computer Vision Engineer: </b> Computer Vision Engineers develop algorithms and systems that can interpret visual data.<br>
+<b>IX)  AI Product Manager: </b> AI Product Managers are responsible for the development and launch of AI products and services.<br>
+<b>X)  AI Business Development Manager: </b> AI Business Development Managers identify business opportunities for AI technologies and work to develop partnerships and collaborations.<br>
+
+<p>The demand for AI professionals is rapidly increasing as more and more industries are adopting AI technologies to improve their efficiency and performance.</p>
+  </div><hr><hr><br>
+  
+  <div class="tab_foot flex_align_justify">
+ <button onclick ="window.location.href='cyber.html';" class="agree">
+              Visit Next Course
+            </button>
+ </div>
+
+   </div>
+ </div>
+ 
+ 
+ 
+ </div>
+</section>
+
+
+ 
+                                <!--footer-->
+<iframe src=
+"footerdemo.html"
+height="400px"
+width="100%"
+align="center">
+
+</iframe>
+
+
+</body>
+</html>

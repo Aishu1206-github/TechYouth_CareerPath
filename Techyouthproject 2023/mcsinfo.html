@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<script src="https://code.jquery.com/jquery-3.6.4.min.js" integrity="sha256-oP6HI9z1XaZNBrJURtCoUT5SUnxFr8s3BzRl+cbzUq8=" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <title>MCS (Master in computer Sciencedetails</title>
+
+<style>
+body {
+   
+    background: #B09FCA;
+    font-family: 'Roboto', sans-serif;
+}
+*{
+   margin: 0;
+   padding:0;
+  box-sizing: border-box;
+}
+html {
+	scroll-behavior: smooth;
+}
+body {
+   font-family:Arial,Helvetica,sans-serif;
+  }
+.hero {
+}
+ nav {
+	position: fixed;
+	width: 100%;
+	background-color: #fff;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	padding: 10px 5%;
+	box-shadow: 3px 2px 10px rgba(0, 0, 0, 0.15);
+    z-index: 999;	
+}
+nav img {
+	height: 95px;
+	width: 400px;
+	cursor: pointer; 
+}
+
+<!--nav .navigation {
+	display: flex;
+}-->
+#menu-btn {
+	width: 30px;
+	height: 30px;
+	display: none;
+}
+#menu-close {
+	width: 10px;
+	height: 10px;
+	display: none;
+}
+nav .navigation ul {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+}
+nav .navigation ul li {
+	list-style: none;
+	margin-left: 20px;
+}	
+nav .navigation ul li a {
+	 display: block;
+	text-decoration: none;
+	color: rgb(21, 21, 100);
+	font-size: 20px;
+	font-weight: 500;
+	transition: 0.3s ease;
+}	
+nav .navigation ul li a:hover {
+	background-color: #0f1b3e;
+    color: yellow;
+} 
+.dropdown {
+	float: left;
+	overflow: hidden;
+}
+.dropdown .dropbtn {
+	font-size: 20px;
+	border: none;
+	outline: none;
+	color: black;
+	padding: 14px 16px;
+	background-color: inherit;
+	font-family: inherit;
+	margin: 0;
+}
+.dropdown .dropdown-content {
+	display: none;
+	position: absolute;
+	background-color: rgb(21,21,100);
+	min-width: 100px;
+	z-index: 1;
+}
+.dropdown .dropdown-content a {
+	float: none;
+	color: #fff;
+	padding: 10px 10px;
+	text-decoration: none;
+	display: block;
+	text-align: left;
+}
+.dropdown:hover .dropbtn {
+	background-color: #f2f2f2;
+	color: black;
+}
+.dropdown .dropdown-content a:hover {
+	background-color: #ddd;
+	color: black;
+}
+.dropdown:hover .dropdown-content {
+	display: block;
+}
+@media screen and (max-width: 600px) {
+	.navigation .responsive {position: relative; }
+	.navigation .responsive .icon {
+		position: absolute;
+		right: 0;
+		top: 0;
+	}
+	.navigation .responsive a {
+		float: none;
+		display: block;
+		text-align: left;
+	}
+	.navigation .responsive .dropdown{float: none;}
+	.navigation .responsive .dropdown-content {position: relative;}
+	.navigation .responsive .dropdown .dropbtn {
+		 display: block;
+		 width: 100%;
+		 text-align: left;
+	}
+}
+.sub-menu-wrap {
+	position: absolute;
+	top: 100%;
+	right: 1%;
+	width: 180px;
+	max-height: 0px;
+	overflow: hidden;
+	transition: max-height 0.5s;
+}
+.sub-menu-wrap.open-menu {
+	max-height: 350px;
+	
+}
+.sub-menu {
+	background: #fff;
+	padding: 15px;
+	margin: 10px;
+}
+
+
+
+@media(max-width: 769px) {
+	nav {
+       padding: 15px 20px;
+    }
+	#menu-btn {
+	display: initial;
+    }
+    #menu-close {
+	display: initial;
+	font-size: 1.5rem;
+	color: #fff;
+	padding: 30px 0 20px 20px;
+    }
+	nav .navigation ul {
+    position: absolute;
+	top: 0;
+	right: -220px;
+	width: 220px;
+	height: 100vh;
+	background: rgba(17, 20, 104, 0.45);
+	backdrop-filter: blur(4.5px);
+	border: 1px solid rgba(255,255,255,0.18);
+    display: flex;
+	flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+	transition: 0.3s ease;
+    }
+	nav .navigation ul.active{
+		right: 0;
+	}
+	
+     nav .navigation ul li {
+		 padding: 20px 0 20px 40px;
+		 margin-left: 0;
+	 }
+	 nav .navigation ul li a {
+		 color: #fff;
+	 }
+}
+ 
+
+
+
+.mytabs {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 100%;
+    padding: 30px;
+}
+.mytabs input[type="radio"] {
+    display: none;
+}
+.mytabs label {
+    padding: 20px;
+    height: 200%;
+    background: ;
+font-size: 27px;
+    font-weight: bold;
+color: #000000;
+}
+
+.mytabs .tab {
+    width: 100%;
+    padding: 20px;
+    background: #fff;
+    order: 1;
+    display: none;
+}
+.mytabs .tab h2 {
+    font-size: 3em;
+}
+
+.mytabs input[type='radio']:checked + label + .tab {
+    display: block;
+border-radius: 3%;
+}
+
+.mytabs input[type="radio"]:checked + label {
+    background: #fff;
+color: #564570;
+}
+               <!--course-inner-->
+#course-inner {
+    display: flex;
+justify-content: space-between;
+align-items: flex-start;
+padding: 8vw ;
+}
+#course-inner h2{
+     color: #29303B;
+}
+#course-inner p {
+     color: ;
+}
+
+#course-inner .overview{
+    width: 100%;
+}
+#course-inner .overview h2{
+display:block;
+}
+#course-inner .overview h2:hover{
+     background-color: #0f1b3e;
+color: #00FFFF;
+}
+#course-inner .overview h2 span{
+    color: #8A2BE2;
+}
+#course-inner .overview h2 span:hover{
+    color: #DDA0DD;
+}
+
+#course-inner .overview .course-img{
+     width: 100%;
+height: 270px;
+align-items: center;
+border-radius: 20px;
+     margin-top: 20px;
+     margin-left: 20px;
+}
+#course-inner .overview .course-head{
+     display: flex;
+align-items: flex-start;
+justify-content: space-between;
+}
+#course-inner .overview .course-head .c-name{
+     width: 70%;
+}
+#course-inner .overview .course-head .c-name h1{
+     color: #29303B;
+font-size: 25px;
+align-items: center;
+margin-left: 45px;
+
+}
+#course-inner .overview .course-head .c-name .star{
+     margin: 6px 0;
+}
+#course-inner .overview .course-head .c-name .star i{
+     color: #FDC93B;
+font-size: 0.9rem;
+}
+#course-inner .overview .course-head .c-name p{
+     font-size: 15px;
+margin-left: 20px;
+}
+#course-inner .overview .tutor {
+     width: 70%;
+}
+
+
+.learn p{
+     font-size: 16px;
+}
+.learn p i{
+     color: #654ce4;
+font-weight: 700;
+margin-right: 20px;
+}
+#course-inner .tutor{  
+     display: flex;
+}
+#course-inner .tutor img{
+     width: 70px;
+height: 70px;
+border-radius: 50%;
+margin-right: 10px;
+}
+#course-inner .tutor h1{
+     font-size: 16px;
+
+}
+
+
+h2{
+   display:block;
+}
+h2:hover{
+     background-color: #0f1b3e;
+color: #00FFFF;
+}
+h2 span{
+    color: #8A2BE2;
+}
+h2 span:hover{
+    color: #DDA0DD;
+}
+
+.enroll {
+     margin-top: 30px;
+margin-right: 30px;
+padding: 40px 60px 60px 70px;
+border-radius: 40%;
+box-shadow: 0px 20px 40px 0 rgb(226, 180, 242);
+align-items: center;
+}
+.enroll h3{
+     margin-top: 35px;
+     margin-left: 30px;
+padding-bottom: 5px;
+}
+.enroll p{
+     margin-left: 30px;
+padding-bottom: 5px;
+font-size: 15px;
+color: #64626e;
+}
+.enroll p i{
+     color: #654ce4;
+font-weight: 500;
+margin-right: 10px;
+width: 16px;
+height: 16px;
+line-height: 16px;
+text-align: center;
+}
+
+
+
+
+</style>
+
+</head>
+<body>
+
+<div class="hero">
+<nav>                                          <!--navigation-->
+                                                          
+	<img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgxG_3rFCwf-Sb0nPEtog3YbTzdBRWDYE7D359SasU73HpUayt2aYgG7EqOmogXvzXb33sb4MEvfTRxFHpEwoBRqJeP63QD9vcWPyIrLC2lLRfk3TpGYSFT2Jkc4KpSwxGKoBtAUx_ug3ZnthOEo0izFuElECZDcVvmrvicxVq3JbEN2YOrlyw7GVdW/s320/Techyouth%20logo1.png" alt="">
+      
+   <div class="navigation">
+   <ul>
+          <i id="menu-close" class="fa fa-close"> </i>
+          <li><a href="index.html" class="active">Home</a></li>
+		  <li><a href="aboutus.html"> About Us </a></li>
+		  <li><a href="itcourses.html"> IT Courses</li>
+		  <li><a href="certifiedcourses.html"> Others </a></li>
+		  <li><a href="blog.html"> Blog </a></li>
+		  <li><a href="faq.html"> FAQ </a></li>
+		  <div class="dropdown">
+             <li class="dropbtn"><a href="#"> More
+		     <i class="fa fa-caret-down"> </i>
+		  </li>
+		  <div class="dropdown-content">
+		     <a href="feedback.html">Feedback </a>
+			 <a href="tc.html">Terms &<br>Condition</a>
+		  </div>
+		  </div>
+		 
+   </ul>
+   </div>
+   <div class="sub-menu-wrap" id="subMenu">
+      <div class="sub-menu">
+
+	  </div>
+   </div>
+   <img id="menu-btn" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj378EwcchYeTv5mz32-Mp5P1IHGbYhpYczO_oxeAipLCLqLmG1M5frofK0vbeiwnaq80NcLaHIOIrk2kOSihVtiaSGgn_G_Pvgho0V0pfxnppRHq-i1iN7YE_4B4z-n5BfcgOXfe5Cu6CpeA_emGvXiRVNBkXKhURWF2maxfx8DTpjJf-7y9Al8NvM/w225-h176/baricon.png" alt="">   
+   
+</nav>
+</div>
+
+<script>
+	let subMenu = document.getElementById("subMenu");
+	function toggleMenu(){
+	    subMenu.classList.toggle("open-menu");
+	}
+	
+	
+	
+	$('#menu-btn').click(function(){
+	       $('nav .navigation ul').addClass('active')
+	});
+	
+	$('#menu-close').click(function(){
+	       $('nav .navigation ul').removeClass('active')
+	});
+	
+
+
+</script>	
+<br><br><br><br><br>
+
+<div class="mytabs">
+     
+ <label for="tabfree"></label> <label for="tabfree"></label> <label for="tabfree"></label> <label for="tabfree"></label> <label for="tabfree"></label> <label for="tabfree"></label> <label for="tabfree"></label> <label for="tabfree"></label> <label for="tabfree"></label> <label for="tabfree"></label> <label for="tabfree"></label>
+
+    <input type="radio" id="tabfree" name="mytabs" checked="checked">
+    <label for="tabfree">Basic</label>
+    <div class="tab">
+
+<section id="course-inner">
+ <div class="overview">
+   <div class="course-head">
+     <div class="c-name">
+ <img class="course-img" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjcxkHCbqx_paSt3AAxL2gTpVXk4BcpF-ZwdHZJnEoCM1RrtK5Pd1RwatPdDOVTZru4M7qTM1RB4zI3Ej03upvwW-afp-e8cdh8pc7Si675AvvdQX0HIG5K-_A0q_bCMsSC3SO3lxHgZSGzcYAMAlC-4cLD-X-yHrKlfcFQ1hVAVV-X30SHNOXckXbP/s320/masters-in-computer-science.jpg" alt="">
+   <h1>MCS (Master in computer Science Degree Course </h1>
+   <center><div class="star">
+   <i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="far fa-star"></i>
+   </div></center>
+
+   <p>MCS stands for Master of Computer Science. It is a postgraduate degree program that provides advanced knowledge and skills in computer science and related fields.  </p>
+      </div>
+
+   </div><br>
+
+<h2 align="center"><span>B</span>as<span>ic</span></h2>
+<div class="tutor">
+  <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgt096V9EPWpbU4uJYxyxUWfXfgoJDVU1lmGgn_R5I2jHmv_tKbY8B0gDUAQWAYu90vslEqUtEnEWiCjwqQEhXWWwna-udSQ-68la_LwGovabS19Q86mG5usdUvhYFzvjygikJ5TkO6ftXqtcCdyNE-mmyV0Y7zBybkZiQy2n9xtcClC6OKHID83lfu/s1600/girlicon.png" alt="">
+  <div class="tutor-det">
+       <h1>VAR... Team </h1>
+<p> Web Developer </p>
+  </div>
+</div><br>
+<hr><br>
+
+  <h3>Course Overview </h3>
+<p>MCS stands for Master of Computer Science. It is a postgraduate degree program that provides advanced knowledge and skills in computer science and related fields. The program covers a wide range of topics such as algorithms, data structures, programming languages, computer architecture, operating systems, databases, artificial intelligence, computer networks, software engineering, and computer graphics.</p>
+<p>MCS degree programs typically require students to have a bachelor's degree in computer science, information technology, or a related field. The program duration is usually two years and may include coursework, research projects, and internships. The program is designed to prepare students for careers in various industries such as IT, software development, research and development, and academia.</p>
+<p>MCS degree programs are offered by several universities and colleges around the world. The specific curriculum, course offerings, and requirements may vary depending on the institution.
+</p>
+
+   <br>
+<hr><br>
+<h3>  	MCS Eligibility Criteria-</h3>
+      <p> The eligibility criteria for Master of Computer Science (MCS) degree program may vary depending on the institution and country. Here are the general eligibility criteria for MCS:</p>
+<b>1.	Educational Qualification: </b>Candidates must have a bachelor's degree in computer science, information technology, or a related field from a recognized university. Some institutions may also accept candidates with a degree in a different field but with relevant coursework or work experience.<br>
+<b>2.	Minimum Marks: </b>Candidates must have a minimum percentage of marks in their bachelor's degree program, usually in the range of 50-60%.<br>
+<b>3.	Entrance Exam: </b>Some institutions may require candidates to appear for an entrance exam such as GATE, GRE, or TOEFL. The exam score is considered during the admission process.<br>
+<b>4.	Work Experience:</b> Some institutions may prefer candidates with work experience in the relevant field.<br>
+<b>5.	Language Proficiency:</b> International students may be required to demonstrate proficiency in the English language by taking exams such as TOEFL or IELTS.<br>
+<p>It is important to note that the eligibility criteria may vary depending on the institution and country. Therefore, it is recommended to check the specific</p> 
+
+
+        <div class="learn">
+
+        <p> <i class="far fa-check-circle"></i> Degree Masters </p>
+        <p> <i class="far fa-check-circle"></i> Duration 2 years </p>
+        <p> <i class="far fa-check-circle"></i>Must hold a Bachelor’s degree from a recognized University in relevant subjects and 50%-60% marks. </p>
+        <p> <i class="far fa-check-circle"></i> Recuritment Companies IT & Software Companies </p>
+        <p> <i class="far fa-check-circle"></i> Average BCS Course Fees INR 35,000 to 2,00,000 lacs </p>
+        <p> <i class="far fa-check-circle"></i> Average Starting Salary INR 40,000 To 3 lakhs per annum </p>
+        </div><br>
+        <hr><br>
+        
+        <h3> 
+	List of Popular MCS Specializations-
+</h3>
+       <p> Master of Computer Science (MCS) degree programs typically offer several specializations or concentrations that allow students to focus their studies on a specific area of computer science. Here are some of the popular MCS specializations:</p>
+       
+        <table border="1" align="center">
+        <tr bgcolor="#E0B0FF">
+        <td>	1.	Artificial Intelligence (AI): </td>
+         <td>This specialization focuses on the study of intelligent agents, machine learning, and natural language processing, robotics, and computer vision.</td>
+        </tr>
+        <tr>
+        <td>2.	Computer Networks:  </td>
+         <td>This specialization focuses on the design, implementation, and management of computer networks, including local area networks (LANs), wide area networks (WANs), and the internet.</td>
+        </tr>
+<tr bgcolor="#E0B0FF">
+        <td>	3.	Data Science:  </td>
+         <td>This specialization focuses on the study of data analysis, data mining, machine learning, and statistical modeling.</td>
+        </tr>
+        <tr>
+        <td>	4.	Cyber security:  </td>
+         <td>This specialization focuses on the study of securing computer systems, networks, and data from unauthorized access, attacks, and threats.</td>
+        </tr>
+<tr bgcolor="#E0B0FF">
+        <td>	5.	Software Engineering:  </td>
+         <td>This specialization focuses on the study of software design, development, testing, and maintenance.</td>
+        </tr>
+<tr>
+        <td>6.	Database Systems</td>
+         <td>This specialization focuses on the study of database management systems, data modeling, data warehousing, and data mining.</td>
+        </tr><tr bgcolor="#E0B0FF">
+        <td>	7.	Human-Computer Interaction (HCI):  </td>
+         <td>This specialization focuses on the study of how people interact with computers and how to design user-friendly and accessible computer interfaces.</td>
+        </tr>
+<tr>
+        <td>	8.	Cloud Computing:   </td>
+         <td>This specialization focuses on the study of cloud computing technologies and their applications in various industries.</td>
+        </tr>
+        <p>It is important to note that the availability of specializations may vary depending on the institution. Therefore, it is recommended to check the specific MCS program and its specializations offered by the institution that you are interested in applying to.</p>
+      </table> 
+
+  </div>
+</section>
+</div>
+
+     
+    <input type="radio" id="tabsilver" name="mytabs">
+    <label for="tabsilver">Intermidiate</label>
+    <div class="tab">
+      <center><h2>In<span>term</span>midi<span>ate</span></h2></center>
+	  <div class="enroll">
+      <br>
+         <h3>MCS include such Courses: </h3>
+         <p> <i class="far fa-check-circle"></i>  Fundamentals of Information Technology </p>
+              <p> <i class="far fa-check-circle"></i>  Computer Networking</p>
+              <p> <i class="far fa-check-circle"></i>  Computer System Architecture </p>
+              <p> <i class="far fa-check-circle"></i> Computer Ethics and Cyber Law</p>
+              <p> <i class="far fa-check-circle"></i>Distributed System </p>
+              <p> <i class="far fa-check-circle"></i> Data Mining</p>
+     </div>
+   <br><br><br><br>
+      <p><h3>Career scope after MCS -</h3>
+<p>After completing an MCS degree, graduates have a wide range of career options available to them. Here are some of the career paths that MCS graduates can pursue:</p>
+
+<b>1.	Software Developer: </b>MCS graduates can work as software developers to design, develop, and maintain software applications for different platforms and devices<br>
+
+<b>2.	Data Scientist: </b> : With a specialization in data science, MCS graduates can work as data scientists to analyse and interpret large amounts of data, develop statistical models, and create data visualizations to inform business decisions<br>
+
+<b>3.	Network Architect: </b> MCS graduates with a specialization in computer networks can work as network architects to design, build, and maintain computer networks for organizations.<br>
+
+<b>	4.	Cyber security Analyst: </b>MCS graduates with a specialization in cyber security can work as cyber security analysts to identify and mitigate security risks and threats to computer systems and networks.<br>
+
+<b>5.	Cloud Solutions Architect: </b>
+ MCS graduates with a specialization in cloud computing can work as cloud solutions architects to design and implement cloud-based solutions for organizations.
+
+<b>6.	IT Manager: </b>
+With their in-depth knowledge of computer science and technology, MCS graduates can work as IT managers to lead teams of professionals to manage and maintain computer systems, networks, and databases for organizations.<br>
+<b>7.	User Experience (UX) Designer: </b>
+<p>MCS graduates with a specialization in human-computer interaction (HCI) can work as UX designers to design and improve user interfaces for software applications and websites.</p>
+<p>Overall, the job market for MCS graduates is diverse and constantly evolving, as technology continues to advance and become more pervasive in all aspects of business and society.
+
+</p>
+
+<br>
+<hr><br>
+
+<p><h3>Top Institutes for MCS-</h3>
+<p>Here are some of the top institutes in India for MCS:
+
+</p>
+<table border="1" align="center">
+<th>Name of The Institutes / Universities</th>
+<tr bgcolor="#E0B0FF">
+<td><a href="http://www.unipune.ac.in/" style="color:black">1.	University of Pune, Maharashtra</td>
+</tr>
+<tr>
+<td><a href="https://www.jnu.ac.in/" style="color:black">2.	Jawaharlal Nehru University, New Delhi.</td>
+</tr>
+<tr bgcolor="#E0B0FF">
+<td><a href="https://www.annauniv.edu/" style="color:black">3.	Anna University, Chennai, Tamil Nadu</td>
+</tr>
+<tr>
+
+<td><a href="https://uohyd.ac.in/" style="color:black">4.	University of Hyderabad, Telangana</td>
+</tr>
+<tr bgcolor="#E0B0FF">
+<td><a href="https://www.nitt.edu/" style="color:black">5.	National Institute of Technology, Trichy, Tamil Nadu</td>
+</tr>
+<tr>
+
+<td><a href="https://www.bitmesra.ac.in/" style="color:black">6.	Birla Institute of Technology, Ranchi, Jharkhand</td>
+</tr>
+<tr bgcolor="#E0B0FF">
+
+<td><a href="https://www.iiitm.ac.in/index.php/en/" style="color:black">7.	Indian Institute of Information Technology and Management, Gwalior, Madhya Pradesh</td>
+</tr>
+<tr>
+
+<td>8.<a href="https://www.psgtech.edu/">	PSG College of Technology, Coimbatore, Tamil Nadu</td>
+</tr>
+<tr bgcolor="#E0B0FF">
+<td><a href="https://vit.ac.in/" style="color:black">9.	VIT University, Vellore, Tamil Nadu.</td>
+</tr>
+<tr>
+
+<td><a href="https://christuniversity.in/" style="color:black">10.	Christ University, Bangalore, Karnataka</td>
+</tr>
+</table>
+<p>These institutes offer comprehensive MCS programs with specialized courses and hands-on experience in cutting-edge technologies, preparing students for a wide range of career options in the field of computer science and information technology.</p>
+ 
+
+    </div>
+
+    <input type="radio" id="tabgold" name="mytabs">
+    <label for="tabgold">Advance</label>
+    <div class="tab">
+      <center><h2>Ad<span>van</span>ce</h2></center><br>
+      <p><h3> Courses After MCS-</h3>
+<p>After completing an MCS program, there are various courses that one can pursue to further enhance their skills and knowledge in a particular area of interest. Here are some popular courses after MCS:</p>
+
+	1.	PhD in Computer Science<br>
+2.	M.Phil. in Computer Science
+3.	Postgraduate Diploma in Information Security<br>
+4.	Postgraduate Diploma in Software Development<br>
+5.	Certificate Course in Cloud Computing<br>
+6.	Certificate Course in Cyber Security<br>
+7.	Certificate Course in Artificial Intelligence and Machine Learning<br>
+8.	Certificate Course in Data Science<br>
+9.	Diploma in Computer Applications<br>
+10.	Diploma in Web Designing and Development<br>
+<p>These courses offer specialized training in specific areas of computer science and information technology, which can be beneficial for those looking to pursue a particular career path or gain a competitive edge in the job market.</p>
+<br>
+<hr><br>
+
+
+</p>
+<p><h3>Job profile after M.CS</h3>
+<p>After completing an MCS program, one can pursue various job profiles in the field of computer science and information technology. Some popular job profiles for MCS graduates are:</p>
+
+<table border="1" align="center">
+<tr>
+<th>Job Profile</th>
+
+
+</tr>
+<tr bgcolor="#E0B0FF">
+<th>Software Developer</td>
+
+
+</tr>
+<tr>
+<th>System Administrator</th>
+
+</tr>
+<tr bgcolor="#E0B0FF">
+<th>Database Administrator</th>
+	
+	
+</tr>
+<tr>
+<th>Network Administrator</th>
+
+</tr>
+<tr bgcolor="#E0B0FF">
+<th>Cyber Security Analyst</th>		
+</tr></tr>
+<tr>
+<th>Data Analyst</th>		
+</tr>
+<tr bgcolor="#E0B0FF">
+<th>Data Scientist</th>		
+</tr>
+</table>
+
+
+
+
+
+</p>
+    </div>
+     <label for="tabfree"></label>
+<label for="tabfree"></label>
+<label for="tabfree"></label>
+<label for="tabfree"></label>
+<label for="tabfree"></label>
+<label for="tabfree"></label>
+<label for="tabfree"></label>
+<label for="tabfree"></label>
+
+
+  </div>
+ 
+ 
+ 
+ 
+  <hr>
+<iframe src=
+"footerdemo.html"
+height="400px"
+width="100%"
+align="center">
+
+</iframe>
+
+</body>
+</html>
