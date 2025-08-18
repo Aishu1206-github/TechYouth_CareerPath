@@ -52,28 +52,28 @@ Here are some glimpses of the project UI 👇
 1. Clone the repository:  
    ```bash
    git clone https://github.com/<your-username>/TechYouth_CareerPath.git
-Navigate to the project folder
+Navigate to the project folder      <br/>
 
-bash
-Copy
-Edit
-cd TechYouth_CareerPath
-Open the index.html file in your browser.
-👉 The website will render directly, no server setup needed!
-
----
-
-📌 Future Enhancements
-🔹 Add AI-powered career counseling chatbot
-🔹 Personalized career recommendations
-🔹 Integration with online courses and internships
+bash   <br/>
+Copy   <br/> 
+Edit  <br/>
+cd TechYouth_CareerPath       <br/>
+Open the index.html file in your browser.    <br/>
+👉 The website will render directly, no server setup needed!  <br/>
 
 ---
 
-👩‍💻 Author
-Aishwarya Jadhav
-🎓 MCA Student | Frontend Developer | Tech Enthusiast
-🔗 [GitHub Profile](https://github.com/Aishu1206-github)
-🔗 [LinkedIn Profile](https://www.linkedin.com/in/aishwarya-jadhav-7582ab226/)
+📌 Future Enhancements   <br/>
+🔹 Add AI-powered career counseling chatbot    <br/>
+🔹 Personalized career recommendations         <br/>
+🔹 Integration with online courses and internships  <br/>
+
+---
+
+👩‍💻 Author  <br/>
+Aishwarya Jadhav  <br/>
+🎓 MCA Student | Frontend Developer | Tech Enthusiast   <br/>
+🔗 [GitHub Profile](https://github.com/Aishu1206-github)    <br/>
+🔗 [LinkedIn Profile](https://www.linkedin.com/in/aishwarya-jadhav-7582ab226/)   <br/>
 
 ✨ If you like this project, don’t forget to ⭐ the repository!
