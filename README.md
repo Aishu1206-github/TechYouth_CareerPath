@@ -37,13 +37,13 @@ The goal of **TechYouth_CareerPath** is to provide students with a **one-stop ca
 Here are some glimpses of the project UI 👇  
 
 ### 🏠 Homepage  
-![Homepage Screenshot](Screenshots\HomePage.png)  
+![Homepage Screenshot](Screenshots/HomePage.png)  
 
 ### 📚 Career Path Page  
-![Career Path Screenshot](Screenshots\CareerPath.png)  
+![Career Path Screenshot](Screenshots/CareerPath.png)  
 
 ### 🤝 Sponsored App Integration  
-![Sponsored App Screenshot](Screenshots\SponsoredApp.png)  
+![Sponsored App Screenshot](Screenshots/SponsoredApp.png)  
 
 ---
 
